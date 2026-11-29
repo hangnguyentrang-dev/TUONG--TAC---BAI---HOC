@@ -5142,27 +5142,20 @@ const bootsX=o=>pth('M40 126H55.5L54.6 145H42.4Z',o.l)+pth('M63 126H78L77 145H64
 /* ───────── 1) KẺ BIẾN HÌNH · Mặt nạ lăng kính ───────── */
 NPT3.BK.shapeshifter=(b,a)=>
  /* Vầng sáng lăng kính + mảnh pha lê bay + áo choàng chia đôi (chàm | tím) viền cầu vồng */
- `<circle cx="59" cy="70" r="47" fill="none" stroke="#a5b4fc" stroke-width="1.8" stroke-dasharray="6 4" opacity=".7"/>`+
- `<circle cx="59" cy="70" r="39" fill="none" stroke="#67e8f9" stroke-width="1.1" opacity=".55"/>`+
  tri('9,62 18,44 26,64','#38bdf8')+tri('18,44 26,64 18,58','#bae6fd')+
- tri('6,98 16,84 21,104','#f0abfc')+tri('16,84 21,104 15,96','#fdf4ff')+
  tri('110,60 101,42 93,62','#c084fc')+tri('101,42 93,62 101,56','#f3e8ff')+
- tri('113,98 103,84 98,104','#67e8f9')+tri('103,84 98,104 104,96','#ecfeff')+
  pth('M39 72Q20 108 22 146L40 136L59 148L59 74Z','#1e1b4b')+
  pth('M79 72Q98 108 96 146L78 136L59 148L59 74Z','#4c1d95')+
  pth('M45 80Q34 108 36 134L59 142L59 80Z','#312e81')+
  pth('M73 80Q84 108 82 134L59 142L59 80Z','#6d28d9')+
- ln('M24 142L40 132L59 144','#38bdf8',2.4)+ln('M59 144L78 132L94 142','#f0abfc',2.4)+
- ln('M40 132L59 144L78 132','#fde047',1.4),
+ ln('M24 142L40 132L59 144','#38bdf8',2.4)+ln('M59 144L78 132L94 142','#f0abfc',2.4),
 NPT3.OV.shapeshifter=(b,a)=>
  /* Áo khoác kịch sĩ họa tiết quả trám nhiều màu, cổ trắng, đai pha lê lục giác, dải lụa hai màu */
  pth('M43 72H75L73 112H45Z','#312e81')+
  pth('M43 72H59V112H45Z','#3730a3')+
  pth('M49 72L59 92L69 72Z','#e0e7ff')+
  ln('M50 73L59 90L68 73','#6366f1',1.4)+
- dia(48,86,5,6,'#38bdf8')+dia(70,86,5,6,'#c084fc')+
- dia(52,98,5,6,'#f0abfc')+dia(66,98,5,6,'#67e8f9')+dia(59,93,4.4,5.4,'#fde047')+
- ln('M45 92L53 98M73 92L65 98','#a5b4fc',1)+
+ dia(49,88,5,6,'#38bdf8')+dia(69,88,5,6,'#c084fc')+dia(59,93,4.4,5.4,'#fde047')+
  rc(39,104,40,7,'#1e1b4b',1.6)+ln('M40 105.4H78','#fbbf24',1.2)+
  hexg(59,107.6,8,'#38bdf8')+hexg(59,107.6,4.4,'#e0f2fe')+ci(59,107.6,1.5,'#6366f1')+
  pth('M42 111L38 130L45 126L50 111Z','#38bdf8')+pth('M68 111L71 132L77 125L76 111Z','#a855f7')+
@@ -5170,19 +5163,26 @@ NPT3.OV.shapeshifter=(b,a)=>
 NPT3.SH.shapeshifter=(b,a)=>
  /* Vai giáp chàm gắn cụm pha lê: trái xanh lam, phải tím (hai bản thể) */
  pth('M27 84Q26 64 45 66L46 86Z','#3730a3')+pth('M91 84Q92 64 73 66L72 86Z','#3730a3')+
- tri('29,72 33,52 41,66','#38bdf8')+tri('33,52 41,66 33,66','#bae6fd')+tri('38,68 45,50 50,68','#67e8f9')+
- tri('89,72 85,52 77,66','#c084fc')+tri('85,52 77,66 85,66','#f3e8ff')+tri('80,68 73,50 68,68','#a855f7')+
- ln('M30 80L45 84M88 80L73 84','#a5b4fc',2)+ci(37,78,2.4,'#e0f2fe')+ci(81,78,2.4,'#e0f2fe'),
-NPT3.FT.shapeshifter=(b,a)=>bootsX({l:'#312e81',r:'#4c1d95',bl:'#1e1b4b',br:'#2e1065',cl:'#38bdf8',cr:'#c084fc',tl:'#67e8f9',tr:'#f0abfc',
- x:tri('42,142 47,134 52,142','#bae6fd')+tri('66,142 71,134 76,142','#f3e8ff')}),
+ tri('29,72 33,52 41,66','#38bdf8')+tri('33,52 41,66 33,66','#bae6fd')+
+ tri('89,72 85,52 77,66','#c084fc')+tri('85,52 77,66 85,66','#f3e8ff')+
+ ln('M30 80L45 84M88 80L73 84','#a5b4fc',2),
+NPT3.FT.shapeshifter=(b,a)=>bootsX({l:'#312e81',r:'#4c1d95',bl:'#1e1b4b',br:'#2e1065',cl:'#38bdf8',cr:'#c084fc',tl:'#67e8f9',tr:'#f0abfc'}),
 NPT3.HD.shapeshifter=(b,a)=>
  /* Vòng trán vàng + pha lê, mặt nạ lăng kính nửa mặt (xanh | tím) có đường cắt khối */
  tri('31,38 27,22 39,31','#38bdf8')+tri('87,38 91,22 79,31','#c084fc')+
- pth('M38 46Q59 38 80 46Q82 61 71 64Q65 58 59 62Q53 58 47 64Q36 61 38 46Z','#e0e7ff')+
- pth('M38 46Q48 42 59 42V62Q53 58 47 64Q36 61 38 46Z','#bae6fd')+
- pth('M59 42Q70 42 80 46Q82 61 71 64Q65 58 59 62Z','#e9d5ff')+
- ln('M59 42V62','#6366f1',1.4)+ln('M40 51L52 55M78 51L66 55','#818cf8',1.2)+
  ln('M36 41Q59 28 82 41','#fbbf24',2.8)+ZG(59,32,5,'#67e8f9')+ci(36,41,2.2,'#fde047')+ci(82,41,2.2,'#fde047'),
+/* Mặt nạ lăng kính che kín mặt (vẽ sau mắt): nhọn cằm, chia đôi xanh | tím, hai khe mắt xếch, miệng cười bí ẩn như mặt nạ cầm tay cũ */
+window.HDTOP=window.HDTOP||{};
+HDTOP.shapeshifter=()=>
+ pth('M36.8 45Q36.6 42 41 40.8Q59 36.8 77 40.8Q81.4 42 81.2 45Q82.6 61 73.8 70.8Q66.8 76.6 59 80.6Q51.2 76.6 44.2 70.8Q35.4 61 36.8 45Z','#e0e7ff')+
+ pth('M36.8 45Q36.6 42 41 40.8Q59 36.8 59 36.8V80.6Q51.2 76.6 44.2 70.8Q35.4 61 36.8 45Z','#bae6fd')+
+ pth('M59 36.8Q59 36.8 77 40.8Q81.4 42 81.2 45Q82.6 61 73.8 70.8Q66.8 76.6 59 80.6Z','#e9d5ff')+
+ ln('M59 38V80','#6366f1',1.4)+
+ ln('M40.6 59.4L47.4 63.4M77.4 59.4L70.6 63.4','#818cf8',1.2)+
+ `<path d="M42.8 57.8Q48.6 51.2 56 57.4Q49.6 60.6 42.8 57.8Z" fill="#1e1b4b"/><path d="M75.2 57.8Q69.4 51.2 62 57.4Q68.4 60.6 75.2 57.8Z" fill="#1e1b4b"/>`+
+ ci(48,55.6,1.1,'#ffffff')+ci(70,55.6,1.1,'#ffffff')+
+ ln('M50.4 69Q59 74.6 67.6 69','#4338ca',1.9)+ln('M49.6 68.2L50.8 70M68.4 68.2L67.2 70','#4338ca',1.5)+
+ ZG(59,47.6,3.6,'#fde047');
 NPT3.WPS.shapeshifter=(r,l,a)=>{const x=r[0],y=r[1],ty=y-60,lx=l[0],ly=l[1];
  return `<g>`+
  /* Tay phải: Quyền trượng Lăng Kính — thanh vàng, khối lăng kính tam giác tán sắc cầu vồng */
@@ -5191,24 +5191,11 @@ NPT3.WPS.shapeshifter=(r,l,a)=>{const x=r[0],y=r[1],ty=y-60,lx=l[0],ly=l[1];
  tri(`${x},${ty-22} ${x+15},${ty+8} ${x-15},${ty+8}`,'#a5f3fc')+
  tri(`${x},${ty-22} ${x+15},${ty+8} ${x},${ty+2}`,'#e0f2fe')+
  tri(`${x},${ty-22} ${x-15},${ty+8} ${x},${ty+2}`,'#818cf8')+
- ln(`M${x+9} ${ty-4}L${x+30} ${ty-16}`,'#f0abfc',2.4)+ln(`M${x+11} ${ty+1}L${x+32} ${ty-6}`,'#67e8f9',2.4)+ln(`M${x+12} ${ty+6}L${x+32} ${ty+4}`,'#fde047',2.4)+
- ci(x+31,ty-18,1.8,'#fff')+ci(x+33,ty-7,1.6,'#fff')+
- `</g><g transform="rotate(-12 ${lx} ${ly})">`+
- /* Tay trái: Mặt nạ kịch trên cán vàng — nửa xanh | nửa tím, cười bí ẩn */
- rc(lx-1.7,ly-30,3.4,50,'#eab308',1.6)+rc(lx-3.2,ly+2,6.4,4,'#7c3aed',1.5)+
- pth(`M${lx-14} ${ly-56}Q${lx} ${ly-64} ${lx+14} ${ly-56}Q${lx+15} ${ly-38} ${lx} ${ly-30}Q${lx-15} ${ly-38} ${lx-14} ${ly-56}Z`,'#e0e7ff')+
- pth(`M${lx} ${ly-61}Q${lx+8} ${ly-61} ${lx+14} ${ly-56}Q${lx+15} ${ly-38} ${lx} ${ly-30}Z`,'#e9d5ff')+
- pth(`M${lx-14} ${ly-56}Q${lx-8} ${ly-61} ${lx} ${ly-61}V${ly-30}Q${lx-15} ${ly-38} ${lx-14} ${ly-56}Z`,'#bae6fd')+
- `<path d="M${lx-9} ${ly-50}Q${lx-5.5} ${ly-53} ${lx-2.4} ${ly-49}Q${lx-5.5} ${ly-47} ${lx-9} ${ly-50}Z" fill="#1e1b4b"/><path d="M${lx+9} ${ly-50}Q${lx+5.5} ${ly-53} ${lx+2.4} ${ly-49}Q${lx+5.5} ${ly-47} ${lx+9} ${ly-50}Z" fill="#1e1b4b"/>`+
- ln(`M${lx-6} ${ly-40}Q${lx} ${ly-36} ${lx+6} ${ly-40}`,'#4338ca',1.6)+ZG(lx,ly-57,3.4,'#fde047')+
- ln(`M${lx+14} ${ly-54}Q${lx+22} ${ly-46} ${lx+17} ${ly-36}`,'#f0abfc',2)+
  `</g>`};
 
 /* ───────── 2) DU MỤC · Cung kỵ binh & tù và ───────── */
 NPT3.BK.nomad=(b,a)=>
  /* Áo choàng lông thảo nguyên (nâu, lót ô-liu, viền lông kem) + ống tên + cờ đuôi ngựa */
- rc(13,38,3.2,78,'#78350f',1.4)+ci(14.6,36,3.6,GOLD)+
- pth('M15 40Q4 46 8 62Q12 54 15 56Z','#fef3c7')+pth('M15 46Q2 56 6 74Q12 64 15 62Z','#c2410c')+
  pth('M36 70Q14 100 18 148L40 140L59 150L78 140L100 148Q104 100 82 70Z','#713f12')+
  pth('M44 76Q32 104 36 138L59 144L82 138Q86 104 74 76Z','#4d7c0f')+
  ln('M26 146Q42 152 59 148Q76 152 92 146','#fef3c7',5.2)+
@@ -5219,32 +5206,27 @@ NPT3.OV.nomad=(b,a)=>
  pth('M43 72H75L74 114H44Z','#4d7c0f')+
  pth('M44 72L56 72L74 106L66 110Z','#d6a85c')+
  ln('M48 75L68 104','#92400e',1.4)+
- ci(54,82,1.8,'#fef3c7')+ci(60,90,1.8,'#fef3c7')+ci(66,98,1.8,'#fef3c7')+
  ln('M44 75L50 72L56 72','#fef3c7',2)+
- `<path d="M48 73Q59 88 70 73" fill="none" stroke="#2dd4bf" stroke-width="3.2" stroke-dasharray="1.6 3" stroke-linecap="round"/>`+
  rc(39,101,40,10,'#c2410c',2)+ln('M40 104H78M40 108H78','#fed7aa',1)+
  rc(55,100,9.6,12,GOLD,2)+rc(57.6,102.6,4.4,6.8,'#7c2d12',1)+
  pth('M42 110L38 128L44 124L47 110Z','#c2410c')+pth('M72 110L76 130L80 122L76 110Z','#c2410c')+
- ln('M38 128L37 134M76 130L77 136','#fef3c7',1.6)+
- pth('M45 112H54V122Q49.5 125 45 122Z','#92400e')+ci(49.5,116,1.2,GOLD),
+ ln('M38 128L37 134M76 130L77 136','#fef3c7',1.6),
 NPT3.SH.nomad=(b,a)=>
  /* Hai vai phủ lông thú xù (kem điểm đốm nâu) kèm chuỗi hạt vàng */
- ci(34,77,9,'#fef3c7')+ci(28,82,6,'#fff7e0')+ci(40,70,7,'#fff7e0')+ci(33,69,5.4,'#fef3c7')+
- ci(84,77,9,'#fef3c7')+ci(90,82,6,'#fff7e0')+ci(78,70,7,'#fff7e0')+ci(85,69,5.4,'#fef3c7')+
- ln('M30 80L33 84M38 76L40 80M36 70L38 73M88 80L85 84M80 76L78 80M82 70L80 73','#a16207',1.4)+
- ln('M26 88Q34 96 44 88','#2dd4bf',2)+ln('M92 88Q84 96 74 88','#2dd4bf',2)+ci(35,94,1.9,GOLD)+ci(83,94,1.9,GOLD),
+ ci(34,77,9,'#fef3c7')+ci(29,82,5.6,'#fff7e0')+ci(40,70,6.4,'#fff7e0')+
+ ci(84,77,9,'#fef3c7')+ci(89,82,5.6,'#fff7e0')+ci(78,70,6.4,'#fff7e0')+
+ ln('M30 80L33 84M88 80L85 84','#a16207',1.4),
 NPT3.FT.nomad=(b,a)=>bootsX({l:'#78350f',r:'#92400e',bl:'#78350f',br:'#92400e',cl:'#fef3c7',cr:'#fef3c7',tl:GOLD,tr:GOLD,
  x:pth('M57 150Q65 150 66 143Q69 153 61 154.6Z','#78350f')+pth('M80 150Q88 150 89 143Q92 153 84 154.6Z','#92400e')+
  ln('M44 134L51 138M67 134L74 138','#fbbf24',1.2)}),
 NPT3.HD.nomad=(b,a)=>
  /* Mũ nỉ chóp nhọn viền lông kem, lông vũ cắm, tai che và bím tóc có chuỗi vàng */
- ln('M31 56Q25 70 30 84','#78350f',3.6)+ci(30,86,2.6,GOLD)+ln('M87 56Q93 70 88 84','#78350f',3.6)+ci(88,86,2.6,GOLD)+
  pth('M32 46L27 64L38 58Z','#a16207')+pth('M86 46L91 64L80 58Z','#a16207')+
  pth('M35 43Q35 20 59 15Q83 20 83 43Z','#c2410c')+
  pth('M35 43Q35 30 44 24Q38 34 41 43Z','#9a3412')+
  pth('M55 17Q59 2 64 18Z','#d97706')+
- pth('M74 22Q92 4 100 14Q94 16 92 22Q98 22 100 30Q88 28 80 34Z','#fef3c7')+ln('M76 26Q90 16 98 16','#a16207',1.2)+
- rc(31,38,56,10,'#fef3c7',5)+ci(36,42,3,'#fff7e0')+ci(48,40,3.2,'#fff7e0')+ci(70,40,3.2,'#fff7e0')+ci(82,42,3,'#fff7e0')+
+ pth('M74 22Q92 4 100 14Q94 16 92 22Q98 22 100 30Q88 28 80 34Z','#fef3c7')+
+ rc(31,38,56,10,'#fef3c7',5)+
  rc(33,42.6,52,3.6,'#a3e635',1.4)+ZG(59,30,4.6,'#2dd4bf')+ci(59,30,1.4,'#fff'),
 NPT3.WPS.nomad=(r,l,a)=>{const x=r[0],y=r[1],lx=l[0],ly=l[1];
  const bw=`M${x-5} ${y-46}Q${x+22} ${y-32} ${x+5} ${y-6}L${x+5} ${y+6}Q${x+22} ${y+32} ${x-5} ${y+46}`;
@@ -5253,15 +5235,14 @@ NPT3.WPS.nomad=(r,l,a)=>{const x=r[0],y=r[1],lx=l[0],ly=l[1];
  ln(bw,OL,8.6)+ln(bw,'#92400e',5.6)+ln(bw,'#d97706',1.8)+
  ln(`M${x-5} ${y-46}L${x-5} ${y+46}`,'#fef3c7',1.4)+
  ci(x-5,y-47,3.2,GOLD)+ci(x-5,y+47,3.2,GOLD)+
- rc(x+1.2,y-10,9,20,'#7c2d12',3)+rc(x+.6,y-6,10.2,3,GOLD,1)+rc(x+.6,y+3,10.2,3,GOLD,1)+
+ rc(x+1.2,y-10,9,20,'#7c2d12',3)+rc(x+.6,y-1.5,10.2,3,GOLD,1)+
  `</g><g>`+
  /* Tay trái: Tù và sừng trâu đen bóng cong, đai vàng, miệng thổi vàng, dây đeo đỏ cam có tua */
  pth(`M${lx+3} ${ly+14}Q${lx-26} ${ly-2} ${lx-11} ${ly-42}Q${lx-8} ${ly-14} ${lx+11} ${ly+1}Z`,'#f1e4c3')+
  pth(`M${lx-2} ${ly+6}Q${lx-18} ${ly-6} ${lx-11} ${ly-30}Q${lx-9} ${ly-12} ${lx+4} ${ly-2}Z`,'#d9c28f')+
  pth(`M${lx-14} ${ly-30}Q${lx-12} ${ly-38} ${lx-11} ${ly-42}Q${lx-9} ${ly-32} ${lx-8} ${ly-24}Z`,'#6b4423')+
- ln(`M${lx-19} ${ly-6}L${lx-5} ${ly-2}`,GOLD,3.4)+ln(`M${lx-18} ${ly-22}L${lx-8} ${ly-18}`,GOLD,3)+
- ci(lx+7,ly+8,4.6,GOLD)+ci(lx+7,ly+8,2,'#3b2412')+ci(lx-11,ly-42,2.2,GOLD)+
- ln(`M${lx+7} ${ly+12}Q${lx+2} ${ly+24} ${lx+10} ${ly+30}`,'#c2410c',2.2)+ci(lx+10,ly+32,2.6,'#c2410c')+
+ ln(`M${lx-19} ${ly-6}L${lx-5} ${ly-2}`,GOLD,3.4)+
+ ci(lx+7,ly+8,4.6,GOLD)+ci(lx+7,ly+8,2,'#3b2412')+
  `</g>`};
 
 /* ───────── 3) ONG CHÚA · Quyền trượng tổ ong ───────── */
@@ -5269,11 +5250,9 @@ NPT3.BK.queenbee=(b,a)=>
  /* Bốn cánh ong trong suốt gân vàng + cổ áo xòe hoàng gia + áo choàng nâu mật họa tiết tổ ong */
  `<ellipse cx="22" cy="68" rx="23" ry="11" transform="rotate(-34 22 68)" fill="rgba(254,252,220,.85)" stroke="#facc15" stroke-width="1.6"/>`+
  `<ellipse cx="96" cy="68" rx="23" ry="11" transform="rotate(34 96 68)" fill="rgba(254,252,220,.85)" stroke="#facc15" stroke-width="1.6"/>`+
- `<ellipse cx="30" cy="96" rx="16" ry="8" transform="rotate(-10 30 96)" fill="rgba(254,252,220,.8)" stroke="#facc15" stroke-width="1.6"/>`+
- `<ellipse cx="88" cy="96" rx="16" ry="8" transform="rotate(10 88 96)" fill="rgba(254,252,220,.8)" stroke="#facc15" stroke-width="1.6"/>`+
- ln('M38 78L10 58M34 74L18 66M38 80L18 76M80 78L108 58M84 74L100 66M80 80L100 76M44 98L18 94M74 98L100 94','#f59e0b',1)+
+ ln('M38 78L10 58M34 74L18 66M80 78L108 58M84 74L100 66','#f59e0b',1)+
  pth('M36 72Q18 108 24 146L42 138L59 148L76 138L94 146Q100 108 82 72Z','#713f12')+
- hexg(34,118,5.4,'#a16207')+hexg(46,126,5.4,'#92400e')+hexg(84,118,5.4,'#a16207')+hexg(72,126,5.4,'#92400e')+hexg(30,134,4.4,'#92400e')+hexg(88,134,4.4,'#92400e')+
+ hexg(34,118,5.4,'#a16207')+hexg(84,118,5.4,'#a16207')+hexg(46,128,4.6,'#92400e')+hexg(72,128,4.6,'#92400e')+
  ln('M26 142L42 134L59 144L76 134L92 142',GOLD,2.2)+
  pth('M35 78L25 42L43 62L59 34L75 62L93 42L83 78Z','#f59e0b')+
  pth('M43 62L59 34L75 62L59 70Z','#fbbf24')+ln('M43 62L59 70L75 62M59 34V70','#78350f',1.2)+ci(25,42,2.8,'#fef9c3')+ci(93,42,2.8,'#fef9c3')+ci(59,34,2.8,'#fef9c3'),
@@ -5285,15 +5264,11 @@ NPT3.OV.queenbee=(b,a)=>
  ln('M48 74Q59 90 70 74','#1c1917',1.6)+ZG(59,82,4.4,'#f97316')+
  rc(39,104,40,7,'#1c1917',1.6)+ln('M40 105.4H78','#facc15',1.2)+hexg(59,107.6,8,'#facc15')+hexg(59,107.6,4.4,'#f97316')+
  pth('M40 111L35 133L44 129L51 137L59 130L67 137L74 129L83 133L78 111Z','#facc15')+
- pth('M42 124L37 134L44 130L50 136L55 128Z','#fde047')+
- ln('M40 118Q59 124 78 118','#1c1917',3)+ln('M38 126Q59 132 80 126','#1c1917',2.6)+
- ci(48,122,1.4,'#f97316')+ci(70,122,1.4,'#f97316'),
+ ln('M40 119Q59 125 78 119','#1c1917',3),
 NPT3.SH.queenbee=(b,a)=>
  /* Giáp vai tổ ong lục giác vàng có chùm lông tơ ong */
  hexg(34,77,10.4,'#eab308')+hexg(34,77,6,'#facc15')+hexg(34,77,2.4,'#f97316')+
- hexg(84,77,10.4,'#eab308')+hexg(84,77,6,'#facc15')+hexg(84,77,2.4,'#f97316')+
- tri('27,70 29,60 33,67','#fef9c3')+tri('33,67 37,58 41,67','#fef9c3')+
- tri('91,70 89,60 85,67','#fef9c3')+tri('85,67 81,58 77,67','#fef9c3'),
+ hexg(84,77,10.4,'#eab308')+hexg(84,77,6,'#facc15')+hexg(84,77,2.4,'#f97316'),
 NPT3.FT.queenbee=(b,a)=>bootsX({l:'#292524',r:'#292524',bl:'#1c1917',br:'#1c1917',cl:'#facc15',cr:'#facc15',tl:'#facc15',tr:'#facc15',
  x:rc(41,136,15,3,'#facc15',1)+rc(63,136,15,3,'#facc15',1)+hexg(48,148,3.4,'#f97316')+hexg(70.6,148,3.4,'#f97316')}),
 NPT3.HD.queenbee=(b,a)=>
@@ -5302,25 +5277,18 @@ NPT3.HD.queenbee=(b,a)=>
  ln('M68 28Q76 8 85 9','#422006',2.4)+ci(86,9,3.8,'#facc15')+ci(86,9,1.6,'#f97316')+
  pth('M40 40Q59 30 78 40L76 47Q59 40 42 47Z','#eab308')+
  pth('M42 40L45 24L52 35L59 18L66 35L73 24L76 40Z','#facc15')+
- pth('M44 38L46 28L51 36L59 22L67 36L72 28L74 38Z','#fde047')+
- ci(45,24,2.6,'#f97316')+ci(59,18,3,'#f97316')+ci(73,24,2.6,'#f97316')+ZG(59,40,4,'#fb923c')+
- rc(40,44,38,2.6,'#422006',1)+hexg(41,60,3.4,'#facc15')+hexg(77,60,3.4,'#facc15'),
+ ci(59,18,3,'#f97316')+ZG(59,40,4,'#fb923c')+
+ rc(40,44,38,2.6,'#422006',1),
 NPT3.WPS.queenbee=(r,l,a)=>{const x=r[0],y=r[1],ty=y-58,lx=l[0],ly=l[1];
  return `<g>`+
  /* Tay phải: Quyền Trượng Tổ Ong — cán nâu quấn vàng, đầu tổ ong lục giác chứa ngọc mật, mật nhỏ giọt, ong đậu */
  rc(x-2.4,ty+10,4.8,y-ty+36,'#713f12',2)+rc(x-3.6,y-12,7.2,4,GOLD,1.4)+rc(x-3.6,y+4,7.2,4,GOLD,1.4)+rc(x-3.6,y+20,7.2,4,GOLD,1.4)+
- hexg(x-12,ty+8,8,'#f59e0b')+hexg(x+12,ty+8,8,'#f59e0b')+hexg(x,ty-16,8,'#f59e0b')+
  hexg(x,ty-2,13,'#eab308')+hexg(x,ty-2,8.6,'#fde047')+hexg(x,ty-2,4.4,'#f97316')+ci(x-2,ty-4,1.4,'#fff')+
- pth(`M${x-3} ${ty+11}Q${x-4} ${ty+18} ${x} ${ty+19}Q${x+4} ${ty+18} ${x+3} ${ty+11}Z`,'#f59e0b')+
- `<ellipse cx="${x+20}" cy="${ty-20}" rx="4.4" ry="3.2" fill="#facc15"/><path d="M${x+18} ${ty-23}V${ty-17}M${x+21} ${ty-23}V${ty-17}" stroke="#1c1917" stroke-width="1.5"/><ellipse cx="${x+18}" cy="${ty-25}" rx="3" ry="1.8" fill="rgba(254,249,195,.8)" stroke="#facc15" stroke-width=".8"/>`+
  `</g><g transform="rotate(-10 ${lx} ${ly})">`+
  /* Tay trái: Lọ mật vàng nắp gỗ, nhãn lục giác, hai chú ong vây quanh */
  rc(lx-11,ly-22,22,26,'#fbbf24',6)+rc(lx-8,ly-18,16,18,'#f59e0b',4)+rc(lx-12,ly-28,24,7,'#92400e',2.4)+
  pth(`M${lx-11} ${ly-22}Q${lx-8} ${ly-14} ${lx-5} ${ly-22}Z`,'#fbbf24')+
  hexg(lx,ly-9,6,'#fef9c3')+hexg(lx,ly-9,3,'#f97316')+
- `<ellipse cx="${lx-14}" cy="${ly-40}" rx="4.2" ry="3" fill="#facc15"/><path d="M${lx-16} ${ly-43}V${ly-37}M${lx-13} ${ly-43}V${ly-37}" stroke="#1c1917" stroke-width="1.4"/>`+
- `<ellipse cx="${lx+9}" cy="${ly-46}" rx="4.2" ry="3" fill="#facc15"/><path d="M${lx+7} ${ly-49}V${ly-43}M${lx+10} ${ly-49}V${ly-43}" stroke="#1c1917" stroke-width="1.4"/>`+
- ln(`M${lx-10} ${ly-34}Q${lx-6} ${ly-30} ${lx-8} ${ly-28}`,'#f59e0b',1,'')+
  `</g>`};
 
 /* ───────── 4) KỴ SĨ PHỤC HẬN · Đại thương đen & băng tang đỏ ───────── */
@@ -5388,45 +5356,35 @@ NPT3.WPS.vknight=(r,l,a)=>{const x=r[0],y=r[1],lx=l[0],ly=l[1];
 NPT3.BK.soulswapper=(b,a)=>
  /* Vòng đồng hồ vĩnh cửu sau lưng + áo choàng chia đôi lam ngọc | tím + xích vàng */
  `<circle cx="59" cy="70" r="46" fill="none" stroke="#fbbf24" stroke-width="2" opacity=".8"/>`+
- `<circle cx="59" cy="70" r="40" fill="none" stroke="#5eead4" stroke-width="1" stroke-dasharray="2 4" opacity=".7"/>`+
- ln('M59 26V32M59 108V114M15 70H21M97 70H103M28 39L32 43M90 39L86 43M28 101L32 97M90 101L86 97','#fde047',2)+
+ ln('M59 26V32M15 70H21M97 70H103M59 108V114','#fde047',2)+
  ln('M59 70L59 44M59 70L76 78','#fbbf24',1.8)+
  pth('M38 72Q22 110 26 146L44 138L59 148L74 138L92 146Q96 110 80 72Z','#0f172a')+
  pth('M38 72Q22 110 26 146L44 138L59 148L59 74Z','#134e4a')+
  pth('M80 72Q96 110 92 146L74 138L59 148L59 74Z','#4c1d95')+
- ln('M28 142L44 134L59 144','#5eead4',2.2)+ln('M59 144L74 134L90 142','#c084fc',2.2)+
- ci(14,40,1.6,'#fde047')+ci(104,52,1.6,'#fde047')+ci(106,104,1.4,'#5eead4')+ci(12,100,1.4,'#c084fc'),
+ ln('M28 142L44 134L59 144','#5eead4',2.2)+ln('M59 144L74 134L90 142','#c084fc',2.2),
 NPT3.OV.soulswapper=(b,a)=>
  /* Áo thẩm phán chia đôi (lam ngọc | tím), cổ trắng, ký hiệu đồng hồ cát vàng, xích cân, đai vàng */
  pth('M43 72H59V112H45Z','#0f766e')+pth('M59 72H75L73 112H59Z','#6d28d9')+
  pth('M49 72L59 90L69 72Z','#f0fdfa')+ln('M50 73L59 88L68 73','#14b8a6',1.4)+
- ln('M44 74Q59 98 74 74','#fde047',1.6)+ci(44,74,2,'#fbbf24')+ci(74,74,2,'#fbbf24')+
- rc(51,86,16,3.2,'#fbbf24',1.4)+rc(51,103,16,3.2,'#fbbf24',1.4)+
- pth('M53 89H65L59 96Z','#fde047')+pth('M59 96L65 103H53Z','#5eead4')+ci(59,98,1,'#fff')+
- ln('M53 89L58.4 95M65 89L59.6 95','#92400e',1)+
+ ln('M44 74Q59 98 74 74','#fde047',1.6)+
  rc(39,104,40,7,'#0f172a',1.6)+ln('M40 105.4H78','#fbbf24',1.3)+
  ci(59,107.6,6.4,'#fbbf24')+ci(59,107.6,3.4,'#042f2e')+ln('M56.4 105.6H61.6L59 107.6L61.6 109.6H56.4Z','#fde047',1)+
- pth('M42 111L40 128L46 124L51 111Z','#14b8a6')+pth('M68 111L72 130L77 123L76 111Z','#a855f7')+
- ln('M41 126L45 122M72 128L76 122','#f0fdfa',1.2)+
- pth('M45 112H52V121Q48.5 124 45 121Z','#92400e')+ci(48.5,116,1.1,'#fbbf24'),
+ pth('M42 111L40 128L46 124L51 111Z','#14b8a6')+pth('M68 111L72 130L77 123L76 111Z','#a855f7'),
 NPT3.SH.soulswapper=(b,a)=>
  /* Vai trái lam ngọc khắc hạt sương, vai phải tím khắc hạt cát — viền vàng */
  pth('M27 85Q26 63 46 65L47 87Z','#0f766e')+pth('M91 85Q92 63 72 65L71 87Z','#6d28d9')+
  ln('M28 82L46 85M90 82L72 85','#fbbf24',2.4)+
- ci(38,74,4.6,'#fbbf24')+ci(38,74,2.6,'#5eead4')+ci(80,74,4.6,'#fbbf24')+ci(80,74,2.6,'#e9d5ff')+
- tri('30,66 33,56 37,64','#fde047')+tri('88,66 85,56 81,64','#fde047'),
-NPT3.FT.soulswapper=(b,a)=>bootsX({l:'#134e4a',r:'#4c1d95',bl:'#042f2e',br:'#2e1065',cl:'#fbbf24',cr:'#fbbf24',tl:'#5eead4',tr:'#c084fc',
- x:pth('M44 132H52L48 139Z','#fde047')+pth('M66 132H74L70 139Z','#fde047')+ci(48,134,1,'#042f2e')+ci(70,134,1,'#2e1065')}),
+ ci(38,74,4.6,'#fbbf24')+ci(38,74,2.6,'#5eead4')+ci(80,74,4.6,'#fbbf24')+ci(80,74,2.6,'#e9d5ff'),
+NPT3.FT.soulswapper=(b,a)=>bootsX({l:'#134e4a',r:'#4c1d95',bl:'#042f2e',br:'#2e1065',cl:'#fbbf24',cr:'#fbbf24',tl:'#5eead4',tr:'#c084fc'}),
 NPT3.HD.soulswapper=(b,a)=>
  /* Mũ thẩm phán nửa lam | nửa tím, vòng vàng ngọc đồng hồ cát, tua rủ + kính một mắt gọng vàng */
- ln('M80 40Q90 54 85 68','#fbbf24',2)+ci(85,70,3.4,'#fde047')+
  pth('M36 40Q37 18 59 15Q81 18 82 40Z','#0f766e')+
  pth('M59 15Q81 18 82 40H59Z','#6d28d9')+
  pth('M36 40Q37 24 46 19L44 40Z','#115e59')+
  rc(34,36,50,7,'#fbbf24',3)+ln('M36 39.6H82','#fff7c2',1)+
  pth('M52 21H66L59 29Z','#fde047')+pth('M59 29L66 37H52Z','#5eead4')+rc(50,19,18,2.6,'#fbbf24',1)+
- ci(41,40,1.8,'#042f2e')+ci(77,40,1.8,'#042f2e')+
- `<circle cx="67.5" cy="56" r="7" fill="rgba(204,251,241,.2)" stroke="#fbbf24" stroke-width="2"/>`+ln('M74 59Q80 66 78 76','#fbbf24',1.2),
+
+ ci(41,40,1.8,'#042f2e')+ci(77,40,1.8,'#042f2e'),
 NPT3.WPS.soulswapper=(r,l,a)=>{const x=r[0],y=r[1],ty=y-72,lx=l[0],ly=l[1];
  return `<g transform="rotate(9 ${x} ${y})">`+
  /* Tay phải: Trượng Cán Cân — cán vàng, đòn cân nghiêng, hai đĩa treo xích: đĩa lam chứa sinh lực, đĩa tím chứa nộ */
@@ -5437,9 +5395,9 @@ NPT3.WPS.soulswapper=(r,l,a)=>{const x=r[0],y=r[1],ty=y-72,lx=l[0],ly=l[1];
  ln(`M${x+14} ${ty-1}L${x+7} ${ty+20}M${x+14} ${ty-1}L${x+21} ${ty+20}`,'#fde047',1.2)+
  pth(`M${x-26} ${ty+30}Q${x-14} ${ty+42} ${x-2} ${ty+30}Z`,'#fbbf24')+
  pth(`M${x-5} ${ty+20}Q${x+7} ${ty+32} ${x+19} ${ty+20}Z`,'#fbbf24')+
- ci(x-14,ty+25,5.2,'#5eead4')+ci(x-15.8,ty+23.2,1.7,'#f0fdfa')+
- ci(x+7,ty+15,5.2,'#c084fc')+ci(x+5.2,ty+13.2,1.7,'#faf5ff')+
- `</g><g transform="rotate(-10 ${lx} ${ly})">`+
+ ci(x-14,ty+25,5.2,'#5eead4')+
+ ci(x+7,ty+15,5.2,'#c084fc')+
+ `</g><g transform="rotate(-10 ${lx} ${ly}) translate(${lx} ${ly-9}) scale(.66) translate(${-lx} ${-(ly-9)})">`+
  /* Tay trái: Đồng Hồ Cát lớn — khung vàng hai cột, cát lam ngọc chảy sang đáy */
  rc(lx-13,ly-32,26,5,'#fbbf24',2)+rc(lx-13,ly+8,26,5,'#fbbf24',2)+rc(lx-12.4,ly-28,2.8,38,'#d97706',1.2)+rc(lx+9.6,ly-28,2.8,38,'#d97706',1.2)+
  pth(`M${lx-9} ${ly-27}H${lx+9}Q${lx+9} ${ly-15} ${lx+2} ${ly-9.5}Q${lx+9} ${ly-4} ${lx+9} ${ly+8}H${lx-9}Q${lx-9} ${ly-4} ${lx-2} ${ly-9.5}Q${lx-9} ${ly-15} ${lx-9} ${ly-27}Z`,'#ccfbf1')+
@@ -5548,7 +5506,7 @@ function human(id,bd,hd,wp,fg,idx){
   s+=AR(RX,77,rg[0],rg[1],1,bd,hand);
   if(fg)s+=fg;
   if(U&&U.sh)s+=mus?SCL+ol(U.sh,1.9)+'</g>':ol(U.sh,1.9);
-  s+=`<g class="ch-hd"><g transform="${HG}">${face(id,hc,sty)}${hd}${eyes(id,hc)}</g></g>`;
+  s+=`<g class="ch-hd"><g transform="${HG}">${face(id,hc,sty)}${hd}${eyes(id,hc)}${(window.HDTOP&&HDTOP[id])?ol(HDTOP[id](),1.9):''}</g></g>`;
   s+='</g>'+chSpark(id);
   if(BULK[id]){s=s.replace('overflow="visible">','overflow="visible"><g transform="translate(60 156) scale('+BULK[id]+') translate(-60 -156)">');return s+'</g></svg>'}
   return s+`</svg>`;
