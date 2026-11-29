@@ -8091,7 +8091,7 @@ CI.song=function(t,a,b,v,L){const g=G.s.rgn;if(!(g==null||+g>0)){L('🎶 Thanh n
  for(let i=0;i<rg;i++)rgGain(t,pk.k===G.fi[t]?null:pk.k);
  if(pk.k!==G.fi[t]){const rn=Math.max(1,+clsVal(G.s,pk.m.cls,'rn')||2),cur=Math.min(rn,Math.round((pk.m.rg||0)*rn/100));L(`🎶 ${AN(t)} cổ vũ ${pk.m.nm}: +${rg} tầng nộ (${cur}/${rn})`)}};
 {const RGN={dragoon:'Mỗi lần cộng sát thương từ chuỗi nhận 1 tầng nộ, đủ {rn} tầng thì đầy nộ',berserker:'Mỗi lần cộng sát thương nhận 1 tầng nộ, đủ {rn} tầng thì đầy nộ',reaper:'Đủ {cap} Dấu Hắc Liêm thì đầy nộ',song:'Đủ {rn} tầng nộ thì thành viên đó đầy nộ'};
- CLS.forEach(c=>{const p=c.p.find(x=>x[0]==='need');if(p)p[4]=2;
+ CLS.forEach(c=>{const p=c.p.find(x=>x[0]==='need');if(p&&c.id!=='soulswapper')p[4]=2;
   const i=c.p.findIndex(x=>/^u_/.test(x[0])),rn=['rn','⚡ Chiêu nộ: số lần kích hoạt nội tại để đầy nộ',1,10,2];if(i<0)c.p.push(rn);else c.p.splice(i,0,rn);
   c.ef+=' · '+(RGN[c.id]||'Mỗi lần kích hoạt nhận 1 tầng nộ, đủ {rn} tầng thì đầy nộ')});
  const sd=(id,k,d)=>{const p=clsDef(id).p.find(x=>x[0]===k);if(p)p[4]=d};
@@ -8485,6 +8485,7 @@ function vkLastHeal(t,a){
 }
 
 function sswSelfShield(t,a){
+ if(!G.ev)G.ev={f:[],atk:-1,hit:-1,fx:-1,fxt:t};/* popup mở trước đòn đánh nên G.ev đang null: aHeal cần G.ev.f để hiện số hồi máu */
  const hl=Math.max(1,Math.round(mMaxHp(t)*(clsVal(G.s,'soulswapper','hl')||35)/100));
  const bp=clsVal(G.s,'soulswapper','bp')||50,tn=clsVal(G.s,'soulswapper','tn')||2;
  aHeal(t,hl);
