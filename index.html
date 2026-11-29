@@ -765,7 +765,18 @@ body:has(.ult.big) .arv-rs,body.ult-fx .arv-rs{opacity:0;visibility:hidden}
 .tacb.t-arc{background:radial-gradient(ellipse at 50% 0%,#0f766e 0%,#064e4a 55%,#042f2e 100%);border:2px solid #facc15;box-shadow:0 0 0 4px rgba(250,204,21,.28),0 0 44px rgba(45,212,191,.4),0 30px 60px -20px rgba(4,47,46,.9)}
 .tacb.t-arc.t-ult{border-color:#fde047;box-shadow:0 0 0 4px rgba(253,224,71,.4),0 0 56px rgba(253,224,71,.5),0 30px 60px -20px rgba(4,47,46,.9)}
 .tacb.t-arch{background:radial-gradient(ellipse at 50% 0%,#92400e 0%,#451a03 55%,#1c1204 100%);border:2px solid #fbbf24;box-shadow:0 0 0 4px rgba(251,191,36,.28),0 0 44px rgba(245,158,11,.4),0 30px 60px -20px rgba(28,18,4,.9)}
-.tacb.t-arc h3,.tacb.t-arch h3{color:#fde047;text-shadow:0 0 16px rgba(250,204,21,.9);letter-spacing:.5px;margin:0 0 6px}
+.tacb.t-arc h3,.tacb.t-ss{position:relative;overflow:hidden;color:#fff;display:flex;flex-direction:column;max-height:90vh;width:min(94vw,660px);padding:20px 22px;background:radial-gradient(ellipse at 50% 0%,#6366f1 0%,#3730a3 55%,#1e1b4b 100%);border:2px solid #a5b4fc;box-shadow:0 0 0 4px rgba(129,140,248,.3),0 0 44px rgba(99,102,241,.5),0 30px 60px -20px rgba(30,27,75,.92)}
+.tacb.t-ss>*:not(.dc){position:relative;z-index:1}
+.tacb.t-ss h3{color:#e0e7ff;text-shadow:0 0 16px rgba(165,180,252,.95);letter-spacing:.5px;margin:0 0 6px}
+.tacb.t-ss p{color:#eef2ff;margin:4px 0}
+.tacb.t-ss .phint{font-size:12px;opacity:.85}
+.tacb.t-ss .acd .cd{background:rgba(15,23,42,.38);border-color:rgba(165,180,252,.6);color:#fff}
+.tacb.t-ss .acd .cdb{background:rgba(255,255,255,.16)}
+.tacb.t-ss .tacsc::-webkit-scrollbar-thumb{background:rgba(165,180,252,.6);border-radius:99px}
+.tacb.t-ss .pcd{border-color:rgba(165,180,252,.72);background:rgba(15,23,42,.32)}
+.tacb.t-ss .pcd:hover{box-shadow:0 10px 18px -8px rgba(0,0,0,.7),0 0 16px rgba(129,140,248,.65);border-color:#c7d2fe}
+.tacb.t-ss .pcd .pi{filter:drop-shadow(0 0 8px rgba(165,180,252,.75))}
+.tacb.t-arch h3{color:#fde047;text-shadow:0 0 16px rgba(250,204,21,.9);letter-spacing:.5px;margin:0 0 6px}
 .tacb.t-arc p,.tacb.t-arch p{color:#fef9c3;margin:4px 0}
 .tacb.t-arc .phint,.tacb.t-arch .phint{font-size:12px;opacity:.85}
 .tacb.t-arc .pl{font-weight:800;font-size:13px;margin:8px 0 0;color:#99f6e4}
@@ -2720,7 +2731,7 @@ function gQs(l){const t=T(l),out=[],qa=l.questions;
   v.forEach((x,i)=>{const ds=[...new Set(shuf(v.filter((y,j)=>j!==i&&norm(y.a)!==norm(x.a)).map(y=>y.a)))].slice(0,3);if(ds.length){const o=shuf([x.a,...ds]);out.push({q:x.q,o,a:o.indexOf(x.a),p:x.p})}})}
  return out}
 /* Đồng hồ riêng 45s của Tia Chớp Xung Kích: chỉ hiện khi nội tại sắp kích hoạt (câu đúng kế tiếp đủ chuỗi) hoặc chiêu nộ đã đầy */
-function chOn(){try{const t=G.turn,a=G.st&&G.st[t];if(!(G&&G.cls&&G.cls[t]==='chronostriker')||!a)return false;const gain=G.s.rgn==null?1:+G.s.rgn;if(gain>0&&(RGt()[t]||0)>=100&&ULT.chronostriker)return true;if(psvLocked(t,a))return false;return (a.cc||0)+1>=clsVal(G.s,'chronostriker','need')}catch(e){return true}}
+function chOn(){try{const t=G.turn,a=G.st&&G.st[t];if(!(G&&G.cls&&G.cls[t]==='chronostriker')||!a)return false;const gain=G.s.rgn==null?1:+G.s.rgn;if(gain>0&&(RGt()[t]||0)>=rgMax('chronostriker')&&ULT.chronostriker)return true;if(psvLocked(t,a))return false;return (a.cc||0)+1>=clsVal(G.s,'chronostriker','need')}catch(e){return true}}
 function gQ(){G.nq=1;G.wr=[];G.astOpen=0;G.cTl=45;G.qStart=Date.now();G.qElapsed=0;if(G.tz)G.tl=G.tz.q;const b=G.qs[G.qi++%G.qs.length];if(b.fix)return b;const ix=shuf(b.o.map((_,i)=>i));return{q:b.q,o:ix.map(i=>b.o[i]),a:ix.indexOf(b.a),p:b.p}}
 function gPlay(l,fresh){if(!fresh&&gResume(l))return;clearGame(l.id);const qs=gQs(l);if(qs.length<2)return toast('Cần ít nhất 2 câu hỏi hợp lệ (có đủ đề và đáp án đúng) để chơi');gClr();const s=gS(l);if(l.g==='arena')s.n=2;
  G={l,k:l.g,s,tz:l.g==='arena'?(c=>c&&c.q?c:null)(tzCfg(l,T(l))):null,tl:0,qs:l.g==='arena'?qs:shuf(qs),qi:0,sc:Array(s.n).fill(0),nm:Array.from({length:s.n},(_,i)=>(s.names[i]||'')||'Đội '+(i+1)),turn:0,out:Array(s.n).fill(0),round:1,lock:0,pick:null,hid:null,poll:null,end:null};
@@ -3054,7 +3065,7 @@ function bzHit(o,b,k){const m=G.sd&&k!=null&&G.sd[o][k]?G.sd[o][k]:null,id=m?m.c
  b.bzd=n+1;b.bzfl=b.bzd%5===0?2:1;setTimeout(()=>{b.bzfl=0},1700);G.log.unshift(`${c.ic} ${nm} ${c.pn}: bị đánh trúng, +${v('per')} sát thương (${b.bzd}/${cap})`);rgGain(o,bench?k:null);
  if(b.bzd>=cap){if(mhp(o,k)<G.s.hp*v('hlt')/100){const sv=[G.gtt,G.gtk];try{G.gtt=bench?o:null;G.gtk=bench?k:null;aHeal(o,Math.round(G.s.hp*v('hlp')/100))}finally{G.gtt=sv[0];G.gtk=sv[1]}G.log.unshift(`${c.ic} ${nm} đủ ${cap} lần cộng, HP dưới ${v('hlt')}%: hồi ${v('hlp')}% HP tối đa`)}
   else{b.sp=Math.max(b.sp||0,v('bp'));b.spT=Math.max(b.spT||0,v('tn')+1);G.log.unshift(`${c.ic} ${nm} đủ ${cap} lần cộng: nhận giáp chặn ${v('bp')}% sát thương trong ${v('tn')} lượt`)}}}
-function clsAtk(t,a){let id=G.cls[t];const _ssMorphed=id==='shapeshifter'&&a&&a.morphId&&G.ult0!==t;if(_ssMorphed&&a.morphId!=='spy')id=a.morphId;const c=clsDef(id),s=G.s,r={m:1,add:0,pen:0,inst:0},v=k=>clsVal(s,id,k),L=x=>G.log.unshift(x);if(_ssMorphed){r._ssTick=1;if(a.morphId==='spy'){r._ssSpy=1;L(`🎭 ${AN(t)} đang biến hình thành Gián Điệp (không sao chép được nội tại — đánh thường)!`)}else r.mid=id}
+function clsAtk(t,a){let id=G.cls[t];const _ssMorphed=id==='shapeshifter'&&a&&a.morphId&&G.ult0!==t;if(_ssMorphed&&a.morphId!=='spy')id=a.morphId;const c=clsDef(id),s=G.s,r={m:1,add:0,pen:0,inst:0},v=k=>clsVal(s,id,k),L=x=>G.log.unshift(x);if(_ssMorphed){const _just=!!a._ssJustMorphed;a._ssJustMorphed=0;if(!_just)r._ssTick=1;if(a.morphId==='spy'){r._ssSpy=1;L(`🎭 ${AN(t)} đang biến hình thành Gián Điệp (không sao chép được nội tại — đánh thường)!`)}else{r.mid=id;if(_just&&(c.k==='c'||c.k==='i')&&clsVal(s,id,'need')>=2){L(`🎭 ${AN(t)} hóa thân ${a.morphNm}: nạp sẵn 1/${clsVal(s,id,'need')} chuỗi nội tại!`);return r}}}
  const curMem=G.sd&&G.sd[t]&&G.sd[t][G.fi[t]],isClone=!!(curMem&&curMem.isClone),isSpyOn=!!(curMem&&curMem.spyInf);
  if(isClone){const pct=(G.tm&&G.tm[t]&&G.tm[t].dplSync>0)?100:(curMem.cloneDm||75);r.m*=pct/100;L(`👥 ${AN(t)} tấn công (${pct}% ST Phân Thân)!`)}
  else if(isSpyOn||r._ssSpy){}
@@ -3153,12 +3164,12 @@ function clsTip(i){const id=G.cls[i],c=clsDef(id),S=G.s,e=G.st[i],cc=e.cc||0,m=t
  if(e.pollen>0)st+=` · 🐝 Phấn Hoa ×${e.pollen} (${e.pollenTn||1}L)`;
  if(e.vkUndying>0)st+=` · 🩸 Bất Tử (${e.vkUndying}L)`;
  if(e.maxHpBonus>0)st+=` · ☀️ +${e.maxHpBonus} Max HP (${Math.max(1,(e.maxHpBonusT||2)-1)}L)`;
- const u=ULT[id];let rg='';try{const R=RGt(),gn=S.rgn==null?1:+S.rgn;if(u&&gn>0)rg=` · Nộ: ${Math.min(clsVal(S,id,'rn'),Math.round((R[i]||0)*clsVal(S,id,'rn')/100))}/${clsVal(S,id,'rn')} tầng`}catch(x){}
+ const u=ULT[id];let rg='';try{const R=RGt(),gn=S.rgn==null?1:+S.rgn;if(u&&gn>0){const _mx=rgMax(id);rg=` · Nộ: ${Math.min(_mx,R[i]||0)}/${_mx} tầng`}}catch(x){}
  return `<b>${c.ic} ${esc(c.pn)}</b><i>${esc(c.n)} · ${esc(c.w)}</i><span><u>Nội tại</u>${esc(clsFill(c.ds||(c.cd+' → '+c.ef),S,id))}</span>${u?`<span><u style="color:color-mix(in srgb,${u[3]} 78%,var(--ink))">Chiêu nộ · ${esc(u[1])}</u>${esc(clsFill(u[2],S,id))}</span>`:''}<em>${esc(st+rg)}</em>`}
 function clsBadge(i){const h=clsBadge0(i),k=h.indexOf('<span class="rdy">');return k<0?'<span class="aclt">'+h+'</span>':'<span class="aclt">'+h.slice(0,k)+'</span>'+h.slice(k)}
 function clsBadge0(i){const curMem=G.sd&&G.sd[i]&&G.sd[i][G.fi[i]];if(curMem&&curMem.isClone)return esc(`👥 Phân Thân · ${curMem.cloneTtl||1} lượt`);
  if(curMem&&curMem.spyInf)return esc(`🕵️ Trà trộn · ${curMem.spyInf.turns} lượt`);
- const id=G.cls[i],c=clsDef(id),e=G.st[i]||{},cc=e.cc||0,m=tmg(i);let x=`${c.ic} ${c.n}`;
+ const baseId=G.cls[i],e=G.st[i]||{},isMorph=baseId==='shapeshifter'&&e.morphId&&e.morphId!=='spy',id=isMorph?e.morphId:baseId,c=clsDef(id),cc=e.cc||0,m=tmg(i);let x=isMorph?`🎭→${c.ic} ${c.n}`:`${c.ic} ${c.n}`;
  if(id==='bountyhunter')x+=` · 🎯 +${m.bhPct||0}%`;
  else if(id==='headhunter')x+=` · 🪓 ${m.hhStk||0}/${clsVal(G.s,id,'cap')}`;
  else if(id==='maestro')x+=` · 🎻 ${m.tempo||0}/${clsVal(G.s,id,'cap')}`;
@@ -3168,7 +3179,7 @@ function clsBadge0(i){const curMem=G.sd&&G.sd[i]&&G.sd[i][G.fi[i]];if(curMem&&cu
  else if(c.k==='x'){}else if(id==='berserker'){const bn=e.bzd||0;x+=` · ${c.pn} +${bn*clsVal(G.s,id,'per')} (${bn}/${clsVal(G.s,id,'cap')})`}else if(c.k==='r')x+=` · ${c.pn} +${Math.min(clsVal(G.s,id,'cap'),clsVal(G.s,id,'per')*cc)}`;
  else{const n=clsVal(G.s,id,'need'),sel=!!(G.tsel&&!G.end&&G.tsel.t===i);let pc=cc;
   /* Chờ chọn đối thủ sau câu đúng: hiện trước chuỗi của câu này. Nếu nộ đã đầy thì chiêu nộ thay nội tại nên bộ đếm đứng yên */
-  const gn=G.s.rgn==null?1:+G.s.rgn,ultNow=sel&&!!(ULT[id]&&gn>0&&(RGt()[i]||0)>=100);
+  const gn=G.s.rgn==null?1:+G.s.rgn,ultNow=sel&&!!(ULT[id]&&gn>0&&(RGt()[i]||0)>=rgMax(id));
   if(sel&&!ultNow&&pc<n&&!psvLocked(i,e))pc++;
   x+=` · ${Math.min(pc,n)}/${n}`;
   if(id==='diver'&&e.divSt>0)x+=` · ⚓+${e.divSt}`;
@@ -3894,10 +3905,10 @@ function rgStepDown(t,k){
  if(G.sd){const tgtM=k!=null?G.sd[t][k]:G.sd[t][G.fi[t]];if(tgtM&&(tgtM.isClone||tgtM.spyInf||tgtM.isSpyShadow))return false}
  const R=RGt(),bench=G.sd&&k!=null&&k!==G.fi[t]&&G.sd[t][k],id=bench?bench.cls:G.cls[t];
  if(!id||!ULT[id])return false;
- const rn=Math.max(1,+clsVal(G.s,id,'rn')||2),curPct=bench?(bench.rg||0):(R[t]||0),cur=Math.min(rn,Math.round(curPct*rn/100));
+ const rn=rgMax(id),cur=Math.min(rn,Math.max(0,bench?(bench.rg||0):(R[t]||0)));
  if(cur<=0)return false;
- const rem=cur-1,nv=rem<=0?0:Math.min(100,Math.ceil(rem*100/rn));
- if(bench)bench.rg=nv;else R[t]=nv;
+ const rem=cur-1;
+ if(bench)bench.rg=rem;else R[t]=rem;
  return true;
 }
 function mercComplete(t,fromUlt){
@@ -4115,7 +4126,7 @@ CLS.push(
 {id:'nomad',n:'Du Mục',e:'Nomad',w:'Cung kỵ binh & tù và',pn:'Thảo Nguyên Tự Do',c:'#65a30d',ic:'🐎',k:'i',cd:'Đúng {need} câu liên tiếp',ef:'tích 1 tầng Lương Thảo (tối đa {cap} tầng). Mỗi khi phe mình đổi người ra sân, tiêu thụ 1 tầng để người mới ra sân hồi {hl}% HP tối đa và nhận +{dm}% ST cho đòn đánh đầu tiên (1v1 tự áp dụng lên bản thân)',p:[['need','Số câu đúng liên tiếp',1,10,2],['cap','Số tầng Lương Thảo tối đa',1,5,3],['hl','% HP tối đa hồi khi ra sân',5,50,15],['dm','% ST cộng cho đòn đầu tiên',5,100,25]]},
 {id:'queenbee',n:'Ong Chúa',e:'Queen Bee',w:'Quyền trượng tổ ong',pn:'Phấn Hoa Dẫn Ong',c:'#eab308',ic:'🐝',k:'c',cd:'Đúng {need} câu liên tiếp',ef:'gây {pc}% ST và gắn 1 tầng Phấn Hoa lên mục tiêu trong {tn} lượt (tối đa {cap} tầng). Mỗi khi bất kỳ đồng đội nào đánh trúng kẻ có Phấn Hoa, bầy ong chích thêm {sting}% HP tối đa mỗi tầng (sát thương chuẩn)',p:[['need','Số câu đúng liên tiếp',1,10,2],['pc','% sát thương đòn đánh',80,250,115],['cap','Số tầng Phấn Hoa tối đa',1,6,4],['sting','% HP tối đa mỗi tầng khi đồng đội đánh trúng',1,15,4],['tn','Số lượt Phấn Hoa',1,5,3]]},
 {id:'vknight',n:'Kỵ Sĩ Phục Hận',e:'Vengeance Knight',w:'Đại thương đen & băng tang đỏ',pn:'Sổ Huyết Thù',c:'#991b1b',ic:'🩸',k:'c',cd:'Đúng {need} câu liên tiếp (còn 1 câu khi ≥4 đồng đội gục)',ef:'gây {pc}% ST (+{bon}% ST mỗi đồng đội gục). Tiến hóa theo số đồng đội gục: ≥2 người gục: toàn đội +{tdm}% ST; ≥4 người gục: giảm còn 1 câu kích hoạt; còn 1 mình: miễn nhiễm Đóng Băng/Choáng và hồi {hl}% Max HP mỗi câu đúng',p:[['need','Số câu đúng liên tiếp ban đầu',1,10,2],['pc','% sát thương cơ bản',100,250,145],['bon','+% ST mỗi đồng đội đã gục',5,50,15],['tdm','+% ST toàn đội khi ≥2 đồng đội gục',5,60,20],['hl','% Max HP hồi mỗi câu đúng khi còn 1 mình',5,40,10]]},
-{id:'soulswapper',n:'Người Tráo Đổi',e:'Soul Swapper',w:'Cân hai đĩa & đồng hồ cát',pn:'Cán Cân Sinh Mệnh',c:'#0d9488',ic:'⚖️',k:'i',cd:'Đúng 1 câu liên tiếp',ef:'chọn 1 đồng đội dự bị để hoán đổi % HP hiện tại hoặc chuyển toàn bộ tầng nộ sang người đó, đồng thời bản thân hồi {hl}% HP tối đa và nhận khiên chặn {bp}% ST trong {tn} lượt (1v1 tự hồi máu & tạo khiên). Nộ +1, đầy ở tầng 4',p:[['need','Số câu đúng liên tiếp',1,10,1],['hl','% HP tối đa bản thân tự hồi',10,80,35],['bp','% ST khiên chặn',10,80,50],['tn','Số lượt khiên',1,5,2]]}
+{id:'soulswapper',n:'Người Tráo Đổi',e:'Soul Swapper',w:'Cân hai đĩa & đồng hồ cát',pn:'Cán Cân Sinh Mệnh',c:'#0d9488',ic:'⚖️',k:'i',cd:'Đúng 1 câu liên tiếp',ef:'chọn 1 đồng đội dự bị để hoán đổi % HP hiện tại hoặc chuyển 1 tầng nộ sang người đó, đồng thời bản thân hồi {hl}% HP tối đa và nhận khiên chặn {bp}% ST trong {tn} lượt (1v1 tự hồi máu & tạo khiên). Nộ +1, đầy ở tầng 4',p:[['need','Số câu đúng liên tiếp',1,10,1],['hl','% HP tối đa bản thân tự hồi',10,80,35],['bp','% ST khiên chặn',10,80,50],['tn','Số lượt khiên',1,5,2]]}
 );
 Object.assign(AVX,{
  doppelganger:mkAv('#0284c7','<path d="M36 48q23-28 46 0v-6H36z" fill="#0369a1"/><circle cx="59" cy="24" r="6" fill="#7dd3fc" stroke="#fff" stroke-width="2"/>','<rect x="92" y="28" width="5" height="106" rx="2" fill="#0ea5e9"/><circle cx="94.5" cy="22" r="10" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>'),
@@ -5671,7 +5682,7 @@ starcaller:(r,v)=>{r.fn=[(t)=>{tmg(t).mt={n:v('tn')+1,d:v('dmg'),pc:1};G.log.uns
 bloodpact:(r,v,a,t,L)=>{const p=Math.max(0,Math.min(v('cost'),G.sc[t]-1));if(p>0){aHurt.sac='drip';aHurt(t,p)}r.m=1+(v('mult')-1)*p/Math.max(1,v('cost'));L(`🩸 ${AN(t)} hiến tế ${p} HP: sát thương x${r.m.toFixed(1)}`)},
 hexer:(r,v)=>{r.fn=[(t,a,b,tn)=>{tmg(1-t).hex={n:v('tn'),d:v('dm'),pc:1};G.log.unshift(`👁️‍🗨️ ${tn} bị nguyền: ${v('tn')} lần trả lời đúng tới mất ${v('dm')}% HP đang có mỗi lần`)}]},
 eclipse:(r,v,a,t,L)=>{const m=tmg(t);if(!m.ec){r.m=v('mult');L(`☀️ ${AN(t)} Dạng Nhật: sát thương x${v('mult')}`)}else{a.ar=2;a.arp=v('dr');if(window.FXS)FXS.set(a,'ar','eclipse');const hh=Math.max(1,Math.round(G.sc[t]*v('hl')/100));aHeal(t,hh);L(`🌙 ${AN(t)} Dạng Nguyệt: giảm ${v('dr')}% sát thương nhận, hồi ${v('hl')}% HP hiện có (${hh} HP)`)}m.ec=m.ec?0:1},
-leech:(r,v,a,t,L)=>{r.fn=[(t,a,b,tn,cx)=>{if(!((cx.dd||0)>0))return;const gn=G.s.rgn==null?1:+G.s.rgn;if(!(gn>0))return;const R=RGt(),o=1-t,bench=G.sd&&G.lk!=null&&G.lk!==G.fi[o]&&G.sd[o][G.lk],oId=bench?bench.cls:G.cls[o],rnO=Math.max(1,+clsVal(G.s,oId,'rn')||2),rVal=bench?(bench.rg||0):(R[o]||0),curO=Math.min(rnO,Math.round(rVal*rnO/100)),k=Math.min(v('drain'),curO);if(k>0){const rem=curO-k,nv=rem<=0?0:Math.min(100,Math.ceil(rem*100/rnO));if(bench)bench.rg=nv;else R[o]=nv;L(`👹 ${AN(t)} hút ${k} tầng nộ của ${tn}!`)}else L(`👹 ${AN(t)} kích hoạt Rút Năng Lượng (${tn} chưa có nộ để hút)`);for(let i=0;i<Math.max(1,k);i++)rgGain(t)}]},
+leech:(r,v,a,t,L)=>{r.fn=[(t,a,b,tn,cx)=>{if(!((cx.dd||0)>0))return;const gn=G.s.rgn==null?1:+G.s.rgn;if(!(gn>0))return;const R=RGt(),o=1-t,bench=G.sd&&G.lk!=null&&G.lk!==G.fi[o]&&G.sd[o][G.lk],tSt=bench?bench.st:b,oId=bench?bench.cls:G.cls[o],rnO=rgMax(oId),curO=Math.min(rnO,Math.max(0,bench?(bench.rg||0):(R[o]||0))),k=(tSt&&tSt.ghs>0)?0:Math.min(v('drain'),curO);if(k>0){const rem=Math.max(0,curO-k);if(bench)bench.rg=rem;else R[o]=rem;L(`👹 ${AN(t)} hút ${k} tầng nộ của ${tn} (${rem}/${rnO})!`)}else L(`👹 ${AN(t)} kích hoạt Rút Năng Lượng (${tn} chưa có nộ để hút)`);for(let i=0;i<Math.max(1,k);i++)rgGain(t)}]},
 thief:(r,v,a,t,L)=>{r.fn=[(t,a,b,tn,cx)=>{if(!((cx.dd||0)>0))return;let n=0;const sk=[];BUFK.forEach(k=>{if(b[k]>0){stealOneStat(a,b,k);sk.push(k);(BUFC[k]||[]).forEach(c=>sk.push(c));n++}});if(n>0&&a===G.st[G.turn])['ut','illu','ar','im','spT','dgt','sgt','ncbt','thT','hbT','cpT','tdrT','lkn','pht','cbn','cmT','gsT'].forEach(k=>{if(sk.includes(k)&&a[k]===1)a[k]=2});L(n?`🦝 ${AN(t)} móc túi: cướp toàn bộ ${n} buff của ${tn} cộng dồn cho mình!`:`🦝 ${AN(t)} móc túi nhưng ${tn} không có buff nào`)}]},
 bomber:(r,v,a,t,L)=>{r.fn=[(t,a,b,tn,cx)=>{const dd=cx&&cx.dd||0;if(!G.sd||!(dd>0))return;const o=1-t,sp=Math.round(dd*v('pc')/100);if(sp<=0)return;let n=0;
   G.sd[o].forEach((m,k)=>{if(m.dead||m.isSpyShadow||m.spyInf||k===G.fi[o]||k===G.lk)return;aHurt(o,sp,k);n++});if(n)L(`💣 Nổ Lan: ${n} thành viên hàng chờ nhận ${sp} sát thương`)}]},
@@ -5682,7 +5693,7 @@ chronostriker:(r,v,a,t,L)=>{const el=G.qElapsed||0,lim=G.qLimit||(G.tz?G.tz.q:45
 mirrorblade:(r,v,a,t,L)=>{const st=a.mbStore||0,bon=st>0?Math.min(v('cap'),Math.max(1,Math.round(st*v('pct')/100))):0;a.mbStore=0;r.m=v('pc')/100;if(bon>0){r.add=(r.add||0)+bon;L(`🪞 ${AN(t)} Kính Phản Chiếu: trả lại ${bon} ST tích trữ (từ ${st} HP mất)!`)}else L(`🪞 ${AN(t)} Kính Phản Chiếu: ${v('pc')}% ST`)},
 siegebreaker:(r,v,a,t,L)=>{const o=1-t,b=tgS(o),shK=['sh','ts','gs','ab','ar','sp'],had=!!(b&&!(b.ghs>0)&&shK.some(k=>b[k]>0));r.m=v('pc')/100;if(had){r.m=(v('pc')+v('brk'))/100;r.pierce=1;if(b.shIm>0){b.shIm--;L(`🏰 Mục tiêu kháng phá khiên, nhưng ${AN(t)} vẫn gây ${v('pc')+v('brk')}% ST!`)}else{shK.forEach(k=>{b[k]=0});delete b.spT;delete b.gsT;L(`💥 ${AN(t)} Đột Kích Khiên Thành: phá sạch khiên/giáp, +${v('brk')}% ST!`)}(r.fn=r.fn||[]).push((t2,a2,b2,tn2,cx)=>{const dd=cx&&cx.dd||0;if(!(dd>0)||!G.sd)return;const o2=1-t2,T=G.sd[o2],tg=G.lk!=null?G.lk:G.fi[o2],sp=Math.max(1,Math.round(dd*v('spl')/100)),nb=[];for(let i=tg-1;i>=0;i--){const m=T[i];if(!m.dead&&!m.isClone&&!m.isSpyShadow&&!m.spyInf&&!(m.st&&m.st.ghs>0)&&m.hp>0){nb.push(i);break}}for(let i=tg+1;i<T.length;i++){const m=T[i];if(!m.dead&&!m.isClone&&!m.isSpyShadow&&!m.spyInf&&!(m.st&&m.st.ghs>0)&&m.hp>0){nb.push(i);break}}nb.forEach(k=>{aHurt(o2,sp,k);L(`💥 Sóng xung kích lan ${sp} ST sang ${T[k].nm}!`)})})}else L(`💥 ${AN(t)} Đột Kích: ${v('pc')}% ST`)},
 fogweaver:(r,v,a,t,L)=>{r.m=v('pc')/100;(r.fn=r.fn||[]).push(t2=>{const mo=tmg(1-t2),tn=v('tn');mo.fogQ=Math.max(mo.fogQ||0,tn);mo.fogHud=Math.max(mo.fogHud||0,tn);L(`🌫️ Màn Sương Mù Mịt: ${tmN(1-t2)} bị làm mờ đáp án & che HP/hiệu ứng trong ${tn} lượt!`)})},
-spellbreaker:(r,v,a,t,L)=>{const o=1-t,b=tgS(o),cnt=b?BUFK.filter(k=>b[k]>0).length:0,bon=Math.min(v('cap'),cnt*v('per'));r.m=(v('pc')+bon)/100;if(cnt>0)L(`⛓️‍💥 ${AN(t)} Đoạn Tuyệt Ma Lực: +${bon}% ST (${cnt} buff)!`);(r.fn=r.fn||[]).push((t2,a2,b2,tn2,cx)=>{if(!((cx.dd||0)>0))return;const gn=G.s.rgn==null?1:+G.s.rgn;if(!(gn>0))return;const o2=1-t2,R=RGt(),bench=G.sd&&G.lk!=null&&G.lk!==G.fi[o2]&&G.sd[o2][G.lk],oid=bench?bench.cls:G.cls[o2],rnO=Math.max(1,+clsVal(G.s,oid,'rn')||2),curR=bench?(bench.rg||0):(R[o2]||0),curS=Math.min(rnO,Math.round(curR*rnO/100));if(curS>0){const ns=curS-1,nv=ns<=0?0:Math.min(100,Math.ceil(ns*100/rnO));if(bench)bench.rg=nv;else R[o2]=nv;L(`⛓️‍💥 ${AN(t2)} đánh rớt 1 tầng nộ của ${tn2} (${ns}/${rnO})!`)}else L(`⛓️‍💥 ${AN(t2)} đánh trúng ${tn2} (chưa có tầng nộ)`)})},
+spellbreaker:(r,v,a,t,L)=>{const o=1-t,b=tgS(o),cnt=b?BUFK.filter(k=>b[k]>0).length:0,bon=Math.min(v('cap'),cnt*v('per'));r.m=(v('pc')+bon)/100;if(cnt>0)L(`⛓️‍💥 ${AN(t)} Đoạn Tuyệt Ma Lực: +${bon}% ST (${cnt} buff)!`);(r.fn=r.fn||[]).push((t2,a2,b2,tn2,cx)=>{if(!((cx.dd||0)>0))return;const gn=G.s.rgn==null?1:+G.s.rgn;if(!(gn>0))return;const o2=1-t2,R=RGt(),bench=G.sd&&G.lk!=null&&G.lk!==G.fi[o2]&&G.sd[o2][G.lk],tSt=bench?bench.st:b2,oid=bench?bench.cls:G.cls[o2],rnO=rgMax(oid),curS=(tSt&&tSt.ghs>0)?0:Math.min(rnO,Math.max(0,bench?(bench.rg||0):(R[o2]||0)));if(curS>0){const ns=Math.max(0,curS-1);if(bench)bench.rg=ns;else R[o2]=ns;L(`⛓️‍💥 ${AN(t2)} đánh rớt 1 tầng nộ của ${tn2} (${ns}/${rnO})!`)}else L(`⛓️‍💥 ${AN(t2)} đánh trúng ${tn2} (chưa có tầng nộ)`)})},
 banshee:(r,v,a,t,L)=>{r.m=v('pc')/100;(r.fn=r.fn||[]).push((t2,a2,b2,tn2)=>{if(b2&&!(b2.ghs>0)){b2.silenced=Math.max(b2.silenced||0,v('tn'));b2.silPct=Math.max(b2.silPct||0,v('pct'));L(`👻 ${tn2} dính Tiếng Khóc Ai Oán (${v('tn')} lượt): hồi máu/buff tự chịu ${v('pct')}% Max HP!`)}})},
 voidcleaver:(r,v,a,t,L)=>{if(!G.sd){r.pen=.5;r.m=(v('pc')+v('back'))/100;L(`⚫ ${AN(t)} Trảm Không Gian (1v1): xuyên 50% giáp, ${v('pc')+v('back')}% ST!`);return}r.m=v('pc')/100;(r.fn=r.fn||[]).push((t2,a2,b2,tn2,cx)=>{if(!((cx.dd||0)>0))return;const o2=1-t2,T=G.sd[o2],tg=G.lk!=null?G.lk:G.fi[o2];let bk=-1;for(let k=T.length-1;k>=0;k--){const m=T[k];if(k!==tg&&!m.dead&&!m.isClone&&!m.isSpyShadow&&!m.spyInf&&!(m.st&&m.st.ghs>0)&&m.hp>0){bk=k;break}}if(bk>=0){const dm=Math.max(1,Math.round((cx.pre||cx.dd)*v('back')/100));aHurt(o2,dm,bk);L(`⚫ Trảm Không Gian: chém thẳng ${T[bk].nm} ở cuối hàng chờ ${dm} ST!`)}})}});
 Object.assign(CI,{
@@ -5756,8 +5767,8 @@ function a7TeamLine(i){if(fogOn(i))return'';const m=G.tm&&G.tm[i],o=[],full=[],a
  const iu=Math.max(0,...G.sd[i].filter(x=>!x.dead&&!x.isSpyShadow&&!x.spyInf&&x.st).map(x=>x.st.illu||0));if(iu>0)add('💨','né mọi đòn '+iu+' lượt');
  const ng=[],ngp=[];try{const lv=G.sd[i].filter(x=>!x.dead&&!x.isSpyShadow&&!x.spyInf&&x.st);if(false)A7C.forEach(x=>{if(x[4]===1&&lv.every(mm=>stIcOn(mm.st,x))){if(x[0]==='ahl')ngp.push(x[2]);else ng.push((String(x[1]).charAt(0)==='<'?'':x[1]+' ')+x[2])}})}catch(_e){}
  return (o.length||ng.length||ngp.length)?`<div class="a7tl" title="${esc(full.concat(ng,ngp).join(' | '))}">${esc(o.join(' · '))}${(ng.length||ngp.length)?(o.length?' · ':'')+'<b class="a7tn">'+esc((ng.length?'⚠ '+ng.join(' · '):'')+(ng.length&&ngp.length?' · ':'')+ngp.join(' · '))+'</b>':''}</div>`:''}
-function a7Rg(m){try{if(m.dead||m.isSpyShadow||m.spyInf||!(m.hp>0)||!ULT[m.cls]||m.isClone||(m.st&&m.st.noRg>0))return'';const gn=G.s.rgn==null?1:+G.s.rgn;if(!(gn>0))return'';const n=Math.max(1,+clsVal(G.s,m.cls,'rn')||2),r=Math.min(100,m.rg||0),t=Math.min(n,Math.round(r*n/100));if(t<=0)return'';return t>=n?'<i class="a7rg full"><b>🔥</b><b>🔥</b><b>🔥</b></i>':`<i class="a7rg" style="--f:${t/n}"></i>`}catch(e){return''}}
-function a7RgT(m){try{if(m.dead||m.isSpyShadow||m.spyInf||!ULT[m.cls]||m.isClone||(m.st&&m.st.noRg>0))return'';const n=Math.max(1,+clsVal(G.s,m.cls,'rn')||2),t=Math.min(n,Math.round(Math.min(100,m.rg||0)*n/100));return' · ⚡ Nộ: '+t+'/'+n+' tầng'}catch(e){return''}}
+function a7Rg(m){try{if(m.dead||m.isSpyShadow||m.spyInf||!(m.hp>0)||!ULT[m.cls]||m.isClone||(m.st&&m.st.noRg>0))return'';const gn=G.s.rgn==null?1:+G.s.rgn;if(!(gn>0))return'';const n=rgMax(m.cls),t=Math.min(n,Math.max(0,m.rg||0));if(t<=0)return'';return t>=n?'<i class="a7rg full"><b>🔥</b><b>🔥</b><b>🔥</b></i>':`<i class="a7rg" style="--f:${t/n}"></i>`}catch(e){return''}}
+function a7RgT(m){try{if(m.dead||m.isSpyShadow||m.spyInf||!ULT[m.cls]||m.isClone||(m.st&&m.st.noRg>0))return'';const n=rgMax(m.cls),t=Math.min(n,Math.max(0,m.rg||0));return' · ⚡ Nộ: '+t+'/'+n+' tầng'}catch(e){return''}}
 function a7s0(i,av){if(!G.sd){const cd=a7Cards(i);return `<div class="a7s s${i}" style="--c:${GC[i]}"><div class="a7ct">${i?av(i)+cd:cd+av(i)}</div></div>`}const T=G.sd[i],f=G.fi[i],sw=(G.swc||[])[i],nx0=nxt7(i,f),nx=nx0===f?-1:nx0,sl=G.tsel&&!G.end&&i===1-G.tsel.t,hm=G.hitm,fogH=!!(i!==G.turn&&G.tm&&G.tm[G.turn]&&G.tm[G.turn].fogHud>0),
  bk=T.map((m,k)=>{if(k===f)return'';if(m.isClone&&m.dead)return'';
   if(m.isSpyShadow){return `<div data-mk="${k}" class="a7m spyshd" title="${esc(m.nm)} đang trà trộn ở đội đối phương (vị trí tạm thời, hệ thống bỏ qua lượt)"><span class="a7sTag">🕵️ Bóng</span><div class="a7a">${clsAv(m.cls)}</div><div class="a7nm">${esc(m.nm)}</div><div class="a7h"><i style="width:0%"></i></div><div class="a7bf"></div></div>`}
@@ -6398,26 +6409,28 @@ function tacDo(v){const P=G.tacP;if(!P)return;
 /* Bảng chọn Chiến lược gia / Thần bài hiện TRƯỚC khi trừ máu để buff cộng vào chính đòn đánh */
 function tacPre(ok){
  if(!ok||G._tacPreDone||G.end)return false;
- const t=G.turn,id=G.cls&&G.cls[t];if(id!=='tact'&&id!=='gambit'&&id!=='archivist'&&id!=='architect'&&id!=='soulswapper')return false;
+ const t=G.turn,baseId=G.cls&&G.cls[t];if(!baseId)return false;
  const cm=G.sd&&G.sd[t]&&G.sd[t][G.fi[t]];if(cm&&(cm.spyInf||cm.isClone))return false;
  if(!(G.sc[t]>0))return false;
  const a=G.st[t];if(!a)return false;
- const gain=G.s.rgn==null?1:+G.s.rgn,isUlt=gain>0&&(RGt()[t]||0)>=100&&!!ULT[id];
+ const gain=G.s.rgn==null?1:+G.s.rgn,isUlt=gain>0&&(RGt()[t]||0)>=rgMax(baseId)&&!!ULT[baseId];
+ const effId=(!isUlt&&baseId==='shapeshifter'&&a.morphId&&a.morphId!=='spy')?a.morphId:baseId;
+ if(effId!=='tact'&&effId!=='gambit'&&effId!=='archivist'&&effId!=='architect'&&effId!=='soulswapper'&&effId!=='shapeshifter')return false;
  let mode=null;
  if(isUlt){
-  if(id==='tact')mode='ult';
-  else if(id==='archivist'){const arc=tmg(t).arc;if(arc&&arc.total>0)mode='arc_ult'}
-  else if(id==='soulswapper')mode='ssw_ult'
+  if(baseId==='tact')mode='ult';
+  else if(baseId==='archivist'){const arc=tmg(t).arc;if(arc&&arc.total>0)mode='arc_ult'}
+  else if(baseId==='soulswapper')mode='ssw_ult'
  }else{
-  
   if(!psvLocked(t,a)){
-   const nd=clsVal(G.s,id,'need');
+   const nd=clsVal(G.s,effId,'need');
    if((a.cc||0)+1>=nd){
-    if(id==='gambit')mode='gambit';
-    else if(id==='tact')mode='basic';
-    else if(id==='archivist'){const arc=tmg(t).arc;if(arc&&arc.total>0)mode='arc_psv'}
-    else if(id==='architect'){const ar=archInit(t);if(ARCH_PARTS.some(x=>!ar.parts[x[0]]))mode='arch_psv'}
-    else if(id==='soulswapper')mode='ssw_psv'
+    if(effId==='gambit')mode='gambit';
+    else if(effId==='tact')mode='basic';
+    else if(effId==='archivist'){const arc=tmg(t).arc;if(arc&&arc.total>0)mode='arc_psv'}
+    else if(effId==='architect'){const ar=archInit(t);if(ARCH_PARTS.some(x=>!ar.parts[x[0]]))mode='arch_psv'}
+    else if(effId==='soulswapper')mode='ssw_psv';
+    else if(effId==='shapeshifter')mode='ss_psv'
    }
   }
  }
@@ -6436,9 +6449,19 @@ function tacPre(ok){
   G.tacP.fin=()=>{G._tacPreDone=1;G.lock=1;gT(()=>gArenaB(ok),350)};
   return true;
  }
+ if(mode==='ss_psv'){
+  a.cc=0;
+  G.lock=1;ssOpenPopup(t,a);
+  if(!G.tacP){G._tacPreDone=1;return false}
+  G.tacP.pre=1;
+  G.tacP.fin=()=>{G._tacPreDone=1;G.lock=1;gT(()=>gArenaB(ok),450)};
+  return true;
+ }
  if(mode==='ssw_psv'||mode==='ssw_ult'){
+  if(mode==='ssw_ult'){RGt()[t]=0;G._sswUltSpent=1}
   G.lock=1;sswOpenPopup(t,mode==='ssw_ult');
-  if(!G.tacP)return false;
+  if(G.tacP&&mode==='ssw_psv')G.tacP._psvWillGainRg=1;
+  if(!G.tacP){G._tacPreDone=1;return false}
   G.tacP.pre=1;
   G.tacP.fin=()=>{G._tacPreDone=1;G.lock=1;gT(()=>gArenaB(ok),350)};
   return true;
@@ -6923,7 +6946,7 @@ function ultAnim(cid,t,tk){
  setTimeout(()=>{UFX.l.forEach(e=>e.remove());UFX.l=[]},d+500);return d}
 function ultPre(ok){const t=G.turn,cid=G.cls&&G.cls[t],R=RGt(),gain=G.s.rgn==null?1:+G.s.rgn;
  if(G.sd&&G.sd[t]&&G.sd[t][G.fi[t]]&&G.sd[t][G.fi[t]].spyInf)return false;
- if(!ULT[cid]||!(gain>0)||R[t]<100)return false;
+ if(!ULT[cid]||!(gain>0)||((R[t]||0)<rgMax(cid)&&!G._sswUltSpent))return false;
  const u=ULT[cid];if(cid==='gambler')G.gmb=gmbRoll();G.ultGo=1;G.lock=1;fxq({k:'big',ic:u[0],tx:u[1],sub:clsFill(u[2],G.s,cid),c:u[3]});gDraw();
  gT(()=>{let d=300;window.ULTIMP_L=[];try{d=ultAnim(cid,t,G.tk)}catch(e){console.error(e)}if(d>=1500)ultSync(ok,d);else gT(()=>gArenaB(ok),d)},1800);return true}
 
@@ -6935,12 +6958,12 @@ function gArenaB(ok){
  G._pendSpyInf=null;
  if(ok&&G.ph&&G.ph.hide)G.ph.hide=0;
  const pickedIdx=G.lastPick!=null?G.lastPick:-1;G.lastPick=-1;const qFake=G.q&&Array.isArray(G.q.fake)?G.q.fake:null,qTrick=G.q&&G.q.trickMeta;
- G.ga=0;G.nb=null;G.nbs=null;G.njUlt=0;const t=G.turn,spyCur=G.sd&&G.sd[t]&&G.sd[t][G.fi[t]],isSpyTurn=!!(spyCur&&spyCur.spyInf),hy=!isSpyTurn&&ok&&hypTake(t),o=hy?t:1-t,a=G.st[t];let tk0=G.sd?(!hy&&G.tk!=null&&G.sd[o][G.tk]&&!G.sd[o][G.tk].dead&&!G.sd[o][G.tk].isSpyShadow&&!G.sd[o][G.tk].spyInf?G.tk:G.fi[o]):null,bm=G.sd?G.sd[o][tk0]:null,b=bm?bm.st:G.st[o],tn=bm?bm.nm:AN(o);const isDcPick=!hy&&!!G.tkDecoy;G.tk=null;G.tkDecoy=0;G.lk=tk0;(G.ld=G.ld||[0,0])[t]=0;G.ev={f:[],atk:-1,hit:-1,fx:-1,fxt:t};
+ G.ga=0;G.nb=null;G.nbs=null;G.njUlt=0;const t=G.turn,spyCur=G.sd&&G.sd[t]&&G.sd[t][G.fi[t]],isSpyTurn=!!(spyCur&&spyCur.spyInf),hy=!isSpyTurn&&ok&&hypTake(t),o=hy?t:1-t,a=G.st[t];let tk0=G.sd?(!hy&&G.tk!=null&&G.sd[o][G.tk]&&!G.sd[o][G.tk].dead&&!G.sd[o][G.tk].isSpyShadow&&!G.sd[o][G.tk].spyInf?G.tk:G.fi[o]):null,bm=G.sd?G.sd[o][tk0]:null,b=bm?bm.st:G.st[o],tn=bm?bm.nm:AN(o);const isDcPick=!hy&&!!G.tkDecoy;G.tk=null;G.tkDecoy=0;G.lk=tk0;(G.ld=G.ld||[0,0])[t]=0;G.ev={f:G._sswPreEv?G._sswPreEv.slice():[],atk:-1,hit:-1,fx:-1,fxt:t};G._sswPreEv=null;
  if(a.kn){if(a.knw)a.knw=0;else{const v=a.kn;a.kn=0;if(ok){aHeal(t,v);G.log.unshift(`📖 Sách Tri Thức: ${AN(t)} trả lời đúng, hồi ${v} HP`)}else G.log.unshift(`📖 Sách Tri Thức: ${AN(t)} trả lời sai, không được hồi HP`)}}
  if(ok&&!isSpyTurn){const lm=G.tm&&G.tm[t];if(lm&&lm.lorh>0&&lm.lorhv>0){aHeal(t,lm.lorhv);G.log.unshift(`📜 Thư Viện Vô Tận: ${AN(t)} trả lời đúng, hồi ${lm.lorhv} HP`)}}
  const ok2=ok&&G.sc[t]>0;
  if(isSpyTurn){spyTrapTrigger(spyCur,t,ok);G.ev.atk=-1}
- else if(ok2){const isUltPre=(G.s.rgn==null||+G.s.rgn>0)&&(RGt()[t]||0)>=100;
+ else if(ok2){const isUltPre=(G.s.rgn==null||+G.s.rgn>0)&&(RGt()[t]||0)>=rgMax(G.cls&&G.cls[t]);
   let vndSlip=0;if(!hy){const vm=G.tm&&G.tm[t]&&G.tm[t].vnd;if(vm&&vm.n>0&&(!isUltPre||vm.ult)){vm.n--;if(vm.n<=0)delete G.tm[t].vnd;if(G.sd){const al=G.sd[o].map((m,k)=>(!m.dead&&!m.isSpyShadow&&!m.spyInf&&k!==tk0)?k:-1).filter(k=>k>=0);if(al.length){tk0=al[Math.random()*al.length|0];G.lk=tk0;bm=G.sd[o][tk0];b=bm.st;tn=bm.nm;G.log.unshift(`🎭 Lạc Hướng! ${AN(t)} bị đổi mục tiêu sang ${tn}!`)}else if(Math.random()*100<(vm.ch||45))vndSlip=1}else if(Math.random()*100<(vm.ch||45))vndSlip=1}}
   if(!ds){hexTick(t);rgPre(t,a,b,o)}let d=Math.max(1,Math.round(+G.q.p||1));const base=d;G.dgn=0;G.atkDg=null;G.ilrPend=0;const cx=ds?{m:1+(ds.dmgBonus||0)/100,add:0,pen:0,inst:0}:clsAtk(t,a),isUlt=!ds&&G.ult0===t;G.ult0=null;if(ds&&ds.dmgBonus>0)G.log.unshift(`🔍 Vạch Trần Bí Mật: ${AN(t)} trả lời đúng câu hỏi thay thế, +${ds.dmgBonus}% ST!`);
   const hypDm=G.hypDmg||0;G.hypDmg=0;let bioHit=0;
@@ -7047,7 +7070,7 @@ GV.arena=function(){bloodSync();try{[0,1].forEach(bioSwapApply)}catch(e){}const 
  const oppAll=!!(ev.rv&&ev.rv.length)&&ev.rv.every(x=>AOPP.includes(x)),rv=(ev.rv||[]).map((gi,n)=>{const g=GF[gi],r=RAR[aR(gi)],op=AOPP.includes(gi);return `<div class="rvc rvn" data-ra="${aR(gi)}" data-rt="${op?1-G.turn:G.turn}" data-n="${n}"${op?' data-opp="1"':ev.rk!=null?` data-rk="${ev.rk}"`:''} style="--c:${r[1]}"><span class="rvj">${g[3]}</span>${op?'':`<div class="rvi"><b>${g[0]}</b><em class="rar">${r[0]}</em><small>${esc(g[2])}</small></div>`}</div>`}).join('');
  return `<div class="arn${G.sd?' a7':''}${ev.ult?' ulth':''}${ev.psv?' psvh':''}${rv?' evd':''}${G.en?' ev-'+G.en.id:''}${ev.f.some(x=>x.k===''&&Math.abs(parseInt(x.s))>=15)&&!ev.psv?' shk':''}"${oppAll?' style="--rp:.7s"':(rv&&!ev.from?' style="--rp:.45s"':'')}>${a7s(0,av)}<b>VS</b>${a7s(1,av)}${ultCard(tp)}</div>`+(rv?`<div class="rvl">${rv}</div>`:'')+(gs?gsPanel(gs):'')+(os?osPanel(os):'')+(rs?rsPanel(rs):'')+(G.tz&&!gs&&!rs&&!os&&(!ph||tp)?`<div class="acd">${cdBar('acdq','⏱',G.tl,tp?tp.max:G.tz.q,tp?'Chọn mục tiêu':'Thời gian')}<button class="b g acdp" data-gg="tp" title="Tạm dừng / tiếp tục">${G.tpause?'▶':'⏸'}</button></div>`:'')+(!G.tz&&!gs&&!rs&&!os&&!ph&&!tp&&!G.tacP&&G.cls&&G.cls[G.turn]==='chronostriker'&&chOn()?`<div class="acd">${(window.csClkHTML?csClkHTML(G.cTl==null?45:G.cTl):cdBar('chrono_cd','⚡',G.cTl==null?45:G.cTl,45,'Quang tốc'))}<button class="b g acdp" data-gg="tp" title="Tạm dừng / tiếp tục">${G.tpause?'▶':'⏸'}</button></div>`:'')+(G.en?`<div class="evb" style="--c:${EVD[G.en.id][3]}">${EVD[G.en.id][0]} ${EVD[G.en.id][1]} · còn ${G.en.left} lượt: ${EVD[G.en.id][2]}</div>`:'')+fxHTML()+(ph?'':`<div class="gqw${G.gf>=0&&!rv&&!tp&&!gs&&!G.detSteal?'':' nogf'}">${G.gf>=0&&!rv&&!tp&&!gs&&!G.detSteal?'<span class="bgb" aria-hidden="true">🎁</span>':''}${gQH(gTurn()+gNum('Câu '+qn+'/'+tot).replace('class="gnum"','class="gnum qn"')+gNum('Đúng = '+Math.max(1,Math.round(+G.q.p||1))+' điểm')+(tp?'':qfxH(!gs&&!os&&!rs&&!G.end)),G.q.q)}</div>`)+(tp?tgBanner(tp):ph?((gs||os||rs)?'':phHTML(ph)):gOpts())+`${G.tacP?tacHTML():''}`};
 /* Thẻ chiêu nộ ở giữa hai nhân vật khi đang chọn mục tiêu mà nộ đã đầy */
-function ultCard(tp){if(!tp||!G.cls)return'';const t=tp.t,cid=G.cls[t],u=ULT[cid],g=G.s.rgn==null?1:+G.s.rgn;if(G.sd&&G.sd[t]&&G.sd[t][G.fi[t]]&&G.sd[t][G.fi[t]].spyInf)return'';if(!u||!(g>0)||RGt()[t]<100)return'';
+function ultCard(tp){if(!tp||!G.cls)return'';const t=tp.t,cid=G.cls[t],u=ULT[cid],g=G.s.rgn==null?1:+G.s.rgn;if(G.sd&&G.sd[t]&&G.sd[t][G.fi[t]]&&G.sd[t][G.fi[t]].spyInf)return'';if(!u||!(g>0)||(RGt()[t]||0)<rgMax(cid))return'';
  return `<div class="ucd" style="--c:${u[3]}"><span class="ui">${u[0]}</span><b>${esc(u[1])}</b><small>${clsFill(u[2],G.s,cid)}</small><em>⚡ Chiêu nộ sẽ kích hoạt ở đòn này</em></div>`}
 /* ===== Thanh nộ + chiêu tối thượng, combo, sự kiện ngẫu nhiên ===== */
 const UL=(id,k)=>clsVal(G.s,id,k),ultCap=()=>Math.max(1,Math.round(G.s.hp*(G.s.ucap==null?60:(+G.s.ucap||60))/100)),ULP={
@@ -7424,9 +7447,12 @@ hypno(c){const{b,a,arv}=c,px=b.x,py=b.t-90,L=80,k=[],N=24;
   return 4400}});
 
 const EVD={ice:['❄️','BÃO BĂNG','Mỗi đòn đánh có 25% cơ hội đóng băng đối thủ','#8fdcff'],blood:['🩸','MƯA MÁU','Mọi đòn đánh hút 30% sát thương thành HP','#ef4444'],gold:['✨','GIỜ VÀNG','Mọi đòn đánh gây x2 sát thương','#facc15'],gift:['🎁','MƯA QUÀ','Mọi câu hỏi đều có hộp quà','#22c55e']};
-const RGt=()=>(G.rg=G.rg||[0,0]),CBt=()=>(G.cb=G.cb||[0,0]),fxq=o=>(G.fxq=G.fxq||[]).push(o);
+const rgMax=id=>{const cid=id||'sword';if(!ULT[cid])return 2;return Math.max(1,+clsVal(G&&G.s,cid,'rn')||2)};
+const rgNorm=(v,id)=>{const mx=rgMax(id);v=Math.max(0,Math.round(+v||0));if(v>mx){return Math.min(mx,Math.round(v*mx/100))}return v};
+function rgEnsureLayers(){if(!G||G._rgLayers)return;G._rgLayers=1;if(G.rg&&G.cls)[0,1].forEach(i=>{if(G.rg[i]!=null)G.rg[i]=rgNorm(G.rg[i],G.cls[i])});if(G.sd)[0,1].forEach(i=>(G.sd[i]||[]).forEach(m=>{if(m&&m.rg!=null)m.rg=rgNorm(m.rg,m.cls)}))}
+const RGt=()=>(rgEnsureLayers(),G.rg=G.rg||[0,0]),CBt=()=>(G.cb=G.cb||[0,0]),fxq=o=>(G.fxq=G.fxq||[]).push(o);
 function rgPre(t,a,b,o){const R=RGt(),C=CBt(),gain=G.s.rgn==null?1:+G.s.rgn,cid=G.cls&&G.cls[t];
- if(gain>0&&R[t]>=100){const u=ULT[cid]||['💥','CHIÊU TỐI THƯỢNG','+15 sát thương','#f59e0b',a=>{a.ex=(a.ex||0)+15}];R[t]=0;FXS.run(cid,()=>u[4](a,b,t,o));if(!G.ultGo)fxq({k:'big',ic:u[0],tx:u[1],sub:ULT[cid]?clsFill(u[2],G.s,cid):u[2],c:u[3]});G.ultGo=0;if(G.ev)G.ev.ult=1;G.ult0=t;G.log.unshift(`💥 ${AN(t)} tung chiêu tối thượng ${u[1]}!`)}
+ if(gain>0&&((R[t]||0)>=rgMax(cid)||G._sswUltSpent)){const u=ULT[cid]||['💥','CHIÊU TỐI THƯỢNG','+15 sát thương','#f59e0b',a=>{a.ex=(a.ex||0)+15}];if(!G._sswUltSpent)R[t]=0;G._sswUltSpent=0;FXS.run(cid,()=>u[4](a,b,t,o));if(!G.ultGo)fxq({k:'big',ic:u[0],tx:u[1],sub:ULT[cid]?clsFill(u[2],G.s,cid):u[2],c:u[3]});G.ultGo=0;if(G.ev)G.ev.ult=1;G.ult0=t;G.log.unshift(`💥 ${AN(t)} tung chiêu tối thượng ${u[1]}!`)}
  C[t]++;const n=C[t];
  if(n===3){aHeal(t,4);fxq({k:'sm',ic:'🔥',tx:'COMBO x3',sub:'Hồi 4 HP',c:'#fb923c'});G.log.unshift(`🔥 ${AN(t)} combo x3: hồi 4 HP`)}
  else if(n===5){a.ab=(a.ab||0)+6;fxq({k:'sm',ic:'🔥',tx:'COMBO x5',sub:'Nhận khiên 6',c:'#f97316'});G.log.unshift(`🔥 ${AN(t)} combo x5: nhận khiên 6`)}
@@ -7449,7 +7475,7 @@ function bloodSync(){const id=(G&&G.k==='arena'&&G.en&&!G.end)?G.en.id:null,el=d
   d.innerHTML=h;document.body.appendChild(d);if(!bloodSync.rs){bloodSync.rs=1;window.addEventListener('resize',bloodPos);window.addEventListener('scroll',bloodPos,true)}}
  requestAnimationFrame(bloodPos)}
 function evTick(){if(!G.en)return;if(--G.en.left<=0){G.log.unshift(`⌛ Sự kiện ${EVD[G.en.id][1]} đã kết thúc`);G.en=null;G.evcd=2}}
-const rgHTML=i=>{const r=Math.min(100,RGt()[i]),c=CBt()[i],rn=Math.max(1,+clsVal(G.s,G.cls[i],'rn')||2);return `<div class="rgb${r>=100?' full':''}" title="Thanh nộ: mỗi lần kích hoạt nội tại nhận 1 tầng, đầy thì đòn đánh kế tiếp tung chiêu tối thượng"><i style="width:${r}%"></i><span>${r>=100?'⚡ TỐI THƯỢNG SẴN SÀNG':'⚡ '+Math.min(rn,Math.round(r*rn/100))+'/'+rn+' tầng'}</span></div>${c>1?`<div class="cmbb">🔥 Combo x${c}</div>`:''}`};
+const rgHTML=i=>{const rn=rgMax(G.cls[i]),cur=Math.min(rn,Math.max(0,RGt()[i]||0)),pct=Math.round(cur/rn*100),c=CBt()[i];return `<div class="rgb${cur>=rn?' full':''}" title="Thanh nộ: mỗi lần kích hoạt nội tại nhận 1 tầng, đầy thì đòn đánh kế tiếp tung chiêu tối thượng"><i style="width:${pct}%"></i><span>${cur>=rn?'⚡ TỐI THƯỢNG SẴN SÀNG':'⚡ '+cur+'/'+rn+' tầng'}</span></div>${c>1?`<div class="cmbb">🔥 Combo x${c}</div>`:''}`};
 const fxHTML=()=>{const q=G.fxq||[];G.fxq=null;return q.map((x,n)=>`<div class="ult ${x.k}" style="--c:${x.c};--n:${n}"><i>${x.ic}</i><b>${x.tx}</b><small>${x.sub}</small></div>`).join('')};
 const stc=e=>{if(!e)return'';const SK=window.FXS?window.FXS.cls(e):'';if(!(e.stun>0))delete e.stMonk;if(!(e.bn>0))delete e.bnPy;if(!(e.bn>0))delete e.bnFk;if(!(e.bn>0))delete e.bnKs;if(!(e.stun>0))delete e.stDrg;if(!(e.stun>0))delete e.stTd;if(!(e.stun>0))delete e.stGb;if(!(e.stun>0))delete e.stGm;if(!(e.stun>0))delete e.stTr;if(!(e.tdr>0))delete e.tauM;if(!(e.ar>0))delete e.arSm;if(!(e.thn>0))delete e.thSm;if(!(e.sp>0))delete e.spAl;if(!(e.dgp>0))delete e.dgTd;if(!(e.psvlk>0))delete e.psvlkTp;const L1=e.fz>0?(e.fzm?'fzm':e.fzc?'fzc':'fz'):e.stun>0?(e.stz?'sz':'st'):e.seal>0?'seal':e.chain?'chain':(e.chaos||e.wwk>0||(e.psvlk>0&&e.psvlkTp))?'wk':e.nodmg?'nd':'',pw=e.hk||e.ch||e.xm||e.crown>0||e.lt||e.ex>0||e.pierce,
  L2=(e.sh||e.ab>0||e.ts>0||e.gs>0||e.sp>0)?'sh':(e.dg||e.dgp>0||e.dgc>0||e.illu>0)?'dg':(e.bn>0||e.dbn>0)?'bn':(e.po>0||(e.vp>0&&!(e.vpz>0&&e.vpp>0)))?'po':e.rf?'rf':e.ar>0?'ar':e.ph?'ph':e.bomb?'bomb':e.rg>0?'rg':pw?'pw':'';
@@ -8069,27 +8095,27 @@ UFXF.hexer=function(c){const{arv,a,b,tv}=c,TV=ufTv(tv),D=3700,o=ms=>ms/D,LIFT=Ma
 /* ===== Thanh nộ riêng từng nhân vật: nhận 1 tầng mỗi lần nội tại kích hoạt thành công ===== */
 function rgGain(t,k){const g=G.s.rgn;if(!(g==null||+g>0))return;if(G.sd){const tgtM=k!=null?G.sd[t][k]:G.sd[t][G.fi[t]];if(tgtM&&(tgtM.isClone||tgtM.spyInf||tgtM.isSpyShadow))return}const id=(G.sd&&k!=null&&G.sd[t][k])?G.sd[t][k].cls:G.cls[t];if(!ULT[id])return;
  const st=(G.sd&&k!=null&&G.sd[t][k])?G.sd[t][k].st:G.st[t];if(st&&(st.ghs>0||st.rgl>0)){if(!(st.ghs>0)&&(k==null||(G.sd&&k===G.fi[t])))G.log.unshift(`🔒 ${AN(t)} đang bị Khóa Nộ, không thể tăng nộ!`);return}
- const n=Math.max(1,+clsVal(G.s,id,'rn')||2),add=id==='reaper'?100:Math.ceil(100/n);
- if(G.sd&&k!=null&&k!==G.fi[t]){const m=G.sd[t][k];if(m&&!m.dead&&m.hp>0)m.rg=Math.min(100,(m.rg||0)+add);return}
- const R=RGt();if((R[t]||0)>=100)return;R[t]=Math.min(100,(R[t]||0)+add);const c=Math.min(n,Math.round(R[t]*n/100));
- G.log.unshift(R[t]>=100?`⚡ ${AN(t)} nhận tầng nộ ${c}/${n}: nộ đầy, đòn kế tiếp sẽ tung chiêu tối thượng!`:`⚡ ${AN(t)} nhận 1 tầng nộ (${c}/${n})`);if(typeof arcCheckFreeze==='function')arcCheckFreeze(t)}
+ const n=rgMax(id),add=id==='reaper'?n:1;
+ if(G.sd&&k!=null&&k!==G.fi[t]){const m=G.sd[t][k];if(m&&!m.dead&&m.hp>0)m.rg=Math.min(n,(m.rg||0)+add);return}
+ const R=RGt();if((R[t]||0)>=n)return;R[t]=Math.min(n,(R[t]||0)+add);const c=R[t];
+ G.log.unshift(c>=n?`⚡ ${AN(t)} nhận tầng nộ ${c}/${n}: nộ đầy, đòn kế tiếp sẽ tung chiêu tối thượng!`:`⚡ ${AN(t)} nhận 1 tầng nộ (${c}/${n})`);if(typeof arcCheckFreeze==='function')arcCheckFreeze(t)}
 function rgAct(t,cx){const id=G.cls&&G.cls[t],c=id&&clsDef(id);if(!c||!ULT[id]||!cx||cx._detBlocked||id==='berserker'||id==='leech'||id==='song'||id==='maestro')return;const hit=(cx.dd||0)>0;let ok;
  if(cx.inst)ok=true;else if(id==='executioner'||id==='bountyhunter')ok=!!cx.trig||!!cx.act;else if(c.k==='r')ok=(cx.pcx>0||cx.geoTrig)&&hit;else if(c.k==='x')ok=!!cx.act&&hit;else ok=!!cx.trig&&!cx.miss&&hit;
- if(ok)rgGain(t)}
+ if(ok){if(G._sswSkipSelfGain){G._sswSkipSelfGain=0}else rgGain(t)}}
 {const _cp=clsPost;clsPost=function(t,a,b,cx,tn){const r=_cp.apply(this,arguments);try{rgAct(t,cx)}catch(e){console.error(e)}return r}}
 {const _x=exTick;exTick=function(t){const m=G.tm&&G.tm[t];if(m&&m.arm>0)m.arm--;return _x.apply(this,arguments)}}
-{const _r=XA.reaper;XA.reaper=function(r,a,t,L,v){if((G.s.rgn==null||+G.s.rgn>0)&&(RGt()[t]||0)>=100)return;if(a.seal>0)return;const ts=tgS(1-t);if(!ts)return;const m=tmg(t),cap=v('cap'),n=Math.min(cap,m.rpm||0);r.m=1+n*v('per')/100;if(n+1>=cap)r.act=1;(r.fn=r.fn||[]).push(()=>{ts.mk=(ts.mk||0)+1;if(n>=cap)return;m.rpm=n+1;L(`💀 Dấu Hắc Liêm ${m.rpm}/${cap} (tính chung cả đội)${m.rpm>=cap?': nộ đầy!':''}`)})};
+{const _r=XA.reaper;XA.reaper=function(r,a,t,L,v){if((G.s.rgn==null||+G.s.rgn>0)&&(RGt()[t]||0)>=rgMax('reaper'))return;if(a.seal>0)return;const ts=tgS(1-t);if(!ts)return;const m=tmg(t),cap=v('cap'),n=Math.min(cap,m.rpm||0);r.m=1+n*v('per')/100;if(n+1>=cap)r.act=1;(r.fn=r.fn||[]).push(()=>{ts.mk=(ts.mk||0)+1;if(n>=cap)return;m.rpm=n+1;L(`💀 Dấu Hắc Liêm ${m.rpm}/${cap} (tính chung cả đội)${m.rpm>=cap?': nộ đầy!':''}`)})};
  XA.arbiter=function(r,a,t,L,v){if(a.seal>0){L(`🔒 Phong Ấn khóa ${clsDef('arbiter').pn} của ${AN(t)}`);return}
   (r.fn=r.fn||[]).push((t2,a2,b2,tn,cx)=>{if(!((cx.dd||0)>0))return;const m=tmg(1-t2);m.arm=v('tn');m.arp=v('pen');cx.act=1;G.log.unshift(`⚖️ ${tn} bị Chấp Pháp Quan theo dõi ${v('tn')} lượt: trả lời sai mất ${v('pen')}% HP hiện có`)})}}
 CI.song=function(t,a,b,v,L){const g=G.s.rgn;if(!(g==null||+g>0)){L('🎶 Thanh nộ đang tắt nên khúc ca chưa có tác dụng');return}
  const rg=Math.max(1,v('rg')||1);
  if(!G.sd){for(let i=0;i<rg;i++)rgGain(t);return}
- const cands=G.sd[t].map((m,k)=>({m,k,r:k===G.fi[t]?(RGt()[t]||0):(m.rg||0)})).filter(x=>!x.m.dead&&!x.m.isSpyShadow&&!x.m.spyInf&&x.m.hp>0&&!(x.m.st&&x.m.st.ghs>0)&&ULT[x.m.cls]&&!(x.m.st&&x.m.st.rgl>0)&&x.r<100);
- const pool=cands.length?cands:G.sd[t].map((m,k)=>({m,k})).filter(x=>!x.m.dead&&!x.m.isSpyShadow&&!x.m.spyInf&&x.m.hp>0&&!(x.m.st&&x.m.st.ghs>0)&&ULT[x.m.cls]&&!(x.m.st&&x.m.st.rgl>0));
+ const cands=G.sd[t].map((m,k)=>({m,k,r:k===G.fi[t]?(RGt()[t]||0):(m.rg||0),mx:rgMax(m.cls)})).filter(x=>!x.m.dead&&!x.m.isSpyShadow&&!x.m.spyInf&&!x.m.isClone&&x.m.hp>0&&!(x.m.st&&x.m.st.ghs>0)&&!(x.m.st&&x.m.st.noRg>0)&&ULT[x.m.cls]&&!(x.m.st&&x.m.st.rgl>0)&&x.r<x.mx);
+ const pool=cands.length?cands:G.sd[t].map((m,k)=>({m,k,mx:rgMax(m.cls)})).filter(x=>!x.m.dead&&!x.m.isSpyShadow&&!x.m.spyInf&&!x.m.isClone&&x.m.hp>0&&!(x.m.st&&x.m.st.ghs>0)&&!(x.m.st&&x.m.st.noRg>0)&&ULT[x.m.cls]&&!(x.m.st&&x.m.st.rgl>0));
  if(!pool.length){L('🎶 Cả đội đã đầy nộ hoặc đang bị Khóa Nộ');return}
  const pk=pool[Math.random()*pool.length|0];
  for(let i=0;i<rg;i++)rgGain(t,pk.k===G.fi[t]?null:pk.k);
- if(pk.k!==G.fi[t]){const rn=Math.max(1,+clsVal(G.s,pk.m.cls,'rn')||2),cur=Math.min(rn,Math.round((pk.m.rg||0)*rn/100));L(`🎶 ${AN(t)} cổ vũ ${pk.m.nm}: +${rg} tầng nộ (${cur}/${rn})`)}};
+ if(pk.k!==G.fi[t]){const rn=rgMax(pk.m.cls),cur=Math.min(rn,Math.max(0,pk.m.rg||0));L(`🎶 ${AN(t)} cổ vũ ${pk.m.nm}: +${rg} tầng nộ (${cur}/${rn})`)}};
 {const RGN={dragoon:'Mỗi lần cộng sát thương từ chuỗi nhận 1 tầng nộ, đủ {rn} tầng thì đầy nộ',berserker:'Mỗi lần cộng sát thương nhận 1 tầng nộ, đủ {rn} tầng thì đầy nộ',reaper:'Đủ {cap} Dấu Hắc Liêm thì đầy nộ',song:'Đủ {rn} tầng nộ thì thành viên đó đầy nộ'};
  CLS.forEach(c=>{const p=c.p.find(x=>x[0]==='need');if(p&&c.id!=='soulswapper')p[4]=2;
   const i=c.p.findIndex(x=>/^u_/.test(x[0])),rn=['rn','⚡ Chiêu nộ: số lần kích hoạt nội tại để đầy nộ',1,10,2];if(i<0)c.p.push(rn);else c.p.splice(i,0,rn);
@@ -8170,7 +8196,7 @@ CI.song=function(t,a,b,v,L){const g=G.s.rgn;if(!(g==null||+g>0)){L('🎶 Thanh n
  "nomad": "Đúng {need} câu liên tiếp: tích 1 tầng Lương Thảo (tối đa {cap}). Khi phe mình đổi người ra sân, tiêu thụ 1 tầng giúp người mới ra sân hồi {hl}% HP tối đa và nhận +{dm}% ST ở đòn đánh đầu tiên. Nộ +1, đầy ở {rn} tầng.",
  "queenbee": "Đúng {need} câu liên tiếp: gây {pc}% ST và gắn 1 tầng Phấn Hoa trong {tn} lượt (tối đa {cap}). Mỗi khi đồng đội đánh trúng kẻ có Phấn Hoa, ong chích thêm {sting}% HP tối đa mỗi tầng (ST chuẩn). Nộ +1, đầy ở {rn} tầng.",
  "vknight": "Đúng {need} câu liên tiếp: gây {pc}% ST (+{bon}% ST mỗi đồng đội gục). ≥2 đồng đội gục: toàn đội +{tdm}% ST; ≥4 đồng đội gục: giảm còn 1 câu kích hoạt; còn 1 mình: miễn nhiễm Đóng Băng/Choáng & hồi {hl}% Max HP mỗi câu đúng. Nộ +1, đầy ở {rn} tầng.",
- "soulswapper": "Đúng 1 câu liên tiếp: chọn 1 đồng đội dự bị để hoán đổi % HP hiện tại hoặc chuyển toàn bộ tầng nộ sang người đó, đồng thời bản thân hồi {hl}% HP tối đa và nhận khiên chặn {bp}% ST trong {tn} lượt. Nộ +1, đầy ở tầng 4."
+ "soulswapper": "Đúng 1 câu liên tiếp: chọn 1 đồng đội dự bị để hoán đổi % HP hiện tại hoặc chuyển 1 tầng nộ sang người đó, đồng thời bản thân hồi {hl}% HP tối đa và nhận khiên chặn {bp}% ST trong {tn} lượt. Nộ +1, đầy ở tầng 4."
 },UTX={"sword": "Gây {u_pc}% sát thương xuyên giáp; nếu đối thủ dưới {u_lo}% HP, tăng lên {u_pc2}%.", "mage": "Gây {u_xm}% sát thương và đóng băng đối thủ ({u_fz} lượt). Khi hết băng, nhận thêm đòn băng gây {u_th}% sát thương.", "archer": "Gây {u_pc}% sát thương xuyên giáp mỗi mũi, bắn {u_hits} mũi; mỗi mũi có {u_ch}% xác suất chí mạng (200% sát thương).", "assassin": "Gây {u_pc}% sát thương chí mạng; nếu đối thủ dưới {u_lo}% HP, tăng lên {u_pc2}%. Bản thân không bị chọn làm mục tiêu ({u_ut} lượt).", "berserker": "Gây {u_pc}% sát thương và hút {u_ls}% sát thương gây ra thành HP. Nếu HP bản thân dưới {u_lo}% HP tối đa, thay bằng miễn nhiễm mọi sát thương, kể cả xuyên giáp ({u_im} lượt).", "dknight": "Gây {u_xm}% sát thương, cộng thêm {u_pct}% HP đã mất của bản thân. Nếu HP bản thân dưới {u_lo}% HP tối đa, hút {u_ls}% sát thương gây ra thành HP.", "storm": "Gây {u_d1}%, {u_d2}% và {u_d3}% sát thương qua 3 tia sét; đối thủ choáng ({u_fz} lượt), kể cả khi đòn bị chặn.", "blade": "Gây {u_pc}% sát thương mỗi nhát, chém {u_hits} nhát; 2 nhát cuối có {u_ch}% xác suất chí mạng. Cả đội tăng {u_dm}% sát thương ({u_tn} lượt).", "monk": "Gây {u_pc}% sát thương xuyên giáp mỗi hit, tung {u_hits} hit; hit cuối gây {u_last}%. Nếu cả {u_hits} hit đều trúng, đối thủ choáng ({u_st} lượt).", "gunner": "Gây {u_pc}% sát thương mỗi viên, bắn {u_hits} viên xuyên giáp, bỏ qua khiên và né tránh; viên cuối +{u_ex}% sát thương.", "pyro": "Gây {u_xm}% sát thương, phá khiên và giáp của đối thủ, thiêu đốt {u_dm}% HP hiện tại mỗi lượt ({u_tn} lượt).", "dragoon": "Gây {u_pc}% sát thương xuyên giáp, đối thủ choáng ({u_st} lượt), kể cả khi đòn bị chặn; rồng con thiêu đốt {u_dm}% HP hiện tại mỗi lượt ({u_tn} lượt).", "samurai": "Gây {u_pc}% sát thương xuyên giáp, bỏ qua né tránh. Nếu đối thủ dưới {u_lo}% HP, chém thêm 1 nhát {u_ex}% sát thương.", "reaper": "Hành Hình Hắc Liêm: gây {u_pc}% sát thương xuyên giáp và tiến hành thu hoạch: mỗi Dấu Hắc Liêm của cả đội +{u_mk}% sát thương, rồi xóa hết dấu. Nếu đối thủ dưới {u_lo}% HP, chém thêm {u_ex}% sát thương.", "vampire": "Gây {u_pc}% sát thương, cộng thêm {u_pct}% HP đã mất của đối thủ và hút {u_ls}% sát thương gây ra thành HP; phần hút vượt HP tối đa chuyển thành khiên.", "plague": "Gây {u_xm}% sát thương xuyên giáp và gây độc: cứ mỗi {u_ev} lượt, đối thủ mất {u_pct}% HP hiện tại ({u_tn} lượt). Độc ở lượt đầu không thể xóa.", "chrono": "Gây {u_xm}% sát thương, đối thủ mất lượt ({u_fz} lượt). Cả đội hồi {u_hlp}% HP hiện tại.", "voidmage": "Gây {u_xm}% sát thương, Phong Ấn đối thủ ({u_tn} lượt) và xóa {u_bf} buff của đối thủ. Đòn kế tiếp của đối thủ giảm {u_wk}% sát thương.", "druid": "Gây độc {u_dm}% HP hiện tại mỗi lượt ({u_tn} lượt), trói và Phong Ấn đối thủ ({u_cn} lượt). Cả đội hồi {u_hlp}% HP hiện tại.", "illus": "Cả đội né mọi đòn tấn công, kể cả xuyên giáp ({u_tn} lượt); đòn không thể né vẫn trúng. Tạo {u_cl} phân thân, mỗi phân thân phản {u_rf}% sát thương một lần.", "astro": "Gây {u_pc}% sát thương mỗi thiên thạch, gọi {u_hits} thiên thạch. Nhận {u_gf} quà từ Hiếm trở lên; người kế tiếp ra trận xem gợi ý đáp án ({u_ht} lượt).", "hexer": "Nguyền đối thủ: {u_tn} lần tới trả lời đúng, đối thủ mất {u_dm}% HP hiện tại mỗi lần. Đòn kế tiếp của đối thủ giảm {u_wk}% sát thương.", "starcaller": "Gây {u_pc}% sát thương mỗi thiên thạch, gọi {u_hits} thiên thạch không thể né; viên cuối +{u_ex}% sát thương.", "eclipse": "Gây {u_xm}% sát thương. Bản thân nhận giáp giảm {u_dr}% sát thương nhận ({u_tn} lượt) và hồi {u_hl}% HP hiện tại; đối thủ giảm {u_wk}% sát thương gây ra ({u_wn} lượt).", "hypno": "Đòn kế tiếp của đối thủ chắc chắn tự đánh vào chính họ với {u_pc}% sát thương gốc. Nếu không thể tự đánh, đối thủ chịu {u_pc}% sát thương trực tiếp.", "binder": "Chia đều sát thương nhận và {u_hp}% lượng hồi cho cả đội ({u_tn} lượt). Cả đội giảm {u_dr}% sát thương nhận ({u_tn} lượt) và tăng {u_dm}% sát thương ở lượt đầu.", "guardian": "Gây {u_xm}% sát thương. Tạo khiên cho cả đội giảm {u_bp}% sát thương nhận ({u_tn} lượt). Đồng đội dưới {u_lo}% HP nhận thêm Lời Thề Hộ Mệnh (chặn một đòn hạ gục).", "paladin": "Gây {u_xm}% sát thương. Cả đội hồi {u_hlp}% HP hiện tại, xóa toàn bộ debuff và nhận khiên {u_shp}% HP tối đa.", "summoner": "Triệu hồi {u_n} linh thú; con cuối gây {u_xm}% sát thương. {u_hits} đòn tới của cả đội được cộng {u_dm}% sát thương cho mỗi con ({u_tn} lượt).", "cleric": "Cả đội hồi {u_hlp}% HP hiện tại, xóa toàn bộ debuff và miễn nhiễm khống chế ({u_im} lượt). Hồi sinh 1 đồng đội với {u_pct}% HP tối đa.", "smith": "Rèn giáp cho cả đội giúp giảm {u_pct}% sát thương nhận và mọc giáp gai, dội lại {u_rf}% sát thương mỗi đòn trúng ({u_tn} lượt). Cả đội tăng {u_dm}% sát thương ({u_dtn} lượt).", "alchemist": "Cả đội hồi {u_hlp}% HP hiện tại và xóa toàn bộ debuff. {u_hits} đòn tiếp theo của đội gây thêm {u_dm}% sát thương.", "tide": "Gây {u_xm}% sát thương, đối thủ choáng ({u_st} lượt), kể cả khi đòn bị chặn. Cả đội né {u_dg} đòn tới và hồi {u_hl}% HP tối đa mỗi lượt ({u_ht} lượt).", "stonewarden": "Cả đội mỗi đòn nhận tối đa {u_cap} sát thương ({u_tn} lượt). Nếu tổng HP cả đội dưới {u_low}% HP tối đa, giảm xuống tối đa {u_cap2} sát thương và kéo dài thêm ({u_ext} lượt).", "valk": "Cả đội nhận Lời Thề Hộ Mệnh (chặn một đòn hạ gục) và hồi {u_hlp}% HP hiện tại. Đòn tiếp theo của đội gây thêm {u_dm}% sát thương.", "song": "Cả đội giảm {u_dr}% sát thương nhận và mỗi thành viên nhận +{u_rg} tầng nộ. {u_hits} đòn tới của cả đội gây thêm {u_dm}% sát thương ({u_tn} lượt).", "tact": "Chọn 2 trong 4 chiến thuật cho cả đội: tăng {u_dm}% sát thương ({u_tn} lượt); tạo khiên giảm {u_bp}% sát thương nhận ({u_tn} lượt); phản {u_rf}% sát thương; hoặc 1 đồng đội ngẫu nhiên ẩn thân ({u_ut} lượt).", "arbiter": "Đình Chỉ Thi: đối thủ trả lời sai mất {u_pc}% HP hiện tại và không nhận quà ({u_tn} lượt). Khóa dùng quà của đối thủ ({u_ng} lượt).", "leech": "Gây {u_xm}% sát thương. Nộ đối thủ về 0 và khóa tích nộ ({u_lk} lượt); cả đội tăng {u_dm}% sát thương ({u_tn} lượt).", "thief": "Gây {u_xm}% sát thương. Cướp tối đa {u_n} buff của mỗi thành viên đối phương, chia đều cho bản thân và cả đội (cộng dồn).", "merchant": "Mọi quà nhận được tăng {u_up} bậc độ hiếm ({u_tn} lượt). Trả HP bằng số thành viên còn sống (thiếu thì chia đều ngẫu nhiên cho đồng đội) để mua {u_gf} quà Huyền thoại+ cho mỗi thành viên.", "executioner": "Đối thủ dưới {u_pct}% HP bị kết liễu ngay (bỏ qua mọi khiên và Lời Thề). Nếu không, gây {u_pc}% sát thương và Treo Thưởng ({u_bn} lượt): hạ gục đối thủ nhận quà Sử thi+.", "bomber": "Gây {u_dm}% sát thương lên mỗi thành viên đối thủ; mục tiêu chính chịu thêm {u_ex}% sát thương.", "warden": "Gây {u_pc}% sát thương, kéo đối thủ yếu nhất ra tuyến đầu, khóa đổi người và giảm {u_df}% phòng ngự ({u_tn} lượt). Khóa tích nội tại của đối thủ ({u_plk} lượt).", "necro": "Hồi sinh toàn bộ đồng đội đã gục với thanh HP ảo: không nhận sát thương và hồi HP, khóa tích nội tại, gây thêm {u_dm}% sát thương. Tan biến sau khi đứng sân (1 lượt).", "taunter": "Đối thủ bắt buộc nhắm bản thân ({u_tn} lượt). Bản thân giảm {u_dr}% sát thương nhận và phản {u_rf}% sát thương mỗi đòn trúng (tối đa {u_cap}).", "gambler": "Quay ngẫu nhiên: 40% gây {u_pc}% sát thương; 35% gây {u_xm}% sát thương và hồi {u_hl} HP cho cả đội; 25% gây {u_xm}% sát thương và đối thủ choáng ({u_st} lượt).", "bloodpact": "Hiến {u_hp}% HP hiện tại để gây {u_pc}% sát thương và hút {u_ls}% sát thương gây ra. Nếu kết liễu mục tiêu, hoàn lại toàn bộ HP đã hiến.", "lore": "Câu hỏi chỉ còn đáp án đúng và 1 đáp án sai ({u_tn} lượt). Cả đội tăng {u_dm}% sát thương, mỗi câu đúng hồi {u_hl} HP và khóa đáp án đúng của đối thủ ({u_lk} lượt).", "ninja": "Gây {u_pc}% sát thương xuyên giáp. Bản thân né {u_dg} đòn tới; mỗi lần né, phản {u_cb}% sát thương đòn bị né.",
  "giantslayer": "Gây {u_pc}% sát thương xuyên giáp; nếu HP đối thủ cao hơn HP mình, cộng thêm {u_diff}% chênh lệch HP (tối đa trần nộ).",
  "explorer": "Gây {u_pc}% sát thương xuyên giáp, phá sạch khiên & giáp, gỡ 1 buff của đối thủ và bỏ qua né tránh.",
@@ -8290,7 +8316,7 @@ function devourPassive(t,a){
 function arcOwner(t){if(!G.sd)return G.cls&&G.cls[t]==='archivist'?{st:G.st[t],dead:G.sc[t]<=0,spyInf:0}:null;return G.sd[t].find(m=>m.cls==='archivist'&&!m.isClone&&!m.isSpyShadow)||null}
 function arcCanCollect(t){const o=arcOwner(t);if(!o||o.dead||(o.st&&o.st.ghs>0)||o.spyInf)return false;const a=tmg(t).arc;return !(a&&a.frozen)}
 function arcCollect(t,gi){if(G._arcRelay||G._arcSkip||!arcCanCollect(t))return;const tm=tmg(t),v=k=>clsVal(G.s,'archivist',k),arc=tm.arc||(tm.arc={bag:{},total:0,frozen:0,fullLogged:0}),cap=v('cap'),stk=v('stk');if(arc.total>=cap){if(!arc.fullLogged){arc.fullLogged=1;G.log.unshift(`📚 Kho Lưu Trữ ${tmN(t)} đã đầy (${cap}/${cap}), ngừng thu thập`)}return}if((arc.bag[gi]||0)>=stk)return;arc.bag[gi]=(arc.bag[gi]||0)+1;arc.total++;G.log.unshift(`📚 Lưu bản sao: ${GF[gi][3]} ${GF[gi][0]} (×${arc.bag[gi]}, kho ${arc.total}/${cap})`)}
-function arcCheckFreeze(t){const o=arcOwner(t),gain=G.s.rgn==null?1:+G.s.rgn;if(!o||o.dead||gain<=0)return;const rg=G.sd?(o===G.sd[t][G.fi[t]]?(RGt()[t]||0):(o.rg||0)):(RGt()[t]||0);if(rg>=100){const arc=tmg(t).arc||(tmg(t).arc={bag:{},total:0,frozen:0,fullLogged:0});if(!arc.frozen){arc.frozen=1;G.log.unshift(`📚 Nộ Người Lưu Trữ đã đầy: Kho Lưu Trữ đóng băng chờ chiêu nộ!`)}}}
+function arcCheckFreeze(t){const o=arcOwner(t),gain=G.s.rgn==null?1:+G.s.rgn;if(!o||o.dead||gain<=0)return;const rg=G.sd?(o===G.sd[t][G.fi[t]]?(RGt()[t]||0):(o.rg||0)):(RGt()[t]||0);if(rg>=rgMax('archivist')){const arc=tmg(t).arc||(tmg(t).arc={bag:{},total:0,frozen:0,fullLogged:0});if(!arc.frozen){arc.frozen=1;G.log.unshift(`📚 Nộ Người Lưu Trữ đã đầy: Kho Lưu Trữ đóng băng chờ chiêu nộ!`)}}}
 function arcOnDeath(t){const tm=tmg(t);if(tm.arc)tm.arc={bag:{},total:0,frozen:0,fullLogged:0}}
 function arcOpenPopup(t,isUlt){const arc=tmg(t).arc;if(!arc||arc.total<=0){if(isUlt&&arc){arc.frozen=0;arc.fullLogged=0}G.log.unshift(`📚 Kho Lưu Trữ đang trống`);return}const v=k=>clsVal(G.s,'archivist',k),mx=G.tz?G.tz.q:20;G.tacP={mode:'archivist',t,isUlt:!!isUlt,maxTypes:v(isUlt?'u_pk':'pk'),maxCopy:isUlt?v('u_cp'):1,maxTG:v(isUlt?'u_tg':'tg'),maxOP:v(isUlt?'u_op':'op'),picks:[],curTo:G.sd?G.fi[t]:null,tl:mx,max:mx};gDraw()}
 function arcHTML(){const P=G.tacP,t=P.t,arc=tmg(t).arc||{bag:{}},types=new Set(P.picks.map(x=>x.gi)),cntType=types.size,cntTG=P.picks.filter(x=>isTG(x.gi)).length,cntOP=P.picks.filter(x=>AOPP.includes(x.gi)).length,mates=G.sd?G.sd[t].map((m,k)=>({m,k})).filter(x=>!x.m.dead&&!x.m.isClone&&!x.m.isSpyShadow&&!x.m.spyInf):[],
@@ -8394,7 +8420,7 @@ function archAutoPick(){const P=G.tacP;if(!P||P.mode!=='architect')return;archDo
 function archTickTeam(t){const a=tmg(t).arch;if(!a||a.hp<=0)return;const o=G.sd&&G.sd[t].find(x=>x.cls==='architect'&&!x.isClone&&!x.isSpyShadow);if(o&&o.spyInf)return;const v=k=>clsVal(G.s,'architect',k),mul=archMul(t);let p4Tot=0;Object.keys(a.parts).forEach(k=>{const pid=+k,st=a.parts[pid];if(st.on>0){if(pid===2){aTeamHeal(t,Math.max(1,Math.round(G.s.hp*v('p2')*mul/100)));archPop(t,2,'team')}else if(pid===4){const dm=Math.min(Math.round(G.s.hp*v('cap4')/100)-p4Tot,Math.max(1,Math.round(G.s.hp*v('p4')*mul/100)));if(dm>0){p4Tot+=dm;aHurt(1-t,dm);archPop(t,4,'foe');G.log.unshift(`🔫 Pháo Thành bắn ${AN(1-t)} gây ${dm} ST (không thể né)`)}}else if(pid===5&&a.sh<=0){if(a.shCd>0)a.shCd--;if(a.shCd<=0){a.shMax=Math.round(a.maxHp*v('p5')*mul/100);a.sh=a.shMax;archPop(t,5,'cit')}}else if(pid===6){const list=aSts(t).slice().sort((x,y)=>AOBAD.filter(q=>y[q]>0).length-AOBAD.filter(q=>x[q]>0).length);if(list[0]){aCleanse(list[0],0);if(mul===2)aCleanse(list[0],0);archPop(t,6,'one',G.sd?G.sd[t].findIndex(x=>x.st===list[0]):null)}}else if(pid===9){a.hp=Math.min(a.maxHp,a.hp+Math.max(1,Math.round(a.maxHp*v('p9')*mul/100)));archPop(t,9,'cit')}st.on--;if(st.on<=0)st.cd=v('cd')}else if(st.cd>0){st.cd--;if(st.cd<=0)st.on=v('on')}});if(a.amp>0)a.amp--}
 function archMirrorHit(defT,d){const a=tmg(defT).arch;if(!a||a.hp<=0||d<=0)return;let take=d;if(a.sh>0){archPop(defT,5,'cit');const s=Math.min(a.sh,take);a.sh-=s;take-=s;if(a.sh<=0)a.shCd=2}a.hp-=take;G.log.unshift(`🏛️ Công trình chịu cùng ${d} ST với Kiến Trúc Sư (còn ${Math.max(0,a.hp)}/${a.maxHp} HP${a.sh>0?', khiên '+a.sh:''})`);if(a.hp<=0)archCollapse(defT)}
 function archEnergyCore(t,gi){if(G.cls[t]!=='architect'||!archOn(t,7)||isTG(gi)||AOPP.includes(gi))return;const r=aR(gi);if(r>2)return;if(tmg(t)._ecTurn===G.qi)return;tmg(t)._ecTurn=G.qi;const pool=GF.map((_,i)=>i).filter(i=>!isTG(i)&&!AOPP.includes(i)&&aR(i)===r);if(!pool.length)return;archPop(t,7,'front');G._arcSkip=1;try{for(let n=0;n<archMul(t);n++){const g=pool[Math.random()*pool.length|0];aGive(t,g,1);G.log.unshift(`🔋 Lõi Năng Lượng tặng thêm ${GF[g][3]} ${GF[g][0]}`)}}finally{G._arcSkip=0}}
-Object.assign(CI,{archivist:(t)=>{if(G._tacPreDone)return;const o=arcOwner(t),gain=G.s.rgn==null?1:+G.s.rgn,rg=G.sd?(o===G.sd[t][G.fi[t]]?(RGt()[t]||0):(o&&o.rg||0)):(RGt()[t]||0);if(gain>0&&rg>=100){arcCheckFreeze(t);return}arcOpenPopup(t,false)},biologist:(t)=>bioSpawn(t,false),architect:(t)=>{if(G._tacPreDone)return;archOpenPopup(t)},devourer:(t,a)=>devourPassive(t,a),shapeshifter:(t,a)=>ssOpenPopup(t,a),nomad:(t,a,b,v,L)=>nomadPassive(t,a,v,L),soulswapper:(t,a)=>{if(G._tacPreDone)return;sswOpenPopup(t,false)}});
+Object.assign(CI,{archivist:(t)=>{if(G._tacPreDone)return;const o=arcOwner(t),gain=G.s.rgn==null?1:+G.s.rgn,rg=G.sd?(o===G.sd[t][G.fi[t]]?(RGt()[t]||0):(o&&o.rg||0)):(RGt()[t]||0);if(gain>0&&rg>=rgMax('archivist')){arcCheckFreeze(t);return}arcOpenPopup(t,false)},biologist:(t)=>bioSpawn(t,false),architect:(t)=>{if(G._tacPreDone)return;archOpenPopup(t)},devourer:(t,a)=>devourPassive(t,a),shapeshifter:(t,a)=>ssOpenPopup(t,a),nomad:(t,a,b,v,L)=>nomadPassive(t,a,v,L),soulswapper:(t,a)=>{if(G._tacPreDone)return;sswOpenPopup(t,false)}});
 /* ===== 4 Nhân vật mới: Du Mục, Ong Chúa, Kỵ Sĩ Phục Hận, Người Tráo Đổi ===== */
 function nomadPassive(t,a,v,L){
  const m=tmg(t),cap=v('cap')||3;
@@ -8420,7 +8446,7 @@ function nomadUltSwap(t){
  if(!cands.length)return;
  const rn=k=>Math.max(1,+clsVal(G.s,T[k].cls,'rn')||2);
  cands.sort((u,v)=>{
-  const uFull=(u.m.rg||0)>=100?1:0,vFull=(v.m.rg||0)>=100?1:0;
+  const uFull=(u.m.rg||0)>=rgMax(u.m.cls)?1:0,vFull=(v.m.rg||0)>=rgMax(v.m.cls)?1:0;
   if(uFull!==vFull)return vFull-uFull;
   return (v.m.hp/mMaxHp(t,v.k))-(u.m.hp/mMaxHp(t,u.k));
  });
@@ -8484,11 +8510,17 @@ function vkLastHeal(t,a){
  G.log.unshift(`🩸 Huyết Thù Cuối Cùng: ${AN(t)} hồi ${hl} HP!`);
 }
 
+function sswPushEv(item){
+ if(G.ev&&Array.isArray(G.ev.f))G.ev.f.push(item);
+ (G._sswPreEv=G._sswPreEv||[]).push(item);
+}
 function sswSelfShield(t,a){
- if(!G.ev)G.ev={f:[],atk:-1,hit:-1,fx:-1,fxt:t};/* popup mở trước đòn đánh nên G.ev đang null: aHeal cần G.ev.f để hiện số hồi máu */
+ if(!G.ev)G.ev={f:[],atk:-1,hit:-1,fx:-1,fxt:t};
+ const preLen=G.ev.f.length;
  const hl=Math.max(1,Math.round(mMaxHp(t)*(clsVal(G.s,'soulswapper','hl')||35)/100));
  const bp=clsVal(G.s,'soulswapper','bp')||50,tn=clsVal(G.s,'soulswapper','tn')||2;
  aHeal(t,hl);
+ for(let i=preLen;i<G.ev.f.length;i++)(G._sswPreEv=G._sswPreEv||[]).push(G.ev.f[i]);
  a.sp=Math.max(a.sp||0,bp);a.spT=Math.max(a.spT||0,tn+1);
  G.log.unshift(`⚖️ ${AN(t)} tự cân bằng: hồi ${hl} HP & nhận khiên chặn ${bp}% ST (${tn} lượt)!`);
 }
@@ -8501,7 +8533,7 @@ function sswOpenPopup(t,isUlt){
   const allies=G.sd?G.sd[t].map((m,k)=>({m,k})).filter(x=>!x.m.dead&&!x.m.isClone&&!x.m.isSpyShadow&&!x.m.spyInf&&x.k!==G.fi[t]):[];
   if(!allies.length){sswSelfShield(t,a);return}
   const mx=G.tz?G.tz.q:15;
-  G.tacP={mode:'soulswapper',sub:'psv',t,a,allies:allies.map(x=>({k:x.k,cls:x.m.cls,nm:x.m.nm,hp:x.m.hp,maxHp:mMaxHp(t,x.k),rg:x.m.rg||0})),selK:allies[0].k,tl:mx,max:mx};
+  G.tacP={mode:'soulswapper',sub:'psv',t,a,myRg:Math.max(0,RGt()[t]||0),myMaxRg:rgMax('soulswapper'),allies:allies.map(x=>({k:x.k,cls:x.m.cls,nm:x.m.nm,hp:x.m.hp,maxHp:mMaxHp(t,x.k),rg:Math.max(0,x.m.rg||0)})),selK:allies[0].k,tl:mx,max:mx};
   gDraw();
  }else{
   const o=1-t;
@@ -8515,8 +8547,9 @@ function sswOpenPopup(t,isUlt){
 function sswHTML(){
  const P=G.tacP;if(!P||P.mode!=='soulswapper')return '';
  if(P.sub==='psv'){
-  const cards=P.allies.map(x=>{const c=clsDef(x.cls),pct=Math.round(x.hp/Math.max(1,x.maxHp)*100);return `<button class="pcd${P.selK===x.k?' on':''}" data-gg="tac" data-v="ssw_sel:${x.k}"><span class="pi">${c?c.ic:'⚖️'}</span><b>${esc(x.nm)}</b><small>HP: ${pct}% · Nộ: ${Math.round(x.rg)}%</small></button>`}).join('');
-  return `<div class="tacp"><div class="tacb t-arc"><i class="dc dc1">⚖️</i><i class="dc dc2">⏳</i><h3>⚖️ CÂN BẰNG SINH MỆNH</h3><div class="acd" id="tac_cd"><div class="cd"><span class="cdl">⏱</span><div class="cdb"><i style="width:${Math.max(0,(P.tl||15)/(P.max||15)*100)}%"></i></div><b>${cdFmt(P.tl||15)}</b></div></div><p>1. Chọn đồng đội dự bị, sau đó chọn kiểu tráo đổi:</p><div class="tacsc"><div class="pcg">${cards}</div></div><div class="tacg"><button class="b p" data-gg="tac" data-v="ssw_hp">💚 Tráo % HP</button><button class="b y" data-gg="tac" data-v="ssw_rg">⚡ Chuyển Nộ</button></div></div></div>`;
+  const cards=P.allies.map(x=>{const c=clsDef(x.cls),pct=Math.round(x.hp/Math.max(1,x.maxHp)*100);return `<button class="pcd${P.selK===x.k?' on':''}" data-gg="tac" data-v="ssw_sel:${x.k}"><span class="pi">${c?c.ic:'⚖️'}</span><b>${esc(x.nm)}</b><small>HP: ${pct}% · Nộ: ${Math.min(rgMax(x.cls),Math.max(0,x.rg||0))}/${rgMax(x.cls)} tầng</small></button>`}).join('');
+  const curMyRg=Math.max(0,RGt()[P.t]||0),maxMyRg=rgMax('soulswapper');
+  return `<div class="tacp"><div class="tacb t-arc"><i class="dc dc1">⚖️</i><i class="dc dc2">⏳</i><h3>⚖️ CÂN BẰNG SINH MỆNH</h3><div class="acd" id="tac_cd"><div class="cd"><span class="cdl">⏱</span><div class="cdb"><i style="width:${Math.max(0,(P.tl||15)/(P.max||15)*100)}%"></i></div><b>${cdFmt(P.tl||15)}</b></div></div><p>Nộ hiện tại của ${esc(AN(P.t))}: <b>${curMyRg}/${maxMyRg} tầng</b>${P._psvWillGainRg?' (+1 tầng từ nội tại lượt này)':''} · Chọn đồng đội dự bị:</p><div class="tacsc"><div class="pcg">${cards}</div></div><div class="tacg"><button class="b p" data-gg="tac" data-v="ssw_hp">💚 Tráo % HP</button><button class="b y" data-gg="tac" data-v="ssw_rg">⚡ Chuyển 1 Tầng Nộ</button></div></div></div>`;
  }else{
   const eBtns=P.enemies.map(x=>{const c=clsDef(x.cls);return `<button class="pcd${P.ek===x.k?' on':''}" data-gg="tac" data-v="ssw_ek:${x.k}"><span class="pi">${c?c.ic:'🎯'}</span><b>${esc(x.nm)}</b><small>Địch</small></button>`}).join('');
   const aBtns=P.allies.map(x=>{const c=clsDef(x.cls);return `<button class="pcd${P.ak===x.k?' on':''}" data-gg="tac" data-v="ssw_ak:${x.k}"><span class="pi">${c?c.ic:'🛡️'}</span><b>${esc(x.nm)}</b><small>Phe mình</small></button>`}).join('');
@@ -8535,19 +8568,40 @@ function sswDo(v){
   G.tacP=null;
   if(m&&!m.dead){
    if(s==='ssw_rg'){
-    const R=RGt(),curR=R[t]||0;
-    if(curR>0){m.rg=Math.min(100,(m.rg||0)+curR);R[t]=0;G.log.unshift(`⚖️ ${AN(t)} chuyển toàn bộ nộ khí sang ${m.nm}!`)}
-    else G.log.unshift(`⚖️ ${AN(t)} chưa có tầng nộ để chuyển!`);
+    const R=RGt(),curR=Math.max(0,R[t]||0),alMaxRg=rgMax(m.cls),alCurRg=Math.min(alMaxRg,Math.max(0,m.rg||0));
+    if(m.st&&(m.st.rgl>0||m.st.noRg>0)){
+     if(curR>0)R[t]=curR-1;
+     G.log.unshift(`⚖️ ${AN(t)} chuyển 1 tầng nộ cho ${m.nm}, nhưng ${m.nm} đang bị Khóa Nộ!`);
+    }else if(alCurRg>=alMaxRg){
+     G.log.unshift(`⚖️ ${m.nm} đã đầy nộ (${alCurRg}/${alMaxRg} tầng), không nhận thêm nộ!`);
+    }else if(curR>0){
+     R[t]=curR-1;
+     m.rg=Math.min(alMaxRg,alCurRg+1);
+     sswPushEv({t,m:P.selK,s:'+1 ⚡',k:'h'});
+     G.log.unshift(`⚖️ ${AN(t)} chuyển 1 tầng nộ sang ${m.nm} (${m.rg}/${alMaxRg})!`);
+    }else if(P._psvWillGainRg){
+     G._sswSkipSelfGain=1;
+     m.rg=Math.min(alMaxRg,alCurRg+1);
+     sswPushEv({t,m:P.selK,s:'+1 ⚡',k:'h'});
+     G.log.unshift(`⚖️ ${AN(t)} nhường 1 tầng nộ sắp nhận sang ${m.nm} (${m.rg}/${alMaxRg})!`);
+    }else{
+     G.log.unshift(`⚖️ ${AN(t)} chưa có tầng nộ để chuyển!`);
+    }
    }else{
     const myMax=mMaxHp(t),alMax=mMaxHp(t,P.selK);
-    const myPct=Math.max(0,G.sc[t])/Math.max(1,myMax),alPct=Math.max(0,m.hp)/Math.max(1,alMax);
-    G.sc[t]=Math.max(1,Math.round(myMax*alPct));
-    m.hp=Math.max(1,Math.round(alMax*myPct));
-    G.log.unshift(`⚖️ ${AN(t)} hoán đổi sinh lực với ${m.nm} (${Math.round(myPct*100)}% ↔ ${Math.round(alPct*100)}%)!`);
+    const oldMyHp=Math.max(0,G.sc[t]),oldAlHp=Math.max(0,m.hp);
+    const myPct=oldMyHp/Math.max(1,myMax),alPct=oldAlHp/Math.max(1,alMax);
+    const newMyHp=Math.max(1,Math.round(myMax*alPct)),newAlHp=Math.max(1,Math.round(alMax*myPct));
+    G.sc[t]=newMyHp;
+    m.hp=newAlHp;
+    const dMy=newMyHp-oldMyHp,dAl=newAlHp-oldAlHp;
+    if(dMy!==0)sswPushEv({t,s:(dMy>0?'+':'')+dMy,k:dMy>0?'h':'d'});
+    if(dAl!==0)sswPushEv({t,m:P.selK,s:(dAl>0?'+':'')+dAl,k:dAl>0?'h':'d'});
+    G.log.unshift(`⚖️ ${AN(t)} hoán đổi sinh lực với ${m.nm}: ${oldMyHp}→${newMyHp} HP ↔ ${oldAlHp}→${newAlHp} HP!`);
    }
   }
   sswSelfShield(t,a);
-  gDraw();if(P.fin)P.fin();return;
+  gDraw();try{window.psvAnim&&window.psvAnim('soulswapper',t,null,{real:1})}catch(_){}if(P.fin)P.fin();return;
  }
  if(P.sub==='ult'){
   const o=1-t;
@@ -8565,11 +8619,19 @@ function sswDo(v){
    const newEHp=Math.max(1,Math.round(eMax*(Math.max(0,aHp)/Math.max(1,aMax))));
    if(G.sd){if(P.ak===G.fi[t])G.sc[t]=newAHp;else G.sd[t][P.ak].hp=newAHp;if(P.ek===G.fi[o])G.sc[o]=newEHp;else G.sd[o][P.ek].hp=newEHp}
    else{G.sc[t]=newAHp;G.sc[o]=newEHp}
-   // 2. Swap Rage
-   const eRg=G.sd?(P.ek===G.fi[o]?(RGt()[o]||0):(G.sd[o][P.ek].rg||0)):(RGt()[o]||0);
-   const aRg=G.sd?(P.ak===G.fi[t]?(RGt()[t]||0):(G.sd[t][P.ak].rg||0)):(RGt()[t]||0);
-   if(G.sd){if(P.ak===G.fi[t])RGt()[t]=eRg;else G.sd[t][P.ak].rg=eRg;if(P.ek===G.fi[o])RGt()[o]=aRg;else G.sd[o][P.ek].rg=aRg}
-   else{RGt()[t]=eRg;RGt()[o]=aRg}
+   const dA=newAHp-aHp,dE=newEHp-eHp;
+   if(dA!==0)sswPushEv(G.sd&&P.ak!==G.fi[t]?{t,m:P.ak,s:(dA>0?'+':'')+dA,k:dA>0?'h':'d'}:{t,s:(dA>0?'+':'')+dA,k:dA>0?'h':'d'});
+   if(dE!==0)sswPushEv(G.sd&&P.ek!==G.fi[o]?{t:o,m:P.ek,s:(dE>0?'+':'')+dE,k:dE>0?'h':'d'}:{t:o,s:(dE>0?'+':'')+dE,k:dE>0?'h':'d'});
+   // 2. Swap Rage (integer layers, clamped to each character's rn)
+   const eCls=G.sd?G.sd[o][P.ek].cls:G.cls[o],aCls=G.sd?G.sd[t][P.ak].cls:G.cls[t];
+   const eRg=Math.max(0,G.sd?(P.ek===G.fi[o]?(RGt()[o]||0):(G.sd[o][P.ek].rg||0)):(RGt()[o]||0));
+   const aRg=Math.max(0,G.sd?(P.ak===G.fi[t]?(RGt()[t]||0):(G.sd[t][P.ak].rg||0)):(RGt()[t]||0));
+   const newARg=Math.min(rgMax(aCls),eRg),newERg=Math.min(rgMax(eCls),aRg);
+   if(G.sd){if(P.ak===G.fi[t])RGt()[t]=newARg;else G.sd[t][P.ak].rg=newARg;if(P.ek===G.fi[o])RGt()[o]=newERg;else G.sd[o][P.ek].rg=newERg}
+   else{RGt()[t]=newARg;RGt()[o]=newERg}
+   const dARg=newARg-aRg,dERg=newERg-eRg;
+   if(dARg!==0)sswPushEv(G.sd&&P.ak!==G.fi[t]?{t,m:P.ak,s:(dARg>0?'+':'')+dARg+'⚡',k:dARg>0?'h':'d'}:{t,s:(dARg>0?'+':'')+dARg+'⚡',k:dARg>0?'h':'d'});
+   if(dERg!==0)sswPushEv(G.sd&&P.ek!==G.fi[o]?{t:o,m:P.ek,s:(dERg>0?'+':'')+dERg+'⚡',k:dERg>0?'h':'d'}:{t:o,s:(dERg>0?'+':'')+dERg+'⚡',k:dERg>0?'h':'d'});
    // 3. Steal positive buffs from enemy -> ally
    const mvB=[],mvD=[];
    const BUFFS=['hk','xm','lt','ch','crown','sh','ar','arp','ab','ph','rf','dg','dgp','dgt','pierce','ls','en','gs','gsT','ib','ts','sp','spT','im'];
@@ -8592,7 +8654,7 @@ function ssApplyMorph(t,a,cid,nm,srcK){
  const c=clsDef(cid);if(!c)return;
  const tn=clsVal(G.s,'shapeshifter','tn')||2;
  ssClearTemp(a);
- a.morphId=cid;a.morphTn=tn;a.morphNm=nm||c.n;
+ a.morphId=cid;a.morphTn=tn;a.morphNm=nm||c.n;a._ssJustMorphed=1;
  try{window.ssMorphPlay&&window.ssMorphPlay(t,srcK,a.morphNm)}catch(_){}
  if(cid==='spy'){G.log.unshift(`🎭 ${AN(t)} biến hình thành ${a.morphNm} (${tn} lượt), nhưng không sao chép được nội tại Gián Điệp!`);return}
  if((c.k==='c'||c.k==='i')&&clsVal(G.s,cid,'need')>=2)a.cc=1;
@@ -8613,8 +8675,8 @@ function ssOpenPopup(t,a){
 }
 function ssHTML(){
  const P=G.tacP;if(!P||P.mode!=='shapeshifter')return '';
- const btns=P.allies.map(x=>{const c=clsDef(x.cls);return `<button class="pcd" data-gg="tac" data-v="ss:${x.k}"><span class="pi">${c?c.ic:'🎭'}</span><b>${esc(x.nm)}</b><small>${c?esc(c.n+' · '+c.pn):''}</small></button>`}).join('');
- return `<div class="tacp"><div class="tacb t-arc"><i class="dc dc1">🎭</i><i class="dc dc2">✨</i><h3>🎭 HUYỄN ẢNH ĐỒNG HÀNH</h3><div class="acd" id="tac_cd"><div class="cd"><span class="cdl">⏱</span><div class="cdb"><i style="width:${Math.max(0,(P.tl||15)/(P.max||15)*100)}%"></i></div><b>${cdFmt(P.tl||15)}</b></div></div><p>${esc(AN(P.t))} chọn <b>1 đồng đội</b> để biến hình trong ${clsVal(G.s,'shapeshifter','tn')} lượt <span class="phint">(hết giờ tự chọn ngẫu nhiên)</span></p><div class="tacsc"><div class="pcg">${btns}</div></div></div></div>`;
+ const btns=P.allies.map(x=>{const c=clsDef(x.cls);return `<button class="pcd" data-gg="tac" data-v="ss:${x.k}" style="border-top:4px solid ${c?c.c:'#818cf8'}"><span class="pi">${c?c.ic:'🎭'}</span><b>${esc(x.nm)}</b><small>${c?esc(c.n+' · '+c.pn):''}</small></button>`}).join('');
+ return `<div class="tacp"><div class="tacb t-ss"><i class="dc dc1">🎭</i><i class="dc dc2">🔮</i><i class="dc dc3">💠</i><h3>🎭 HUYỄN ẢNH ĐỒNG HÀNH</h3><div class="acd" id="tac_cd"><div class="cd"><span class="cdl">⏱</span><div class="cdb"><i style="width:${Math.max(0,(P.tl||15)/(P.max||15)*100)}%"></i></div><b>${cdFmt(P.tl||15)}</b></div></div><p>${esc(AN(P.t))} chọn <b>1 đồng đội</b> để hóa thân trong ${clsVal(G.s,'shapeshifter','tn')} lượt <span class="phint">(hết giờ tự chọn ngẫu nhiên)</span></p><div class="tacsc"><div class="pcg">${btns}</div></div></div></div>`;
 }
 function ssDo(v){
  const P=G.tacP;if(!P||P.mode!=='shapeshifter')return;
@@ -22532,7 +22594,7 @@ Object.assign(UFXF,{
     if(typeof G!=='undefined'&&G&&G.sd&&G.sd[c.t]){
      const t=c.t,Tm=G.sd[t],f=G.fi[t];
      const cands=Tm.map((m,k)=>({m,k})).filter(x=>!x.m.dead&&!x.m.isClone&&!x.m.isSpyShadow&&!x.m.spyInf&&x.k!==f&&x.m.hp>0);
-     cands.sort((u,v)=>{const uF=(u.m.rg||0)>=100?1:0,vF=(v.m.rg||0)>=100?1:0;if(uF!==vF)return vF-uF;return (v.m.hp/mMaxHp(t,v.k))-(u.m.hp/mMaxHp(t,u.k))});
+     cands.sort((u,v)=>{const uF=(u.m.rg||0)>=rgMax(u.m.cls)?1:0,vF=(v.m.rg||0)>=rgMax(v.m.cls)?1:0;if(uF!==vF)return vF-uF;return (v.m.hp/mMaxHp(t,v.k))-(u.m.hp/mMaxHp(t,u.k))});
      if(cands.length){const q=document.querySelector('#gm .a7s.s'+t+' .a7m[data-mk="'+cands[0].k+'"]');sEl=q&&(q.querySelector('.a7a')||q)}
     }
    }catch(_){}
