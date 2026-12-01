@@ -13339,6 +13339,148 @@ U.necroImpact=function(c){
  /* 5) Sau đòn: đối thủ tái xanh ma ám rồi hồi dần */
  tv.animate([{filter:'brightness(.7) saturate(.5) drop-shadow(0 0 14px #22c55e)'},{filter:'brightness(.88) saturate(.7) drop-shadow(0 0 8px #4ade80)',offset:.5},{filter:'none'}],{duration:1150,delay:3450});
 };
+
+/* ===== Chiến lược gia — Chiến Thuật Tối Thượng (viết lại toàn bộ) =====
+   Nhân vật tan thành ánh sáng -> bản thể khổng lồ (nửa người) trồi lên từ sau nền đất đen, nằm gọn trong khung background, nhìn xuống đối thủ
+   -> bàn cờ sáng dần trên sàn -> các quân cờ cỡ người thật hiện lên -> lần lượt lao vào tấn công, Vua đánh đòn cuối -> bản thể chìm xuống, nhân vật hiện lại. */
+const tcPiece=k=>{
+ if(k==='rook'||k==='queen'||k==='knight')return S.chess(k,'#60a5fa');
+ const g=gq('tp'),
+ P={pawn:'<circle cx="40" cy="32" r="13"/><rect x="26" y="44" width="28" height="7" rx="3"/><path d="M31 51Q35 70 24 84H56Q45 70 49 51Z"/>',
+  bishop:'<path d="M40 8C56 20 58 36 52 46H28C22 36 24 20 40 8Z"/><circle cx="40" cy="7" r="4.5"/><rect x="25" y="46" width="30" height="7" rx="3"/><path d="M31 53Q35 70 23 84H57Q45 70 49 53Z"/><path d="M35 30L46 18" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/>',
+  king:'<path d="M24 84L30 44H50L56 84Z"/><path d="M26 44Q22 28 40 26Q58 28 54 44Z"/><rect x="36" y="2" width="8" height="24" rx="2" fill="#fde047"/><rect x="29" y="9" width="22" height="8" rx="2" fill="#fde047"/>'};
+ return `<defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e0f2fe"/><stop offset=".5" stop-color="#60a5fa"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient></defs><g fill="url(#${g})" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round">${P[k]}<rect x="14" y="84" width="52" height="10" rx="4"/><rect x="10" y="94" width="60" height="12" rx="5"/></g>`;
+};
+const tcFlip=(el,stop)=>{let f=1;for(let e=el;e&&e!==stop&&e!==document.body;e=e.parentElement){const m=getComputedStyle(e).transform,v=m&&m!=='none'&&m.match(/matrix\(([^)]+)\)/);if(v&&parseFloat(v[1])<0)f=-f}return f};
+U.tactUlt=function(c){
+ const{a,b,sd,arv,av,arn}=c,TOT=4900,R=ufRnd,clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+ const ar=c.ar||{left:0,top:0,width:innerWidth,height:innerHeight},ox=ar.left,oy=ar.top;
+ const ew=U.env(c,'','',TOT+100,180),wb0=ew&&ew.getBoundingClientRect?ew.getBoundingClientRect():null;
+ const wr=wb0&&wb0.width?wb0:{left:ar.left,top:ar.top,width:ar.width,height:ar.height,right:ar.left+ar.width,bottom:ar.top+ar.height};
+ const Wp=wr.width,Hp=wr.height,sc=Math.max(Wp/1200,Hp/500),Yh=wr.bottom-132*sc,Hs=Math.max(120,Yh-wr.top),cx=wr.left+Wp/2;
+ const soft=(dl,col,amp)=>{const L=window.ULTIMP_L||(window.ULTIMP_L=[]),n=L.length;U.hitReact(c,dl,col,amp);L.length=n};
+ const bk=U.backEl(c);
+ const sv0=av&&(av.tagName&&av.tagName.toLowerCase()==='svg'?av:(av.querySelector&&av.querySelector('svg')));
+
+ /* 1) Nhân vật phát sáng rồi tan thành ánh sáng, cột sáng vút lên trời */
+ if(arv&&arv.animate){
+  const k=(t,o,f)=>({offset:Math.min(1,t/TOT),opacity:o,filter:f,easing:'ease-in-out'});
+  arv.animate([k(0,1,'none'),k(120,1,'brightness(2.4) drop-shadow(0 0 16px #bfdbfe)'),k(330,.2,'brightness(4) drop-shadow(0 0 24px #fff)'),k(420,0,'brightness(4)'),k(4380,0,'brightness(3)'),k(4560,1,'brightness(2.6) drop-shadow(0 0 18px #bfdbfe)'),k(TOT,1,'none')],{duration:TOT,easing:'linear'});
+ }
+ ufFlash('rgba(147,197,253,.25)',.7,500,60);
+ {const colH=Math.max(80,a.b-wr.top),col=ufB(70,colH,'background:linear-gradient(180deg,transparent,rgba(191,219,254,.9) 30%,#fff 55%,rgba(96,165,250,.85));filter:blur(2px);border-radius:35px/12px'),
+  T=sx=>`translate(${a.x}px,${a.b-colH/2}px) scale(${sx},1)`;
+  ufA(col,[{transform:T(.2),opacity:0},{transform:T(1),opacity:1,offset:.3},{transform:T(.4),opacity:0}],720,100);
+  for(let i=0;i<12;i++){const e=ufE(['✦','♟️','✧'][i%3],ufRnd(14,24),'filter:drop-shadow(0 0 8px #93c5fd)'),x=a.x+R(-a.w*.4,a.w*.4);
+   ufA(e,[ufK(x,a.y+R(-20,40),.4,0,0),ufK(x+R(-30,30),a.y-colH*.35,1,R(-90,90),1,.45),ufK(cx+R(-40,40),Yh-Hs*.55,.5,0,0)],R(720,950),220+i*35,'ease-in-out')}
+ }
+
+ /* 2) Bản thể khổng lồ (nửa người) trồi lên từ sau nền đất đen — cắt đúng ở đường chân trời, nằm trong khung */
+ const box=document.createElement('div');
+ box.style.cssText=`position:absolute;left:${(wr.left-ox).toFixed(1)}px;top:${(wr.top-oy).toFixed(1)}px;width:${Wp}px;height:${Hs}px;overflow:hidden;border-radius:18px 18px 0 0;pointer-events:none`;
+ bk.appendChild(box);
+ const rays=document.createElement('div');
+ rays.style.cssText=`position:absolute;left:${Wp/2-Hs*1.2}px;top:${Hs*.5-Hs*1.2}px;width:${Hs*2.4}px;height:${Hs*2.4}px;border-radius:50%;background:repeating-conic-gradient(rgba(253,224,71,.26) 0 5deg,transparent 5deg 18deg);-webkit-mask-image:radial-gradient(circle,#000 8%,transparent 62%);mask-image:radial-gradient(circle,#000 8%,transparent 62%);opacity:0`;
+ box.appendChild(rays);
+ rays.animate([{transform:'rotate(0deg) scale(.4)',opacity:0},{transform:'rotate(40deg) scale(1)',opacity:1,offset:.25},{transform:'rotate(160deg) scale(1.05)',opacity:.9,offset:.8},{transform:'rotate(220deg) scale(1)',opacity:0}],{duration:3900,delay:450,fill:'both',easing:'linear'});
+ const gl=document.createElement('div');
+ gl.style.cssText=`position:absolute;left:${Wp/2-Hs*.8}px;top:${Hs*.45-Hs*.55}px;width:${Hs*1.6}px;height:${Hs*1.1}px;border-radius:50%;background:radial-gradient(ellipse,rgba(147,197,253,.55),rgba(59,130,246,.25) 50%,transparent 72%);opacity:0`;
+ box.appendChild(gl);
+ gl.animate([{opacity:0},{opacity:1,offset:.2},{opacity:.85,offset:.8},{opacity:0}],{duration:3900,delay:500,fill:'both'});
+ const Hg=Hs*1.9,ratio=(a.w&&a.h)?a.w/a.h:.55,Wg=Hg*ratio,gtop=Hs*.02,Y0=Hs*.95;
+ const gi=document.createElement('div'),GF='brightness(1.1) saturate(1.1) drop-shadow(0 0 22px rgba(96,165,250,.95)) drop-shadow(0 0 60px rgba(59,130,246,.55))';
+ gi.style.cssText=`position:absolute;left:${Wp/2-Wg/2}px;top:${gtop}px;width:${Wg}px;height:${Hg}px;transform-origin:50% 55%;filter:${GF};opacity:0`;
+ if(sv0){const cl=sv0.cloneNode(true);cl.removeAttribute('class');cl.style.cssText=`position:absolute;left:0;top:0;width:100%;height:100%;display:block;transform:scaleX(${tcFlip(sv0,arn)})`;gi.appendChild(cl)}
+ else gi.innerHTML=`<div style="font-size:${Hg*.5}px;line-height:1;text-align:center;color:#bfdbfe">♚</div>`;
+ box.appendChild(gi);
+ {const T=(y,s,r)=>`translateY(${y.toFixed(1)}px) perspective(900px) rotateX(-7deg) rotate(${r}deg) scale(${s})`,F=(t,y,s,r,o,ez)=>{const k={offset:Math.min(1,t/TOT),transform:T(y,s,r),opacity:o};if(ez)k.easing=ez;return k};
+  gi.animate([F(0,Y0,.96,-sd*3,0),F(450,Y0,.96,-sd*3,0),F(620,Y0*.82,.97,-sd*3,1,'cubic-bezier(.16,.8,.3,1)'),F(1500,0,1,sd*2,1,'ease-in-out'),F(2450,-6,1.02,sd*3,1,'ease-in-out'),F(2700,6,1.07,sd*4,1),F(3700,2,1.06,sd*4,1,'ease-in-out'),F(4150,Y0*.9,.98,0,1,'ease-in'),F(4400,Y0,.96,0,0),F(TOT,Y0,.96,0,0)],{duration:TOT,easing:'linear'});
+  [1400,2600,3830].forEach(t=>gi.animate([{filter:GF},{filter:'brightness(1.5) saturate(1.2) drop-shadow(0 0 30px #fff) drop-shadow(0 0 60px rgba(59,130,246,.8))',offset:.35},{filter:GF}],{duration:520,delay:t}));
+ }
+ const fd=document.createElement('div');
+ fd.style.cssText=`position:absolute;left:0;right:0;bottom:0;height:${Hs*.16}px;background:linear-gradient(180deg,transparent,rgba(8,16,40,.92))`;
+ box.appendChild(fd);
+ {const hz=U.backBox(c,Wp,4,'background:linear-gradient(90deg,transparent,#fff 20%,#93c5fd 50%,#fff 80%,transparent);box-shadow:0 0 22px #60a5fa,0 0 44px #3b82f6;border-radius:3px'),
+  T=sx=>`translate(${(cx-ox).toFixed(1)}px,${(Yh-oy).toFixed(1)}px) scale(${sx},1)`;
+  hz.animate([{transform:T(.05),opacity:0},{transform:T(1),opacity:1,offset:.2},{transform:T(1),opacity:.55,offset:.6},{transform:T(1),opacity:0}],{duration:1500,delay:480,fill:'both',easing:'ease-out'});
+ }
+ ufShake(arn,620,6);ufFlash('rgba(147,197,253,.3)',.8,700,520);
+
+ /* 3) Bàn cờ sáng dần trên sàn (lớp sau nhân vật) */
+ const y1=Yh+3,y2=Yh+(wr.bottom-Yh)*.62,wbk=Wp*.56,wfr=Wp*.94,N=8;
+ const rowY=r=>y1+(y2-y1)*Math.pow(r/N,1.3),wAt=y=>wbk+(wfr-wbk)*((y-y1)/(y2-y1));
+ const pt=(q,r)=>{const y=rowY(r),w=wAt(y),l=cx-w/2;return(l+w*q/N-ox).toFixed(1)+','+(y-oy).toFixed(1)};
+ let polys='';const meta=[];
+ for(let r=0;r<N;r++)for(let q=0;q<N;q++){polys+=`<polygon points="${[pt(q,r),pt(q+1,r),pt(q+1,r+1),pt(q,r+1)].join(' ')}" fill="${(r+q)%2?'rgba(30,64,175,.62)':'rgba(224,242,254,.40)'}" stroke="rgba(147,197,253,.55)" stroke-width=".8" style="opacity:0"/>`;meta.push([q,r])}
+ const bsv=U.backSvg(c),bs=bsv.querySelector('svg');
+ bs.insertAdjacentHTML('beforeend',polys+`<polygon points="${[pt(0,0),pt(N,0),pt(N,N),pt(0,N)].join(' ')}" fill="none" stroke="#fde047" stroke-width="2.2" stroke-linejoin="round" style="filter:drop-shadow(0 0 8px #facc15);opacity:0"/>`);
+ [...bs.querySelectorAll('polygon')].forEach((pg,i)=>{
+  if(i<meta.length){const d=Math.hypot(meta[i][0]-3.5,(meta[i][1]-3.5)*.7);pg.animate([{opacity:0},{opacity:1,offset:.3},{opacity:.9}],{duration:420,delay:1050+d*70,fill:'both'})}
+  else pg.animate([{opacity:0},{opacity:1}],{duration:500,delay:1250,fill:'both'});
+ });
+ bsv.animate([{opacity:1},{opacity:0}],{duration:600,delay:4150,fill:'both'});
+ /* Ô cờ của đối thủ được đánh dấu như một quân cờ trên bàn */
+ {const hs=U.backBox(c,Math.round(b.w*1.5),26,'border:3px solid #fde047;box-shadow:0 0 18px #facc15,inset 0 0 14px rgba(250,204,21,.65);background:rgba(250,204,21,.18);border-radius:3px'),yy=b.b-8;
+  hs.animate([U.bk(c,b.x,yy,1.5,0,0,0),U.bk(c,b.x,yy,1,0,1,.3),U.bk(c,b.x,yy,1.08,0,.7,.6),U.bk(c,b.x,yy,1,0,1,.8),U.bk(c,b.x,yy,1.4,0,0,1)],{duration:1700,delay:2300,fill:'both'});
+ }
+
+ /* 4) Bản thể nhìn xuống đối thủ: hai tia ngắm mảnh + tâm ngắm */
+ {const ey=wr.top+gtop+Hg*.31;
+  [-1,1].forEach(k=>U.beam(cx+k*Wg*.06,ey,b.x,b.t+b.h*.22+k*10,5,'#fde047','#3b82f6',2350+(k>0?60:0),620));
+  const rt=ufB(b.w*1.1,b.w*1.1,'border:2px solid #fde047;border-radius:50%;box-shadow:0 0 12px #facc15');
+  rt.innerHTML='<div style="position:absolute;left:50%;top:-14%;width:2px;height:128%;background:#fde047;margin-left:-1px"></div><div style="position:absolute;top:50%;left:-14%;height:2px;width:128%;background:#fde047;margin-top:-1px"></div>';
+  ufA(rt,[ufK(b.x,b.y,1.8,0,0),ufK(b.x,b.y,1,90,1,.3),ufK(b.x,b.y,.96,90,.9,.8),ufK(b.x,b.y,.8,90,0,1)],1400,2450);
+ }
+
+ /* 5) Quân cờ cỡ người thật hiện lên bàn cờ rồi lần lượt lao vào đối thủ */
+ const Hb=clamp(b.h*.8,110,Hp*.44),pw=Hb*80/110;
+ const xN=b.x-sd*(b.w*.95+pw*.45),xF=(sd>0?wr.left+Wp*.07:wr.right-Wp*.07)+sd*pw*.5;
+ const front=Math.max(a.b-2,Yh+30),back=front-26;
+ const PL=[{k:'rook',u:0,v:0,s:.84,o:1},{k:'knight',u:.17,v:1,s:.98,o:2},{k:'bishop',u:.34,v:0,s:.88,o:3},{k:'pawn',u:.4,v:1,s:.62,o:0},{k:'king',u:.55,v:1,s:1.1,o:7},{k:'queen',u:.72,v:0,s:.94,o:4},{k:'knight',u:.88,v:1,s:.98,o:5},{k:'rook',u:1,v:0,s:.84,o:6}];
+ const T_MAIN=2600+7*90+600;
+ PL.forEach((p,i)=>{
+  const h=Hb*p.s,w=h*80/110,x0=xF+(xN-xF)*p.u,base=p.v?front:back,yc=base-h/2,tA=1450+i*110,tL=2600+p.o*90,tH=tL+600;
+  const tx=b.x-sd*b.w*.12,ty=b.y+R(-b.h*.18,b.h*.12);
+  const pe=ufB(w,h,'filter:drop-shadow(0 0 12px #60a5fa) drop-shadow(0 0 2px #fff)');
+  pe.innerHTML=`<svg viewBox="0 0 80 110" width="${w}" height="${h}" style="display:block;overflow:visible;${(p.k==='knight'&&sd>0)?'transform:scaleX(-1);':''}">${tcPiece(p.k)}</svg>`;
+  const f=[],P=(t,x,y,s,r,o,ez)=>{const k=ufK(x,y,s,r,o,Math.min(1,t/TOT));if(ez)k.easing=ez;f.push(k)};
+  P(0,x0,yc+h*.35,.5,0,0);P(tA-1,x0,yc+h*.35,.5,0,0);P(tA+170,x0,yc-h*.06,1.08,0,1,'ease-out');P(tA+330,x0,yc,1,0,1,'ease-in-out');P(tL,x0,yc,1,0,1,'ease-out');
+  P(tL+220,x0-sd*18,yc-30,1.05,-sd*9,1,'cubic-bezier(.5,0,.9,.4)');P(tL+410,(x0+tx)/2,(yc+ty)/2-56,1,sd*22,1,'ease-in');P(tH,tx,ty,.95,sd*40,1,'ease-out');P(tH+150,tx+sd*26,ty+6,.72,sd*52,0);P(TOT,tx+sd*26,ty+6,.72,sd*52,0);
+  ufA(pe,f,TOT,0,'linear');
+  /* cột sáng nơi quân cờ hiện lên */
+  const pl=ufB(w*.8,h*1.5,'background:linear-gradient(180deg,transparent,rgba(224,242,254,.85) 45%,rgba(96,165,250,.7));filter:blur(3px);border-radius:50% 50% 8px 8px/20% 20% 4px 4px'),PT=(sx,sy)=>`translate(${x0}px,${base-h*.75}px) scale(${sx},${sy})`;
+  ufA(pl,[{transform:PT(.3,.2),opacity:0},{transform:PT(1,1),opacity:1,offset:.35},{transform:PT(.5,1.1),opacity:0}],520,tA);
+  ufBurst(x0,base,['✦','·'],3,40,tA+280,12,500);
+  /* vệt sáng khi lao tới */
+  const ax0=x0-sd*18,ay0=yc-30,ang=Math.atan2(ty-ay0,tx-ax0),dx=Math.cos(ang),dy=Math.sin(ang),L=Math.max(120,h*.9);
+  const st=ufB(L,12,'background:linear-gradient(90deg,transparent,rgba(147,197,253,.55) 40%,#fff);border-radius:12px;filter:blur(1px);box-shadow:0 0 14px #60a5fa'),sf=[];
+  const SK=(t,px,py,o,sx)=>sf.push({offset:Math.min(1,t/TOT),transform:`translate(${(px-dx*(L/2+6)).toFixed(1)}px,${(py-dy*(L/2+6)).toFixed(1)}px) rotate(${(ang*180/Math.PI).toFixed(1)}deg) scale(${sx},1)`,opacity:o});
+  SK(0,ax0,ay0,0,.3);SK(tL+240,ax0,ay0,0,.3);SK(tL+400,(x0+tx)/2,(yc+ty)/2-56,.9,1);SK(tH,tx,ty,.9,1);SK(tH+120,tx,ty,0,.5);SK(TOT,tx,ty,0,.5);
+  ufA(st,sf,TOT,0,'linear');
+  /* va chạm từng quân */
+  const fl=ufB(86,86,'border-radius:50%;background:radial-gradient(circle,#fff,rgba(147,197,253,.85) 38%,transparent 70%)');
+  ufA(fl,[ufK(tx,ty,.2,0,0),ufK(tx,ty,1.25,0,1,.3),ufK(tx,ty,1.9,0,0)],420,tH);
+  if(p.k!=='king'){ufBurst(tx,ty,['✦','♟️','·'],4,70,tH,15,600);if(p.o%2===0)soft(tH,'#93c5fd',9)}
+ });
+
+ /* 6) Đòn cuối của quân Vua */
+ U.hitReact(c,T_MAIN,'#93c5fd',15);
+ U.impact(c,b.x,b.y,'#3b82f6',T_MAIN,{rings:2,chars:['👑','♟️','✦','💥'],n:16,rad:160,amp:14});
+ ufBurst(b.x,b.t,['✦','✧'],8,100,T_MAIN+60,16,800);
+ U.residue(c,b.x,b.b-4,'#3b82f6',['♟️','✨'],T_MAIN+250,800);
+
+ /* 7) Ánh sáng từ trời hội tụ trả nhân vật về */
+ for(let i=0;i<8;i++){const e=ufE('✦',ufRnd(14,22),'filter:drop-shadow(0 0 8px #93c5fd)');
+  ufA(e,[ufK(cx+R(-60,60),Yh-Hs*.5,.5,0,0),ufK(a.x,a.y,1,0,1,.7),ufK(a.x,a.y,.4,0,0)],650,4300+i*30,'ease-in')}
+ ufFlash('rgba(147,197,253,.22)',.7,500,4480);
+ return TOT;
+};
+{const prevT=UFXF.tact;
+ UFXF.tact=function(c){
+  if(c&&!c.cid)c.cid='tact';
+  try{return Math.max(U.tactUlt.call(this,c)||4900,4900)}
+  catch(e){console.error('tactUlt',e);try{return prevT?prevT.call(this,c):4500}catch(_){return 4500}}
+ };}
 })();
 </script>
 <script>
