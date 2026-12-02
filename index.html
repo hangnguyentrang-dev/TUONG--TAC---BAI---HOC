@@ -7633,7 +7633,7 @@ gDraw=function(){if(ULTH.on||(ULTH.until&&!ULTH.own&&G&&G.us===ULTH.id&&performa
 window.ultFinalDraw=function(id){if(!G||G.us!==id)return;ULTH.own=1;ULTH.until=0;try{gDraw()}finally{ULTH.own=0}}}
 function ultSync(ok,d){
  const L=window.ULTIMP_L||[],hr=L.length>0;
- const safeD=Math.max(1500,Math.min(+d||2500,4800));
+ const safeD=Math.max(1500,Math.min(+d||2500,(G&&G.cls&&G.cls[G.turn]==='eclipse')?6000:4800));
  let imp=hr?Math.round((Math.min(...L)+Math.max(...L))/2):2200;imp=Math.max(800,Math.min(imp,safeD-600));
  const id=++ULTH.id;G.us=id;ULTH.hr=hr;ULTH.on=1;window.GTX=safeD;
  try{gArenaB(ok)}catch(e){console.error(e);if(G)G.lock=0}finally{ULTH.on=0;window.GTX=0}
@@ -11096,7 +11096,21 @@ U.wrap('storm',function(c){
  /* Thần ảnh Lôi Điện (stormGod) xuất hiện phía sau/trên cao */
  backObj(c,200,165,svg.stormGod(),(()=>{const R=c.arn?c.arn.getBoundingClientRect():{top:a.t-140,left:a.x-200,width:400},top=R.top-54,rh=165*Math.min(.86,Math.max(.52,a.w/136)),Hg=Math.max(2.3*a.h,220),k=Hg/rh,Y=Math.max(a.b-Hg/2+14,top+Hg/2+4),X=R.left+R.width/2;return[
   [X,Y+Hg*.3,k*.45,0,0,0],[X,Y,k,0,.96,.09],[X,Y-6,k*1.04,0,.96,.55],[X,Y,k,0,.96,.9],[X,Y-12,k*1.06,0,0,1]]})(),4500,0,'filter:drop-shadow(0 0 28px #fde047)');
- beam(a.x,a.y-30,b.x,b.y,40,'#fff','#f59e0b',2750,820);
+ /* Tia sét lớn phóng tới đối thủ (thay cho beam): thân zíc-zắc nhiều lớp phát sáng + nhánh rẽ, chớp lại vài nhịp */
+ (()=>{const x0=a.x,y0=a.y-30,x1=b.x,y1=b.y,dx=x1-x0,dy=y1-y0,len=Math.hypot(dx,dy)||1,ux=dx/len,uy=dy/len,nx=-uy,ny=ux;
+  const bolt=(seg,jit)=>{const p=[[x0,y0]];for(let i=1;i<seg;i++){const q=i/seg,j=ufRnd(-jit,jit)*(Math.sin(Math.PI*q)*.65+.35);p.push([x0+dx*q+nx*j,y0+dy*q+ny*j])}p.push([x1,y1]);return p};
+  const str=p=>p.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ');
+  const LY=[['#2563eb',38,.4,'#3b82f6'],['#60a5fa',21,.65,'#93c5fd'],['#fde047',11,1,'#f59e0b'],['#fff',4.6,1,'#fff']];
+  [[2750,420],[2900,220],[3040,220],[3190,380]].forEach(([T,D],f)=>{
+   const sv=ufSvg(''),main=bolt(15,f?30:36),sets=[main];
+   for(let k=0;k<4;k++){const i=2+Math.floor(Math.random()*(main.length-5)),o=main[i],sg=k%2?1:-1,ex=o[0]+nx*sg*ufRnd(40,95)+ux*ufRnd(10,60),ey=o[1]+ny*sg*ufRnd(40,95)+uy*ufRnd(10,60),br=[o];
+    for(let s=1;s<=5;s++){const q=s/5;br.push([o[0]+(ex-o[0])*q+ufRnd(-9,9),o[1]+(ey-o[1])*q+ufRnd(-9,9)])}sets.push(br)}
+   sets.forEach((p,si)=>LY.forEach(L=>{
+    const l=ufDraw(sv,L[0],si?Math.max(1.6,L[1]*.45):L[1],T,si?60:100,str(p),L[3]);
+    l.animate([{opacity:0},{opacity:L[2],offset:.08},{opacity:L[2]*.55,offset:.35},{opacity:L[2],offset:.5},{opacity:0}],{duration:D,delay:T,fill:'both'});
+   }));
+  });
+ })();
  impact(c,b.x,b.y,'#fde047',2850,{chars:['⚡','💥','✦','🌩️'],n:18,rad:165,amp:15});
  hitReact(c,2850,'#fde047',15);
  residue(c,b.x,b.b-4,'#fde047',['⚡','✨'],3650,850);
@@ -11129,27 +11143,169 @@ U.wrap('blade',function(c){
  return 4500;
 });
 
-/* 14. Ảo thuật gia – Kính Giới Huyễn Ảnh */
+/* 14. Ảo thuật gia – Mũ Biến Hình (Mũ khổng lồ úp xuống → đối thủ hóa thỏ → tung bài → khói tím biến lại) */
+UFXF.illus=function(){return 0};/* bỏ bản cũ (gương + bóng phân thân) */
 U.wrap('illus',function(c){
- const{a,b}=c;
+ const{a,b,sd,tv}=c;
+ const TOT=4700,T_HIT=3100,rnd=ufRnd;
+ const SMK=['#c026d3','#7e22ce','#e879f9','#a855f7'];
+ /* keyframe theo mốc thời gian tuyệt đối */
+ const K=(t,x,y,sx,sy,r,o,ez,f)=>{const k={offset:Math.min(1,t/TOT),transform:`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${r||0}deg) scale(${sx},${sy==null?sx:sy})`,opacity:o};if(ez)k.easing=ez;if(f)k.filter=f;return k};
+ const play=(e,kf)=>e.animate(kf,{duration:TOT,fill:'both',easing:'ease-out'});
+ const smoke=(x,y,sz,dl)=>{
+  for(let i=0;i<8;i++){
+   const e=ufB(sz,sz,`border-radius:50%;background:radial-gradient(circle at 40% 35%,${SMK[i%4]}f0,${SMK[(i+1)%4]}99 55%,transparent 74%);filter:blur(1.5px)`),
+    an=i/8*Math.PI*2+rnd(-.3,.3),d=sz*.5;
+   ufA(e,[ufK(x,y,.3,0,0),ufK(x+Math.cos(an)*d*.5,y+Math.sin(an)*d*.35,1,0,.95,.32),ufK(x+Math.cos(an)*d,y+Math.sin(an)*d*.6-sz*.3,1.55,0,0)],950,dl+i*28);
+  }
+  ufBurst(x,y,['✦','✧','💜','✨'],12,sz*.8,dl+60,18,800);
+ };
+
+ /* ===== Kích thước & vị trí ===== */
+ const W=Math.round(Math.max(150,Math.min(230,b.w*1.9))),H=Math.round(W*150/160);
+ const coverBottom=b.y+b.h*.12,yc=coverBottom-H/2,yh=Math.max(yc-260,H/2+6);
+ const RH=Math.round(Math.max(72,Math.min(118,b.h*.62))),RW=Math.round(RH*.9);
+ const rx=b.x,ry=b.b-RH/2-3;
+ const hx=a.x+sd*a.w*.55,hy=a.y-a.h*.1;
+
+ /* ===== Giai đoạn 1: niệm phép (0–900) ===== */
  heroCast(c,'cast');
  aura(c,'#e879f9','#701a75',0,3300);
  env(c,'','',4200,180);
- ring(a.x,a.b-4,a.w*2.3,'#f0abfc',350,2500,{c,poly:'hex',sym:'🎭'});
- /* Hàng chục tấm gương ma thuật dựng phía sau (.ufx-back) */
- for(let i=0;i<6;i++){
-  const mx=b.x+(i-2.5)*78,my=b.y+(i%2?-32:22);
-  backObj(c,56,100,svg.mirror(),
-   [[mx,my+42,.2,0,0,0],[mx,my,1,0,.95,.25],[mx,my,1.05,0,.95,.75],[mx,my,1.32,18,0,1]],
-   2100,720+i*95,'filter:drop-shadow(0 0 12px #e879f9)');
+ ring(a.x,a.b-4,a.w*2.3,'#f0abfc',200,2500,{c,poly:'star',sym:'🎩'});
+ ufBurst(hx,hy,['✦','✧','💜'],8,62,250,18,650);
+ for(let i=0;i<8;i++){
+  const e=ufE(i%2?'✦':'✨',20,'color:#f5d0fe;filter:drop-shadow(0 0 8px #c026d3)'),
+   mx=hx+(b.x-hx)*.5+rnd(-20,20),my=Math.min(hy,yh)-70+rnd(-14,14);
+  ufA(e,[ufK(hx,hy,.4,0,0),ufK(mx,my,1.2,rnd(-60,60),1,.5),ufK(b.x+rnd(-18,18),yh,.8,rnd(-90,90),0)],620,300+i*55);
  }
- /* Các bản sao đổi chỗ quanh mục tiêu rồi búng tay vỡ tung */
- clone(c,[[b.x-120,b.y,1,0,0],[b.x+120,b.y-30,1,0,.85],[b.x-80,b.y-50,1,0,.85],[b.x,b.y,1,0,0]],1400,1550,'filter:hue-rotate(60deg) drop-shadow(0 0 12px #f0abfc)',{back:true});
- clone(c,[[b.x+120,b.y,1,0,0],[b.x-120,b.y+20,1,0,.85],[b.x+80,b.y-40,1,0,.85],[b.x,b.y,1,0,0]],1520,1550,'filter:hue-rotate(-60deg) drop-shadow(0 0 12px #e879f9)',{back:true});
- impact(c,b.x,b.y,'#e879f9',2850,{chars:['🪞','💎','✨','✦'],n:18,rad:165,amp:12});
- hitReact(c,2850,'#f0abfc',12);
- residue(c,b.x,b.b-4,'#c026d3',['💎','✨'],3600,900);
- return 4500;
+
+ /* ===== Phân thân: tách 2 bóng từ Ảo thuật gia, lướt ra hai bên đối thủ, đỡ phép gọi mũ rồi vỡ tan ===== */
+ {const Rr=c.ar||{left:0,width:innerWidth},mn=Rr.left+a.w*.6+8,mxx=Rr.left+Rr.width-a.w*.6-8,fy=b.b-a.h/2;
+  const fl=[Math.min(mxx,Math.max(mn,b.x+Math.max(135,W*.62))),Math.min(mxx,Math.max(mn,b.x-Math.max(135,W*.62)))];
+  ufBurst(a.x,a.y,['✦','💜','✧'],10,85,150,18,650);
+  fl.forEach((fx,i)=>{
+   const flt=i?'filter:hue-rotate(-60deg) drop-shadow(0 0 12px #e879f9) brightness(1.05);opacity:.9':'filter:hue-rotate(60deg) drop-shadow(0 0 12px #f0abfc) brightness(1.05);opacity:.9';
+   U.clone(c,[[a.x,a.y,1,0,0],[a.x+(fx-a.x)*.25,a.y-30,1,0,.8],[fx,fy,1,0,.85],[fx,fy-12,1,0,.85],[fx,fy,1.04,0,.85],[fx,fy,1.3,0,0]],150+i*90,1300,flt,{back:true});
+   ufBurst(fx,fy,['✦','💜'],8,70,640+i*90,16,650);
+   U.ring(fx,fy+a.h/2-4,a.w*1.5,'#e879f9',650+i*90,800,{c,poly:'star',sym:'✦'});
+   ufBurst(fx,fy,['💜','✨','✦','♠'],12,100,1400+i*40,17,800);
+  });
+ }
+
+ /* ===== Giai đoạn 2: mũ khổng lồ rơi xuống úp lên đối thủ ===== */
+ const hat=ufB(W,H,'filter:drop-shadow(0 8px 14px rgba(46,16,101,.65)) drop-shadow(0 0 14px #c026d3)');
+ hat.innerHTML=`<svg viewBox="0 0 160 150" width="${W}" height="${H}" style="display:block;overflow:visible">
+  <defs><linearGradient id="ilHg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ef4444"/><stop offset=".5" stop-color="#b91c1c"/><stop offset="1" stop-color="#7f1d1d"/></linearGradient>
+  <linearGradient id="ilHb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b21a8"/><stop offset="1" stop-color="#3b0764"/></linearGradient></defs>
+  <ellipse cx="80" cy="128" rx="76" ry="20" fill="#450a0a" stroke="#2e1065" stroke-width="3"/>
+  <ellipse cx="80" cy="121" rx="76" ry="20" fill="#dc2626" stroke="#2e1065" stroke-width="3"/>
+  <ellipse cx="80" cy="121" rx="58" ry="13" fill="#7f1d1d" opacity=".55"/>
+  <path d="M42 120 L48 34 Q80 24 112 34 L118 120 Q80 136 42 120Z" fill="url(#ilHg)" stroke="#2e1065" stroke-width="3" stroke-linejoin="round"/>
+  <ellipse cx="80" cy="34" rx="32" ry="10" fill="#f87171" stroke="#2e1065" stroke-width="3"/>
+  <path d="M43 98 Q80 112 117 98 L118 118 Q80 134 42 118Z" fill="url(#ilHb)" stroke="#2e1065" stroke-width="2.6" stroke-linejoin="round"/>
+  <rect x="68" y="104" width="24" height="18" rx="3" fill="none" stroke="#fde047" stroke-width="4"/>
+  <path d="M57 42 L53 92" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".38"/>
+  <text x="70" y="72" font-size="16" fill="#fde047" opacity=".9">✦</text><text x="92" y="58" font-size="11" fill="#fbcfe8" opacity=".9">✦</text><text x="96" y="84" font-size="9" fill="#fde047" opacity=".8">✦</text>
+ </svg>`;
+ play(hat,[
+  K(0,b.x,yh-40,.2,.2,0,0),K(650,b.x,yh-40,.2,.2,0,0,'cubic-bezier(.2,1.4,.4,1)'),
+  K(950,b.x,yh,1,1,-4,1,'ease-in-out'),
+  K(1150,b.x,yh-12,.98,1.04,-7,1,'cubic-bezier(.7,0,1,.5)'),
+  K(1330,b.x,yc+8,1.12,.88,0,1,'ease-out'),
+  K(1420,b.x,yc,1,1,0,1,'linear'),
+  K(1500,b.x,yc,1,1,5,1),K(1580,b.x,yc,1,1,-5,1),K(1660,b.x,yc,1,1,4,1),K(1740,b.x,yc,1,1,-3,1),K(1820,b.x,yc,1,1,0,1),
+  K(1900,b.x,yc+4,1.06,.94,0,1,'cubic-bezier(.2,1.3,.4,1)'),
+  K(2030,b.x,yc-38,.92,1.12,6,1,'ease-out'),
+  K(2300,b.x,yc-190,.72,.72,18,1,'ease-in'),
+  K(2650,b.x,yc-320,.4,.4,32,0),K(TOT,b.x,yc-320,.4,.4,32,0)
+ ]);
+ /* bóng đổ dưới sàn */
+ const sh=U.backBox(c,Math.round(W*.95),28,'border-radius:50%;background:radial-gradient(ellipse,rgba(20,0,40,.75),rgba(20,0,40,.25) 60%,transparent 75%)');
+ sh.animate([U.bk(c,b.x,b.b-2,.3,0,0,0),U.bk(c,b.x,b.b-2,.4,0,0,.2),U.bk(c,b.x,b.b-2,1.05,0,.65,.285),U.bk(c,b.x,b.b-2,1,0,.6,.42),U.bk(c,b.x,b.b-2,.9,0,.4,.5),U.bk(c,b.x,b.b-2,.5,0,0,.6),U.bk(c,b.x,b.b-2,.5,0,0,1)],{duration:TOT,fill:'both'});
+ /* va chạm khi mũ úp: sóng, bụi, vật nhỏ bung ra tí tí */
+ U.impact(c,b.x,b.b-6,'#e879f9',1330,{rings:2,flat:1,w:110,chars:['✨','♠','♥','♦','♣','🃏'],n:10,rad:105,amp:8,flashPeak:.28});
+ ufBurst(b.x,coverBottom-6,['✨','⭐','♥','♠','♦','🎴'],14,150,1360,16,950);
+ /* đối thủ bị nén dưới mũ rồi biến mất */
+ const m0=tv&&tv.animate?getComputedStyle(tv).transform:'none',tb=m0&&m0!=='none'?m0:'';
+ if(tv&&tv.animate){
+  tv.animate([{transform:tb||'none',offset:0},{transform:tb||'none',offset:1330/TOT},{transform:`${tb} scale(1.07,.86)`,offset:1385/TOT},{transform:`${tb} scale(1,.96)`,offset:1440/TOT},{transform:tb||'none',offset:1500/TOT},{transform:tb||'none'}],{duration:TOT});
+  tv.animate([{opacity:1,offset:0},{opacity:1,offset:1430/TOT},{opacity:0,offset:1450/TOT},{opacity:0,offset:3630/TOT},{opacity:1,offset:3650/TOT},{opacity:1,offset:1}],{duration:TOT});
+ }
+ /* phép thuật rò ra dưới vành mũ + khói tím biến hình */
+ const glow=ufB(Math.round(W*1.15),44,'border-radius:50%;background:radial-gradient(ellipse,rgba(240,171,252,.95),rgba(192,38,211,.5) 55%,transparent 75%)');
+ play(glow,[K(0,b.x,coverBottom-4,.4,.4,0,0),K(1430,b.x,coverBottom-4,.4,.4,0,0),K(1560,b.x,coverBottom-4,1,1,0,.9),K(1750,b.x,coverBottom-4,1.15,1.1,0,.7),K(1900,b.x,coverBottom-4,1.3,1.2,0,.95),K(2150,b.x,coverBottom-4,1.5,1.3,0,0),K(TOT,b.x,coverBottom-4,1.5,1.3,0,0)]);
+ [1480,1650,1820].forEach((t,i)=>ufBurst(b.x+(i-1)*34,coverBottom-8,['✦','✧','✨'],6,70,t,15,700));
+ smoke(b.x,b.y+b.h*.08,Math.round(b.w*1.25),1700);
+
+ /* ===== Giai đoạn 3: mở mũ – thỏ hiện ra ===== */
+ const rb=ufB(RW,RH,'');
+ rb.innerHTML=`<svg viewBox="0 0 100 120" width="${RW}" height="${RH}" style="display:block;overflow:visible">
+  <g class="ra" style="transform-box:fill-box;transform-origin:50% 100%"><ellipse cx="36" cy="18" rx="9" ry="22" fill="#fff" stroke="#3b0764" stroke-width="3" transform="rotate(-10 36 18)"/><ellipse cx="36" cy="20" rx="4.6" ry="15" fill="#f9a8d4" transform="rotate(-10 36 20)"/></g>
+  <g class="ra" style="transform-box:fill-box;transform-origin:50% 100%"><ellipse cx="64" cy="18" rx="9" ry="22" fill="#fff" stroke="#3b0764" stroke-width="3" transform="rotate(10 64 18)"/><ellipse cx="64" cy="20" rx="4.6" ry="15" fill="#f9a8d4" transform="rotate(10 64 20)"/></g>
+  <ellipse cx="36" cy="113" rx="13" ry="6.5" fill="#fff" stroke="#3b0764" stroke-width="3"/><ellipse cx="64" cy="113" rx="13" ry="6.5" fill="#fff" stroke="#3b0764" stroke-width="3"/>
+  <ellipse cx="50" cy="90" rx="27" ry="25" fill="#fff" stroke="#3b0764" stroke-width="3"/><ellipse cx="50" cy="94" rx="15" ry="16" fill="#fdf4ff"/>
+  <ellipse cx="25" cy="88" rx="7" ry="10" fill="#fff" stroke="#3b0764" stroke-width="2.6" transform="rotate(14 25 88)"/><ellipse cx="75" cy="88" rx="7" ry="10" fill="#fff" stroke="#3b0764" stroke-width="2.6" transform="rotate(-14 75 88)"/>
+  <path d="M50 74 L40 70 L40 80Z M50 74 L60 70 L60 80Z" fill="#a21caf" stroke="#3b0764" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="75" r="3.2" fill="#e879f9" stroke="#3b0764" stroke-width="1.6"/>
+  <ellipse cx="50" cy="52" rx="29" ry="24" fill="#fff" stroke="#3b0764" stroke-width="3"/>
+  <circle cx="33" cy="60" r="5.5" fill="#f9a8d4" opacity=".6"/><circle cx="67" cy="60" r="5.5" fill="#f9a8d4" opacity=".6"/>
+  <circle cx="39" cy="50" r="5.4" fill="#1e1b4b"/><circle cx="61" cy="50" r="5.4" fill="#1e1b4b"/><circle cx="37.2" cy="48" r="1.9" fill="#fff"/><circle cx="59.2" cy="48" r="1.9" fill="#fff"/>
+  <ellipse cx="50" cy="58" rx="3.2" ry="2.4" fill="#f472b6" stroke="#3b0764" stroke-width="1.4"/>
+  <path d="M50 60 Q46 65 42 62 M50 60 Q54 65 58 62" fill="none" stroke="#3b0764" stroke-width="1.8" stroke-linecap="round"/>
+  <rect x="46.4" y="63" width="7.2" height="7" rx="1.8" fill="#fff" stroke="#3b0764" stroke-width="1.6"/>
+ </svg>`;
+ const rbF=(br,gl)=>`brightness(${br}) drop-shadow(0 0 ${gl}px #e879f9)`;
+ const rf0=rbF(1,10);
+ play(rb,[
+  K(0,rx,ry,.1,.1,0,0,null,rf0),K(1890,rx,ry,.1,.1,0,0,'ease-out',rf0),
+  K(1910,rx,ry+RH*.3,.6,.6,0,1,'ease-out',rbF(1.6,18)),
+  K(2060,rx,ry-RH*.28,.92,1.26,0,1,'ease-in',rbF(1.5,16)),
+  K(2200,rx,ry+4,1.16,.84,0,1,'ease-out',rf0),K(2300,rx,ry,1,1,0,1,'ease-out',rf0),
+  K(2450,rx,ry-20,.95,1.08,-3,1,'ease-in',rf0),K(2560,rx,ry,1.06,.94,0,1,'ease-out',rf0),
+  K(2700,rx,ry-20,.95,1.08,3,1,'ease-in',rf0),K(2810,rx,ry,1.06,.94,0,1,'ease-out',rf0),
+  K(2960,rx,ry,1,1,-sd*3,1,'ease-in',rf0),K(3060,rx,ry,.96,1.05,0,1,'ease-in',rf0),
+  K(T_HIT,rx+sd*28,ry-10,1.12,.88,sd*18,1,'ease-out',rbF(2.4,22)),
+  K(3230,rx+sd*10,ry,.98,1.02,-sd*8,1,'ease-in-out',rbF(1.3,14)),
+  K(3360,rx,ry,1,1,5,1,'ease-in-out',rf0),K(3440,rx,ry,1,1,-5,1,'ease-in-out',rf0),K(3520,rx,ry,1,1,4,1,'ease-in-out',rf0),
+  K(3590,rx,ry,1.08,.9,0,1,'ease-out',rf0),
+  K(3620,rx,ry,1.2,1.2,0,0,null,rf0),K(TOT,rx,ry,1.2,1.2,0,0,null,rf0)
+ ]);
+ rb.querySelectorAll('.ra').forEach((g,i)=>g.animate([{transform:'rotate(0deg)'},{transform:`rotate(${i?10:-10}deg)`},{transform:'rotate(0deg)'}],{duration:420,delay:2320+i*80,iterations:3,easing:'ease-in-out'}));
+ /* tia sáng "ta-da" sau lưng thỏ khi lộ diện */
+ const rays=U.backBox(c,Math.round(RW*2.8),Math.round(RW*2.8),'border-radius:50%;background:repeating-conic-gradient(rgba(240,171,252,.65) 0 8deg,transparent 8deg 24deg);-webkit-mask-image:radial-gradient(circle,#000 20%,transparent 68%);mask-image:radial-gradient(circle,#000 20%,transparent 68%)');
+ rays.animate([U.bk(c,rx,ry,.3,0,0,0),U.bk(c,rx,ry,.3,0,0,1900/TOT),U.bk(c,rx,ry,1,40,.95,2150/TOT),U.bk(c,rx,ry,1.15,110,.7,2600/TOT),U.bk(c,rx,ry,1.3,160,0,2900/TOT),U.bk(c,rx,ry,1.3,160,0,1)],{duration:TOT,fill:'both',easing:'linear'});
+ ufBurst(rx,ry-RH*.2,['✨','⭐','✦','🐰'],12,RH*1.1,1960,18,900);
+ ufFlash('rgba(240,171,252,.28)',.55,420,1900);
+
+ /* ===== Giai đoạn 4: tung bài tấn công, đồng bộ sát thương ===== */
+ (window.ULTIMP_L||(window.ULTIMP_L=[])).push(T_HIT);
+ const orb=ufB(54,54,'border-radius:50%;background:radial-gradient(circle,#fff 0 18%,#f0abfc 36%,#c026d3 62%,transparent 74%);box-shadow:0 0 22px #e879f9');
+ play(orb,[K(0,hx,hy,.2,.2,0,0),K(2450,hx,hy,.2,.2,0,0),K(2620,hx,hy,1,1,0,1),K(2760,hx,hy,1.25,1.25,0,1),K(2860,hx,hy,.4,.4,0,0),K(TOT,hx,hy,.4,.4,0,0)]);
+ [2450,2650].forEach(t=>ufBurst(hx,hy,['✦','✧'],6,56,t,15,550));
+ const suits=['♦','♠','♥','♣'];
+ suits.forEach((s,i)=>{
+  const L=2530+i*80,E=L+330,ex=rx+rnd(-10,10),ey=ry+rnd(-14,14),mx=(hx+ex)/2,my=Math.min(hy,ey)-60-i*8,red=i%2===0;
+  const cd=ufB(30,42,'filter:drop-shadow(0 0 8px #e879f9)');
+  cd.innerHTML=`<svg viewBox="0 0 30 42" width="30" height="42" style="display:block;overflow:visible"><rect x="1.5" y="1.5" width="27" height="39" rx="4" fill="#fff" stroke="#3b0764" stroke-width="2.4"/><text x="15" y="29" text-anchor="middle" font-size="22" font-weight="900" fill="${red?'#dc2626':'#4a044e'}">${s}</text><text x="6" y="12" font-size="9" font-weight="900" fill="${red?'#dc2626':'#4a044e'}">A</text></svg>`;
+  play(cd,[K(0,hx,hy,.3,.3,0,0),K(L,hx,hy,.3,.3,0,0,'linear'),K(L+50,hx+sd*14,hy-8,.9,.9,60,1,'ease-out'),K(L+170,mx,my,1.15,1.15,320,1,'ease-in'),K(E,ex,ey,1,1,640,1,'linear'),K(E+10,ex,ey,1.4,1.4,640,0),K(TOT,ex,ey,1.4,1.4,640,0)]);
+  ufBurst(ex,ey,['✨','✦'],4,34,E,13,420);
+ });
+ /* điểm chạm chính */
+ U.impact(c,rx,ry,'#e879f9',T_HIT,{rings:3,chars:['🃏','✨','💥','✦','♠','♥'],n:16,rad:140,amp:12});
+ ufSl(rx,ry,-35,210,'#f0abfc',T_HIT-40);ufSl(rx,ry,35,210,'#fff',T_HIT);
+ for(let i=0;i<3;i++){const e=ufE('⭐',20,'filter:drop-shadow(0 0 7px #fde047)');ufOrbit(e,rx,ry-RH*.42,RW*.42,RH*.09,760,3260,1.7,i*Math.PI*2/3)}
+
+ /* ===== Giai đoạn 5: "bụp" khói tím – trở lại dạng người ===== */
+ smoke(rx,ry+RH*.05,Math.round(RH*1.5),3600);
+ U.ring(rx,b.b-4,RW*2.3,'#c026d3',3600,950,{c,poly:'star',sym:'✦'});
+ ufFlash('rgba(168,85,247,.4)',.6,520,3600);
+ ufShake(c.arn,3620,6);
+ if(tv&&tv.animate){
+  tv.animate([{transform:`${tb} scale(.5,.5)`,filter:'brightness(2.2)',offset:0},{transform:`${tb} scale(1.13,.88)`,filter:'brightness(1.3)',offset:.45},{transform:`${tb} scale(.97,1.04)`,filter:'brightness(1)',offset:.75},{transform:tb||'none',filter:'none',offset:1}],{duration:560,delay:3640,easing:'ease-out'});
+ }
+ ufBurst(b.x,b.y,['✨','✦','💜'],10,95,3700,17,800);
+ U.residue(c,b.x,b.b-4,'#c026d3',['💜','✨'],3750,900);
+ return TOT;
 });
 
 /* 15. Chiến lược gia – Thiên La Kỳ Trận */
@@ -12876,7 +13032,7 @@ U.wrap('eclipse',function(c){
  const{a,b}=c;
  heroCast(c,'float');
  aura(c,'#fbbf24','#6366f1',0,3500);
- env(c,'','',4250,180);
+ env(c,'','',5300,180);
  /* Vòng nhật thực khổng lồ tỏa sáng PHÍA SAU nhân vật (.ufx-back) */
  backBox(c,170,170,'border-radius:50%;background:radial-gradient(circle,#020617 52%,#fbbf24 62%,#fde047 68%,transparent 76%);box-shadow:0 0 42px #fbbf24').animate([
   bk(c,a.x,a.y-20,.2,0,0),bk(c,a.x,a.y-20,1.25,0,.95,.3),bk(c,a.x,a.y-20,1.35,0,.95,.78),bk(c,a.x,a.y-20,1.55,0,0,1)
@@ -12893,7 +13049,57 @@ U.wrap('eclipse',function(c){
  impact(c,b.x,b.y,'#fbbf24',2950,{chars:['☀️','🌙','🌑','✦'],n:16,rad:165,amp:14});
  hitReact(c,2950,'#fde047',14);
  residue(c,b.x,b.b-4,'#f59e0b',['✨','🌙'],3650,850);
- return 4500;
+ /* ===== Nâng cấp ánh sáng Nhật Thực (chỉ cộng thêm hiệu ứng, giữ nguyên animation gốc) ===== */
+ {const sd=c.sd,rnd=ufRnd,AR=c.ar||{left:0,top:0,width:innerWidth,height:innerHeight},cx=a.x,cy=a.y-20,R=Math.round(85*1.25);
+  const GOLD='#fde047',AMB='#f59e0b',IND='#818cf8',IND2='#6366f1';
+  const rays=(x,y,sz,col,t0,ms,rot,op)=>{const e=backBox(c,sz,sz,`border-radius:50%;background:repeating-conic-gradient(${col} 0 6deg,transparent 6deg 18deg);-webkit-mask-image:radial-gradient(circle,#000 14%,transparent 66%);mask-image:radial-gradient(circle,#000 14%,transparent 66%)`);
+   e.animate([bk(c,x,y,.3,0,0,0),bk(c,x,y,.95,rot*.25,op,.18),bk(c,x,y,1.08,rot*.7,op*.85,.7),bk(c,x,y,1.3,rot,0,1)],{duration:ms,delay:t0,fill:'both',easing:'linear'});return e};
+  /* 1) Bóng nhật thực lan ra + tia corona xoay quanh vầng nhật nguyệt sau lưng */
+  rays(cx,cy,Math.round(R*3.3),'rgba(253,224,71,.55)',500,3400,170,.95);
+  rays(cx,cy,Math.round(R*2.4),'rgba(165,180,252,.5)',700,3200,-140,.85);
+  /* 2) Vành đai ký tự thiên văn Nhật–Nguyệt xoay quanh thần sư */
+  ['☀','☾','✶','☽','✹','✦','☀','☾'].forEach((g,i)=>{const w=i%2===0,e=ufE(g,24,`color:${w?'#fef3c7':'#e0e7ff'};text-shadow:0 0 10px ${w?AMB:IND2},0 0 20px ${w?AMB:IND2}`);
+   ufOrbit(e,cx,a.y,a.w*1.55,a.h*.34,2100,1200,1.25,i*Math.PI/4)});
+  /* 3) Hút ánh sáng: các hạt vàng/chàm lao vào tay thần sư trước khi phóng tia */
+  for(let i=0;i<22;i++){const an=rnd(0,Math.PI*2),d=rnd(130,210),sx=cx+Math.cos(an)*d,sy=a.y+Math.sin(an)*d*.7,w=i%2===0,
+   e=ufE(w?'✦':'✧',rnd(12,19),`color:${w?'#fef08a':'#c7d2fe'};text-shadow:0 0 8px ${w?AMB:IND2}`);
+   ufA(e,[ufK(sx,sy,.5,0,0),ufK(sx+(cx-sx)*.55,sy+(a.y-sy)*.55,1.15,rnd(-90,90),1,.55),ufK(cx,a.y,.2,0,0)],950,1350+i*58,'ease-in')}
+  /* 4) Khoảnh khắc "nhẫn kim cương": chớp sáng tại mép vầng nhật thực */
+  {const dx=cx+Math.cos(-.75)*R,dy=cy+Math.sin(-.75)*R,T=1650,
+   fl=ufB(70,70,'border-radius:50%;background:radial-gradient(circle,#fff 0 22%,rgba(255,247,190,.9) 38%,rgba(253,224,71,.4) 60%,transparent 74%)'),
+   hz=ufB(260,7,'background:linear-gradient(90deg,transparent,#fff,transparent);border-radius:6px;box-shadow:0 0 14px #fde047'),
+   vz=ufB(7,150,'background:linear-gradient(180deg,transparent,#fff,transparent);border-radius:6px;box-shadow:0 0 14px #fde047');
+   ufA(fl,[ufK(dx,dy,.2,0,0),ufK(dx,dy,1.5,0,1,.3),ufK(dx,dy,1.1,0,.9,.6),ufK(dx,dy,.3,0,0)],900,T);
+   [hz,vz].forEach((e,i)=>ufA(e,[ufK(dx,dy,.1,0,0),ufK(dx,dy,1.2,i?0:6,1,.3),ufK(dx,dy,.8,i?0:-4,.7,.65),ufK(dx,dy,.1,0,0)],900,T));
+   ufBurst(dx,dy,['✦','✧','✨'],10,95,T+60,16,750);ufFlash('rgba(255,247,190,.35)',.55,380,T)}
+  /* 5) Dải ánh sáng Nhật–Nguyệt xoắn kép chạy dọc theo tia, phóng tới đối thủ */
+  {const sv=ufSvg(''),x0=a.x,y0=a.y,x1=b.x,y1=b.y,dx=x1-x0,dy=y1-y0,len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len,N=34;
+   [[GOLD,6,0,2720,AMB],[IND,6,Math.PI,2720,IND2],['#fff',2.4,0,2740,'#fff'],[GOLD,4,Math.PI,2830,AMB],[IND,4,0,2830,IND2]].forEach(([col,w,ph,T,gl],k)=>{
+    const p=[];for(let i=0;i<=N;i++){const q=i/N,env=Math.sin(Math.PI*q)*.85+.15,o=Math.sin(q*Math.PI*6+ph+k)*26*env;p.push(`${(x0+dx*q+nx*o).toFixed(1)},${(y0+dy*q+ny*o).toFixed(1)}`)}
+    const l=ufDraw(sv,col,w,T,260,p.join(' '),gl);l.animate([{opacity:0},{opacity:1,offset:.1},{opacity:1,offset:.65},{opacity:0}],{duration:820,delay:T,fill:'both'})});
+   const o1=ufB(90,90,'border-radius:50%;background:radial-gradient(circle,#fff 0 20%,rgba(253,224,71,.8) 40%,rgba(99,102,241,.45) 62%,transparent 74%)');
+   ufA(o1,[ufK(x0,y0,.3,0,0),ufK(x0,y0,1.3,0,1,.3),ufK(x0,y0,1,0,.9,.7),ufK(x0,y0,.4,0,0)],820,2720)}
+  /* 6) Điểm chạm: cột sáng từ trời, ấn nhật thực, vòng sáng vàng–chàm, tia corona nở */
+  {const T=2950,top=AR.top,H=Math.max(120,b.b-top),pil=ufB(Math.round(b.w*1.25),H,'background:linear-gradient(90deg,transparent,rgba(253,224,71,.55) 25%,rgba(255,255,255,.95) 50%,rgba(253,224,71,.55) 75%,transparent);-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 82%,transparent);mask-image:linear-gradient(180deg,transparent,#000 22%,#000 82%,transparent);filter:blur(1px)'),
+   P=(s,o,off)=>({transform:`translate(${b.x}px,${top+H/2}px) scaleX(${s})`,opacity:o,offset:off});
+   ufA(pil,[P(.05,0,0),P(1,1,.18),P(.75,.85,.55),P(.1,0,1)],950,T-40);
+   rays(b.x,b.y,Math.round(b.h*2.1),'rgba(253,224,71,.6)',T,1500,120,.95);
+   const mk=ufB(58,58,'border-radius:50%;background:radial-gradient(circle,#020617 54%,#fbbf24 63%,#fde047 70%,transparent 79%);box-shadow:0 0 24px #fbbf24');
+   ufA(mk,[ufK(b.x,b.t-34,.2,0,0),ufK(b.x,b.t-34,1.3,90,1,.2),ufK(b.x,b.t-36,1.1,200,1,.7),ufK(b.x,b.t-44,1.5,300,0)],1250,T+40);
+   [[GOLD,0],[IND,90],['#fff',180]].forEach(([col,dl],i)=>{const rg=ufB(120,120,`border-radius:50%;border:${5-i}px solid ${col};box-shadow:0 0 18px ${col},inset 0 0 12px ${col}`);
+    ufA(rg,[ufK(b.x+(i-1)*6,b.y,.2,0,0),ufK(b.x+(i-1)*6,b.y,1.2,0,1,.25),ufK(b.x+(i-1)*6,b.y,2.4+i*.3,0,0)],850,T+dl)});
+   for(let i=0;i<6;i++)ufSl(b.x,b.y,i*30+15,300,i%2?'#a5b4fc':'#fde047',T+i*22);
+   ufBurst(b.x,b.y,['☀️','🌙','✦','✧'],14,150,T+60,22,900);ufFlash('rgba(255,247,190,.5)',.8,520,T)}
+  /* 7) Dư quang bình minh: nhật thực tan, chùm sáng quét qua và mưa ánh sáng */
+  {const T0=3700;ufFlash('rgba(253,224,71,.22)',.5,1100,T0);
+   [0,1,2].forEach(i=>{const w=Math.round(AR.width*.12),h=Math.round(AR.height*1.5),sh=ufB(w,h,'background:linear-gradient(90deg,transparent,rgba(255,247,190,.5),transparent);filter:blur(2px);transform-origin:50% 50%'),x0=AR.left+AR.width*(.2+i*.3);
+    ufA(sh,[ufK(x0-40,AR.top+AR.height*.5,1,-22,0),ufK(x0,AR.top+AR.height*.5,1,-22,.9,.35),ufK(x0+60,AR.top+AR.height*.5,1,-22,.7,.7),ufK(x0+100,AR.top+AR.height*.5,1,-22,0)],1500,T0+i*220,'ease-in-out')});
+   for(let i=0;i<26;i++){const w=i%2===0,x=AR.left+rnd(.05,.95)*AR.width,e=ufE(w?'✦':'✧',rnd(12,20),`color:${w?'#fef08a':'#c7d2fe'};text-shadow:0 0 8px ${w?AMB:IND2}`);
+    ufA(e,[ufK(x,AR.top+10,.6,0,0),ufK(x+rnd(-24,24),AR.top+AR.height*.4,1,rnd(-60,60),1,.35),ufK(x+rnd(-40,40),AR.top+AR.height*.85,.7,rnd(-120,120),0)],1700,T0+i*45,'ease-in-out')}
+   ufRing(a.x,a.b-2,a.w*1.8,GOLD,T0+300,900);ufBurst(a.x,a.y,['✨','☀️','🌙'],8,90,T0+350,18,900);
+   ufBurst(b.x,b.y,['✨','✦'],6,70,T0+500,16,800)}
+ }
+ return 5300;
 });
 
 /* 49. Cổ Thư Hiền Giả – Vạn Quyển Khai Minh */
