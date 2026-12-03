@@ -5505,15 +5505,37 @@ NPT3.WPS.soulswapper=(r,l,a)=>{const x=r[0],y=r[1],ty=y-72,lx=l[0],ly=l[1];
   ci(59,31,3,'#dc2626')+ci(47,36,2,'#38bdf8')+ci(71,36,2,'#38bdf8')+
   ci(40,21,2,'#fef08a')+ci(59,16,2.4,'#fef08a')+ci(78,21,2,'#fef08a')+
   BRD.royal('#e2e8f0'),
- NPT3.WPS.king=(r,l,a)=>{const x=r[0],y=r[1],ty=y-60,lx=l[0],ly=l[1];
-  return `<g transform="rotate(8 ${x} ${y})">`+
-  rc(x-2.4,ty+14,4.8,y-ty-2,'#d97706',2)+
-  ci(x,ty+8,8.5,'#facc15')+ci(x,ty+8,4.6,'#dc2626')+ci(x-1.6,ty+6,1.6,'#fecaca')+
-  ln(`M${x} ${ty-4}V${ty+1}M${x-4} ${ty-1.5}H${x+4}`,'#fde047',2)+
-  `</g><g transform="rotate(-8 ${lx} ${ly})">`+
-  ci(lx,ly-8,8.5,'#f59e0b')+ln(`M${lx-8} ${ly-8}H${lx+8}`,'#fef08a',1.6)+
-  ln(`M${lx} ${ly-22}V${ly-16}M${lx-3.5} ${ly-19.5}H${lx+3.5}`,'#fde047',2)+
-  `</g>`};
+NPT3.WPS.king=(r,l,a)=>{const x=r[0],y=r[1],ty=y-62,lx=l[0],ly=l[1];
+ const sp=(cx,cy,s,c)=>pth(`M${cx} ${cy-s}L${cx+s*.28} ${cy-s*.28}L${cx+s} ${cy}L${cx+s*.28} ${cy+s*.28}L${cx} ${cy+s}L${cx-s*.28} ${cy+s*.28}L${cx-s} ${cy}L${cx-s*.28} ${cy-s*.28}Z`,c);
+ return `<g transform="rotate(8 ${x} ${y})">`+
+ /* thân trượng: gỗ quý + dải vàng + đầu nhọn dưới */
+ rc(x-2.6,ty+18,5.2,y-ty-4,'#b45309',2.2)+rc(x-1.3,ty+18,1.5,y-ty-4,'#fbbf24',.7)+
+ rc(x-3.8,ty+32,7.6,3.2,'#facc15',1.2)+rc(x-3.8,ty+46,7.6,3.2,'#facc15',1.2)+rc(x-3.8,y-12,7.6,3.2,'#facc15',1.2)+
+ pth(`M${x-3.4} ${y+8}H${x+3.4}L${x} ${y+18}Z`,'#facc15')+ci(x,y+8,3.6,'#fde047')+
+ /* cổ trượng + 2 cánh hoa văn cuộn */
+ pth(`M${x-6.5} ${ty+20}L${x+6.5} ${ty+20}L${x+4.4} ${ty+13}L${x-4.4} ${ty+13}Z`,'#facc15')+
+ ln(`M${x-4} ${ty+15}Q${x-15} ${ty+15} ${x-13} ${ty+4}Q${x-12} ${ty-2} ${x-8} ${ty}`,'#fbbf24',2.6)+
+ ln(`M${x+4} ${ty+15}Q${x+15} ${ty+15} ${x+13} ${ty+4}Q${x+12} ${ty-2} ${x+8} ${ty}`,'#fbbf24',2.6)+
+ ci(x-8,ty,2,'#fff7ed')+ci(x+8,ty,2,'#fff7ed')+
+ /* ngọc ruby trong chấu vàng */
+ ci(x,ty+6,10,'#f59e0b')+ci(x,ty+6,8,'#facc15')+ci(x,ty+6,6,'#991b1b')+
+ pth(`M${x} ${ty} L${x+5} ${ty+6} L${x} ${ty+12} L${x-5} ${ty+6}Z`,'#ef4444')+
+ pth(`M${x-5} ${ty+6}L${x} ${ty}L${x} ${ty+6}Z`,'#fca5a5')+
+ ci(x-1.8,ty+3.6,1.3,'#fff')+
+ /* thánh giá nhỏ trên đỉnh */
+ ln(`M${x} ${ty-12}V${ty-4}M${x-4} ${ty-8.5}H${x+4}`,'#fde047',2.4)+ci(x,ty-13,1.8,'#fff7ed')+
+ sp(x+11,ty-8,3.4,'#fffbeb')+
+ `</g><g transform="rotate(-8 ${lx} ${ly})">`+
+ /* quả cầu vương quyền */
+ rc(lx-5,ly-1,10,3,'#facc15',1.2)+
+ ci(lx,ly-10,10,'#b45309')+ci(lx,ly-10,8.8,'#f59e0b')+
+ `<ellipse cx="${lx-3}" cy="${ly-13.5}" rx="3.6" ry="2.4" fill="#fde68a" opacity=".85"/>`+
+ ln(`M${lx-8.8} ${ly-10}Q${lx} ${ly-5} ${lx+8.8} ${ly-10}`,'#fef08a',1.7)+
+ ln(`M${lx} ${ly-18.8}Q${lx+5} ${ly-10} ${lx} ${ly-1.2}`,'#fef08a',1.1)+
+ ci(lx,ly-10,2.6,'#dc2626')+ci(lx-.8,ly-10.8,.9,'#fecaca')+
+ ci(lx-6,ly-9,1.2,'#38bdf8')+ci(lx+6,ly-9,1.2,'#34d399')+
+ ln(`M${lx} ${ly-30}V${ly-22}M${lx-3.8} ${ly-26.5}H${lx+3.8}`,'#fde047',2.4)+rc(lx-3,ly-22.5,6,3.4,'#facc15',1)+
+ `</g>`};
 
  /* ───────── 2) KỴ SĨ KHÔNG ĐẦU · KHÔNG CÓ ĐẦU, NGỌN LỬA CHÁY MỜ ───────── */
  NPT3.BK.headless=(b,a)=>
@@ -5538,12 +5560,27 @@ NPT3.WPS.soulswapper=(r,l,a)=>{const x=r[0],y=r[1],ty=y-72,lx=l[0],ly=l[1];
   `<path d="M53 66Q51 54 56 44Q58 36 59 30Q63 38 63 45Q67 54 65 66Q59 70 53 66Z" fill="#e0f2fe" opacity=".82"/>`+
   `<circle cx="51" cy="24" r="2.2" fill="#7dd3fc" opacity=".65"/><circle cx="69" cy="30" r="1.8" fill="#bae6fd" opacity=".6"/><circle cx="45" cy="14" r="1.8" fill="#7dd3fc" opacity=".55"/><circle cx="76" cy="20" r="1.5" fill="#bae6fd" opacity=".5"/><circle cx="59" cy="4" r="1.6" fill="#e0f2fe" opacity=".6"/>`+
   `</g>`,
- NPT3.WPS.headless=(r,l,a)=>{const x=r[0],y=r[1],ty=y-64;
-  return `<g transform="rotate(11 ${x} ${y})">`+
-  pth(`M${x-4.5} ${y-6}L${x-3.5} ${ty+12}L${x} ${ty}L${x+3.5} ${ty+12}L${x+4.5} ${y-6}Z`,'#334155')+
-  ln(`M${x} ${ty+6}V${y-8}`,'#38bdf8',1.8)+
-  rc(x-11,y-8,22,4.5,'#0f172a',1.4)+rc(x-2.4,y-4,4.8,14,'#475569',1.2)+ci(x,y+11,3.2,'#38bdf8')+
-  `</g>`};
+NPT3.WPS.headless=(r,l,a)=>{const x=r[0],y=r[1],ty=y-66;
+ const wisp=(dx,y0,h,w,d,o)=>`<path d="M${x+dx} ${y0}Q${x+dx+w} ${y0-h*.5} ${x+dx+w*.3} ${y0-h}Q${x+dx-w*.2} ${y0-h*.5} ${x+dx} ${y0}Z" fill="#38bdf8" opacity="${o}"><animate attributeName="opacity" values="${o*.4};${o};${o*.4}" dur="${d}s" repeatCount="indefinite"/></path>`;
+ return `<g transform="rotate(11 ${x} ${y})">`+
+ /* hào quang lửa xanh ma quái quanh lưỡi */
+ wisp(-9,y-16,22,-4,1.6,.7)+wisp(8,y-24,26,4,2.1,.65)+wisp(-8,y-44,20,-3.5,1.9,.6)+wisp(8,y-54,16,3,1.4,.55)+
+ /* lưỡi đại kiếm hai tông màu, rãnh máu phát sáng */
+ pth(`M${x-5.6} ${y-8}L${x-4.8} ${ty+16}L${x} ${ty}L${x+4.8} ${ty+16}L${x+5.6} ${y-8}Z`,'#334155')+
+ pth(`M${x} ${y-8}L${x} ${ty}L${x+4.8} ${ty+16}L${x+5.6} ${y-8}Z`,'#64748b')+
+ ln(`M${x+5.6} ${y-9}L${x+4.8} ${ty+16}L${x} ${ty+1}`,'#e2e8f0',1)+
+ ln(`M${x-5.2} ${y-10}L${x-4.4} ${ty+17}`,'#1e293b',1)+
+ ln(`M${x} ${ty+9}V${y-12}`,'#0ea5e9',2.4)+ln(`M${x} ${ty+10}V${y-13}`,'#e0f2fe',.9)+
+ /* chắn kiếm hình cánh dơi lửa */
+ pth(`M${x-20} ${y-15}Q${x-14} ${y-3} ${x-6} ${y-4}H${x+6}Q${x+14} ${y-3} ${x+20} ${y-15}Q${x+12} ${y-9} ${x+5} ${y-10}H${x-5}Q${x-12} ${y-9} ${x-20} ${y-15}Z`,'#1e293b')+
+ ln(`M${x-18} ${y-13}Q${x-12} ${y-6} ${x-5} ${y-7}M${x+18} ${y-13}Q${x+12} ${y-6} ${x+5} ${y-7}`,'#38bdf8',1.2)+
+ ci(x-20,y-15.5,1.6,'#bae6fd')+ci(x+20,y-15.5,1.6,'#bae6fd')+
+ /* cán quấn dây + chuôi gắn ngọc hồn */
+ rc(x-2.6,y-4,5.2,14,'#1f2937',1.6)+
+ ln(`M${x-2.6} ${y-1}L${x+2.6} ${y+1.5}M${x-2.6} ${y+3.5}L${x+2.6} ${y+6}M${x-2.6} ${y+8}L${x+2.6} ${y+10}`,'#64748b',1)+
+ ci(x,y+13,4.2,'#0f172a')+ci(x,y+13,2.6,'#0284c7')+ci(x-.8,y+12.2,.9,'#e0f2fe')+
+ ci(x,y-7.5,3,'#0f172a')+ci(x,y-7.5,2,'#38bdf8')+
+ `</g>`};
 
  /* ───────── 3) VONG LINH (LICH) · Trượng xương & Hộp Hồn ───────── */
  NPT3.BK.lich=(b,a)=>
@@ -5573,15 +5610,31 @@ NPT3.WPS.soulswapper=(r,l,a)=>{const x=r[0],y=r[1],ty=y-72,lx=l[0],ly=l[1];
   rc(47,66.5,24,7.5,'#f8fafc',2)+
   ln('M51.8 66.8V73.6M56.6 66.8V73.6M61.4 66.8V73.6M66.2 66.8V73.6','#64748b',1.1)+
   ln('M48 70.2H70','#94a3b8',.8),
- NPT3.WPS.lich=(r,l,a)=>{const x=r[0],y=r[1],ty=y-62,lx=l[0],ly=l[1];
-  return `<g transform="rotate(7 ${x} ${y})">`+
-  rc(x-2.2,ty+16,4.4,y-ty-2,'#e2e8f0',1.6)+
-  ci(x,ty+10,8.5,'#cbd5e1')+ci(x-3,ty+9,2,'#10b981')+ci(x+3,ty+9,2,'#10b981')+
-  rc(x-4,ty+16,8,3.5,'#cbd5e1',1)+
-  `</g><g transform="rotate(-6 ${lx} ${ly})">`+
-  rc(lx-8,ly-16,16,18,'#1e293b',2.5)+rc(lx-5,ly-12,10,10,'#10b981',1.8)+ci(lx,ly-7,2.8,'#d1fae5')+
-  ln(`M${lx-8} ${ly-16}L${lx} ${ly-22}L${lx+8} ${ly-16}`,'#34d399',1.8)+
-  `</g>`};
+NPT3.WPS.lich=(r,l,a)=>{const x=r[0],y=r[1],ty=y-64,lx=l[0],ly=l[1];
+ const knob=(cy)=>ci(x-2,cy,3.2,'#f1f5f9')+ci(x+2,cy+1,3.2,'#e2e8f0')+ci(x-2.6,cy-1,1,'#fff');
+ return `<g transform="rotate(7 ${x} ${y})">`+
+ /* thân trượng xương: khúc xương có khớp */
+ rc(x-2,ty+24,4,y-ty-8,'#e2e8f0',1.6)+rc(x-.6,ty+24,1.2,y-ty-8,'#fff',.6)+
+ knob(ty+38)+knob(ty+54)+knob(y+4)+
+ /* sọ nhỏ dưới viên hồn */
+ pth(`M${x-5.2} ${ty+22}Q${x-5.4} ${ty+14} ${x} ${ty+14}Q${x+5.4} ${ty+14} ${x+5.2} ${ty+22}L${x+3.6} ${ty+26}H${x-3.6}Z`,'#f1f5f9')+
+ ci(x-2.2,ty+19.5,1.5,'#064e3b')+ci(x+2.2,ty+19.5,1.5,'#064e3b')+ci(x-2.2,ty+19.5,.7,'#34d399')+ci(x+2.2,ty+19.5,.7,'#34d399')+
+ /* ba móng vuốt xương ôm viên hồn xanh */
+ ln(`M${x-3} ${ty+16}Q${x-14} ${ty+10} ${x-10} ${ty-4}Q${x-9} ${ty-8} ${x-6} ${ty-8}`,'#e2e8f0',2.8)+
+ ln(`M${x+3} ${ty+16}Q${x+14} ${ty+10} ${x+10} ${ty-4}Q${x+9} ${ty-8} ${x+6} ${ty-8}`,'#e2e8f0',2.8)+
+ ln(`M${x} ${ty+15}Q${x-3} ${ty+4} ${x} ${ty-10}`,'#cbd5e1',2.2)+
+ `<circle cx="${x}" cy="${ty+3}" r="13" fill="#10b981" opacity=".25"><animate attributeName="opacity" values=".12;.38;.12" dur="2s" repeatCount="indefinite"/></circle>`+
+ ci(x,ty+3,7.4,'#059669')+ci(x,ty+3,5.8,'#10b981')+ci(x-2,ty+1,2.4,'#6ee7b7')+ci(x-2.6,ty,1,'#ecfdf5')+
+ `</g><g transform="rotate(-6 ${lx} ${ly})">`+
+ /* Hộp Hồn: nắp vát, đai kim loại, ổ khóa ngọc xanh, hồn bay lên */
+ `<path d="M${lx} ${ly-24}Q${lx+6} ${ly-30} ${lx+2} ${ly-37}Q${lx-3} ${ly-31} ${lx} ${ly-24}Z" fill="#6ee7b7" opacity=".6"><animate attributeName="opacity" values=".25;.75;.25" dur="1.7s" repeatCount="indefinite"/></path>`+
+ rc(lx-9.5,ly-14,19,16,'#1e293b',2.4)+
+ pth(`M${lx-10.5} ${ly-14}L${lx-7.5} ${ly-21}H${lx+7.5}L${lx+10.5} ${ly-14}Z`,'#334155')+
+ ln(`M${lx-7} ${ly-18.5}H${lx+7}`,'#64748b',1)+
+ rc(lx-9.5,ly-8,19,2.4,'#64748b',.8)+rc(lx-9.5,ly-14,3,16,'#475569',1)+rc(lx+6.5,ly-14,3,16,'#475569',1)+
+ ci(lx-8,ly-12.4,.9,'#cbd5e1')+ci(lx+8,ly-12.4,.9,'#cbd5e1')+ci(lx-8,ly,.9,'#cbd5e1')+ci(lx+8,ly,.9,'#cbd5e1')+
+ ci(lx,ly-5.5,4.2,'#0f172a')+ci(lx,ly-5.5,3,'#10b981')+ci(lx-.9,ly-6.4,1,'#d1fae5')+
+ `</g>`};
 
  /* ───────── 4) NÔNG DÂN · Cuốc sắt & Túi hạt giống ───────── */
  NPT3.BK.farmer=(b,a)=>
@@ -5601,16 +5654,33 @@ NPT3.WPS.soulswapper=(r,l,a)=>{const x=r[0],y=r[1],ty=y-72,lx=l[0],ly=l[1];
   pth('M40 37Q43 17 59 16Q75 17 78 37Z','#facc15')+
   rc(40,32,38,4.2,'#dc2626',1)+
   ln('M44 26Q59 23 74 26','#ca8a04',1.2),
- NPT3.WPS.farmer=(r,l,a)=>{const x=r[0],y=r[1],ty=y-58,lx=l[0],ly=l[1];
-  return `<g transform="rotate(8 ${x} ${y})">`+
-  rc(x-2.4,ty+8,4.8,y-ty+4,'#92400e',1.8)+
-  pth(`M${x-2} ${ty+8}L${x+16} ${ty+12}L${x+14} ${ty+23}L${x+4} ${ty+18}L${x-2} ${ty+14}Z`,'#94a3b8')+
-  `</g><g transform="rotate(-6 ${lx} ${ly})">`+
-  pth(`M${lx-9} ${ly-10}Q${lx-12} ${ly+4} ${lx} ${ly+6}Q${lx+12} ${ly+4} ${lx+9} ${ly-10}Z`,'#d97706')+
-  rc(lx-6,ly-13,12,3.5,'#92400e',1)+
-  ln(`M${lx-3} ${ly-13}L${lx-6} ${ly-24}M${lx+2} ${ly-13}L${lx+6} ${ly-24}`,'#eab308',2)+
-  ci(lx-6,ly-25,2.4,'#fde047')+ci(lx+6,ly-25,2.4,'#fde047')+
-  `</g>`};
+NPT3.WPS.farmer=(r,l,a)=>{const x=r[0],y=r[1],ty=y-92,lx=l[0],ly=l[1];
+ return `<g transform="rotate(5 ${x} ${y})">`+
+ /* cán cuốc dài: gỗ sáng có vân + đoạn nắm quấn dây */
+ rc(x-2.5,ty,5,y-ty+20,'#92400e',2)+rc(x-1.1,ty+2,1.4,y-ty+16,'#d97706',.7)+
+ ln(`M${x+1} ${ty+22}V${ty+30}M${x-.6} ${ty+48}V${ty+55}M${x+.8} ${y-34}V${y-27}`,'#78350f',.9)+
+ rc(x-3.2,y-9,6.4,14,'#78350f',1.6)+
+ ln(`M${x-3.2} ${y-6}L${x+3.2} ${y-3.5}M${x-3.2} ${y-1.5}L${x+3.2} ${y+1}M${x-3.2} ${y+2.5}L${x+3.2} ${y+5}`,'#fbbf24',.9)+
+ pth(`M${x-2.5} ${y+20}H${x+2.5}L${x+3.4} ${y+15}H${x-3.4}Z`,'#78350f')+
+ /* ống cắm sắt + cổ cuốc + lưỡi cuốc cong */
+ rc(x-3.9,ty-1,7.8,7.5,'#64748b',1.4)+rc(x-3.9,ty+1,7.8,1.4,'#94a3b8',.6)+
+ pth(`M${x+1} ${ty+1}Q${x+9} ${ty-1} ${x+14} ${ty+5}L${x+13} ${ty+9}Q${x+8} ${ty+6} ${x+1} ${ty+7}Z`,'#64748b')+
+ pth(`M${x+10} ${ty+5}Q${x+16} ${ty+9} ${x+15.5} ${ty+25}Q${x+14} ${ty+29} ${x+9.5} ${ty+27}L${x+6} ${ty+11}Z`,'#94a3b8')+
+ pth(`M${x+9.5} ${ty+27}Q${x+14} ${ty+29} ${x+15.5} ${ty+25}L${x+15.2} ${ty+22}Q${x+12} ${ty+25} ${x+8.6} ${ty+23}Z`,'#cbd5e1')+
+ ln(`M${x+11} ${ty+9}Q${x+13.4} ${ty+16} ${x+12.6} ${ty+22}`,'#f1f5f9',1)+
+ ci(x+8.6,ty+13,1.1,'#475569')+ci(x,ty+1,1.1,'#cbd5e1')+
+ `</g><g transform="rotate(-6 ${lx} ${ly})">`+
+ /* túi hạt giống vải bố: miệng buộc dây, vá, hạt tràn ra */
+ pth(`M${lx-10} ${ly-11}Q${lx-14} ${ly+5} ${lx} ${ly+7}Q${lx+14} ${ly+5} ${lx+10} ${ly-11}Z`,'#d6a45a')+
+ pth(`M${lx+2} ${ly-11}Q${lx+8} ${ly+2} ${lx} ${ly+7}Q${lx+14} ${ly+5} ${lx+10} ${ly-11}Z`,'#c08a3e')+
+ rc(lx-3.4,ly-1,6.8,6,'#b45309',1)+ln(`M${lx-2} ${ly+.6}L${lx+2} ${ly+4.4}M${lx+2} ${ly+.6}L${lx-2} ${ly+4.4}`,'#fde68a',.8)+
+ pth(`M${lx-9} ${ly-11}Q${lx-12} ${ly-17} ${lx-6} ${ly-16}Q${lx} ${ly-20} ${lx+6} ${ly-16}Q${lx+12} ${ly-17} ${lx+9} ${ly-11}Z`,'#e0b565')+
+ rc(lx-7,ly-14,14,2.6,'#92400e',1.2)+ln(`M${lx-4} ${ly-11.4}L${lx-6.5} ${ly-6}M${lx+4} ${ly-11.4}L${lx+6.5} ${ly-6}`,'#92400e',1.2)+
+ ln(`M${lx-3} ${ly-17}Q${lx-6} ${ly-25} ${lx-6} ${ly-30}M${lx+3} ${ly-17}Q${lx+6} ${ly-25} ${lx+6} ${ly-30}`,'#65a30d',1.4)+
+ pth(`M${lx-6} ${ly-34}Q${lx-9} ${ly-30} ${lx-6} ${ly-26}Q${lx-3} ${ly-30} ${lx-6} ${ly-34}Z`,'#fde047')+
+ pth(`M${lx+6} ${ly-34}Q${lx+3} ${ly-30} ${lx+6} ${ly-26}Q${lx+9} ${ly-30} ${lx+6} ${ly-34}Z`,'#fde047')+
+ ci(lx-4,ly+10,1,'#eab308')+ci(lx+1,ly+11,1,'#fde047')+ci(lx+5,ly+9.6,1,'#eab308')+
+ `</g>`};
 
  /* ───────── 5) NGƯỜI GHI CHÉP (SCRIPTOR) · Bút lông ngỗng & Cuộn mật mã ───────── */
  NPT3.BK.scriptor=(b,a)=>
@@ -5638,16 +5708,27 @@ NPT3.WPS.soulswapper=(r,l,a)=>{const x=r[0],y=r[1],ty=y-72,lx=l[0],ly=l[1];
   rc(40.4,27,37.2,5.4,'#fbbf24',1)+
   `<path d="M59 25.6L62.6 29.6 59 33.6 55.4 29.6Z" fill="#7c3aed" stroke="#312e81" stroke-width="1"/>`+
   ln('M46 14Q59 10 72 14','#6366f1',1.3),
- NPT3.WPS.scriptor=(r,l,a)=>{const x=r[0],y=r[1],ty=y-56,lx=l[0],ly=l[1];
-  return `<g transform="rotate(14 ${x} ${y})">`+
-  pth(`M${x} ${y+6}L${x+2} ${ty+26}Q${x+12} ${ty+12} ${x+6} ${ty}Q${x-6} ${ty+10} ${x-2} ${ty+26}Z`,'#f8fafc')+
-  ln(`M${x} ${y+6}L${x+4} ${ty+4}`,'#6366f1',1.6)+
-  pth(`M${x-1.5} ${y+2}L${x} ${y+9}L${x+1.5} ${y+2}Z`,'#312e81')+
-  `</g><g transform="rotate(-10 ${lx} ${ly})">`+
-  rc(lx-10,ly-22,20,24,'#fef3c7',2)+
-  rc(lx-12,ly-25,24,4,'#d97706',1.5)+rc(lx-12,ly+1,24,4,'#d97706',1.5)+
-  ln(`M${lx-6} ${ly-16}H${lx+6}M${lx-6} ${ly-11}H${lx+4}M${lx-6} ${ly-6}H${lx+6}`,'#4f46e5',1.4)+
-  `</g>`};
+NPT3.WPS.scriptor=(r,l,a)=>{const x=r[0],y=r[1],ty=y-58,lx=l[0],ly=l[1];
+ const bar=(x0,y0,x1,y1)=>ln(`M${x0} ${y0}L${x1} ${y1}`,'#c7d2fe',.9);
+ return `<g transform="rotate(14 ${x} ${y})">`+
+ /* lông ngỗng: phiến lông hai tông, gân giữa, tua lông */
+ pth(`M${x} ${y-6}C${x-17} ${y-26} ${x-10} ${ty+16} ${x+9} ${ty}C${x+16} ${ty+20} ${x+13} ${y-26} ${x} ${y-6}Z`,'#f8fafc')+
+ pth(`M${x} ${y-6}C${x-11} ${y-22} ${x-5} ${ty+22} ${x+9} ${ty}C${x+3} ${ty+26} ${x+4} ${y-18} ${x} ${y-6}Z`,'#c7d2fe')+
+ bar(x-1,y-16,x-9,y-23)+bar(x-1,y-26,x-8,ty+34)+bar(x+1,y-34,x+10,y-37)+bar(x+2,ty+30,x+11,ty+25)+bar(x+5,ty+16,x+12,ty+13)+
+ ln(`M${x} ${y-4}Q${x+3} ${ty+28} ${x+9} ${ty}`,'#6366f1',1.5)+
+ /* cán lông + ngòi vàng + giọt mực */
+ rc(x-1.5,y-8,3,14,'#e2e8f0',1.2)+
+ pth(`M${x-2.2} ${y+5}L${x} ${y+15}L${x+2.2} ${y+5}Z`,'#fbbf24')+ln(`M${x} ${y+7}V${y+13}`,'#92400e',.8)+
+ ci(x,y+18,1.7,'#4f46e5')+
+ `</g><g transform="rotate(-10 ${lx} ${ly})">`+
+ /* cuộn mật mã: trục gỗ hai đầu, giấy cổ, ký tự phát sáng, dấu sáp đỏ */
+ rc(lx-9.5,ly-22,19,24,'#fef3c7',1.6)+rc(lx+3,ly-22,6.5,24,'#fde68a',1.4)+
+ rc(lx-13.5,ly-27,27,6.4,'#fcd34d',3.2)+ci(lx-13.5,ly-23.8,3.2,'#b45309')+ci(lx+13.5,ly-23.8,3.2,'#b45309')+ci(lx-13.5,ly-23.8,1.3,'#fde68a')+ci(lx+13.5,ly-23.8,1.3,'#fde68a')+
+ rc(lx-13.5,ly,27,6.4,'#fcd34d',3.2)+ci(lx-13.5,ly+3.2,3.2,'#b45309')+ci(lx+13.5,ly+3.2,3.2,'#b45309')+ci(lx-13.5,ly+3.2,1.3,'#fde68a')+ci(lx+13.5,ly+3.2,1.3,'#fde68a')+
+ ln(`M${lx-6} ${ly-17}H${lx+6}M${lx-6} ${ly-12.5}H${lx+3}M${lx-6} ${ly-8}H${lx+6}`,'#4f46e5',1.3)+
+ `<circle cx="${lx}" cy="${ly-11}" r="8.5" fill="none" stroke="#818cf8" stroke-width=".9" stroke-dasharray="2 2" opacity=".8"><animate attributeName="opacity" values=".35;.9;.35" dur="2.2s" repeatCount="indefinite"/></circle>`+
+ ln(`M${lx+4} ${ly-1}L${lx+2} ${ly+8}M${lx+7} ${ly-1}L${lx+9} ${ly+8}`,'#dc2626',1.4)+ci(lx+5.5,ly-2,3.2,'#dc2626')+ci(lx+4.6,ly-3,1,'#fca5a5')+
+ `</g>`};
 }
 ['BK','OV','SH','FT','HD','WPS','FGS'].forEach(k=>Object.assign({BK,OV,SH,FT,HD,WPS,FGS}[k],NPT3[k]));
 Object.keys(NC3).forEach(id=>{SPEC[id]=['BK','OV','SH','FT','HD','WPS','FGS'].map(k=>NPT3[k][id]?id:null)});
