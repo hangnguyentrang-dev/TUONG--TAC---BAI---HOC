@@ -3070,7 +3070,7 @@ king:(r,v,a,t,L)=>{r.fn=[(t2)=>{const o2=1-t2;tmg(o2).kingDecree={mode:'psv',aw:
 headless:(r,v,a,t,L)=>{r.m=v('pc')/100;r.fn=[(t2,a2)=>{const th=v('th');a2.hkArmor=th;a2.hkArmorType=1;a2.hkArmorSkip=1;L(`🔥 ${AN(t2)} kích hoạt Giáp Gọi Hồn: miễn nhiễm sát thương ≥ ${th} tới hết lượt hành động sau!`)}]},
 lich:(r,v,a,t,L)=>{r.m=v('pc')/100;r.fn=[(t2,a2)=>{const cap=v('cap');a2.lichFirst=!(a2.lichPct>0);a2.lichAt=Date.now();if(!(a2.lichPct>0)){a2.lichPct=Math.min(cap,v('base'));L(`☠️ ${AN(t2)} kích hoạt Hộp Hồn Bất Tử (${a2.lichPct}% chặn đòn hạ gục vĩnh viễn)!`)}else{const nv=Math.min(cap,a2.lichPct+v('step'));a2.lichPct=nv;L(`☠️ Hộp Hồn Bất Tử của ${AN(t2)} tăng lên ${nv}% (tối đa ${cap}%)!`)}}]},
 scriptor:(r,v,a,t,L)=>{r.m=v('pc')/100;r.fn=[(t2)=>{const o2=1-t2,m=tmg(o2),cur=m.scrNote;m.scrNote={tn:Math.max(cur?cur.tn:0,v('tn')),wk:cur?cur.wk:0,by:t2};L(`✍️ ${AN(t2)} thực hiện Ghi Chép: đáp án của ${tmN(o2)} bị xáo trộn chữ cái trong ${m.scrNote.tn} lượt!`)}]},
-prisoner:(r,v,a,t,L)=>{const act=a._prAct||'lock';a._prAct=null;if(act==='break'&&(a.shackle||0)>0){const n=a.shackle;a.shackle=0;for(let i=0;i<n;i++)aCleanse(a,0);r.m*=1+(n*v('per'))/100;a.pierce=1;L(`⛓️ ${AN(t)} Phá Xiềng (${n} tầng): xóa ${n} hiệu ứng xấu & +${n*v('per')}% ST xuyên giáp!`)}else{a.shackle=Math.min(3,(a.shackle||0)+1);a.shackleAt=Date.now();a.shkDr=v('dr');a.shkDrSkip=1;L(`⛓️ ${AN(t)} Khóa Xiềng (${a.shackle}/3 tầng): nhận giảm ${v('dr')}% ST tới lượt sau!`)}},
+prisoner:(r,v,a,t,L)=>{const act=a._prAct||'lock';a._prAct=null;if(act==='break'&&(a.shackle||0)>0){const n=a.shackle;a.shackle=0;for(let i=0;i<n;i++)aCleanse(a,0);r.m*=1+(n*v('per'))/100;a.pierce=1;L(`⛓️ ${AN(t)} Phá Xiềng (${n} tầng): xóa ${n} hiệu ứng xấu & +${n*v('per')}% ST xuyên giáp!`)}else{a.shackle=Math.min(3,(a.shackle||0)+1);fxStamp(a,'shackleAt');a.shkDr=v('dr');a.shkDrSkip=1;L(`⛓️ ${AN(t)} Khóa Xiềng (${a.shackle}/3 tầng): nhận giảm ${v('dr')}% ST tới lượt sau!`)}},
 undertaker:(r,v,a,t,L)=>{r.m=v('pc')/100;r.fn=[(t2,a2)=>{if(window.utBury)utBury(t2,a2,v,L)}]},
 siren:(r,v,a,t,L)=>{r.m=v('pc')/100;r.fn=[(t2)=>{const o2=1-t2;tmg(o2).sirenTrap={dmg:v('dmg'),hl:v('hl'),wk:v('wk'),by:t2};L(`🧜‍♀️ ${AN(t2)} cất lên Khúc Ca Dụ Dỗ về phía ${tmN(o2)}!`)}]},
 jester:(r,v,a,t,L)=>{r.m=v('pc')/100;r.fn=[(t2)=>{const o2=1-t2;tmg(o2).jesterBox={dmg:v('dmg'),by:t2};L(`🤡 ${AN(t2)} gài Hộp Bất Ngờ vào hộp quà kế tiếp của ${tmN(o2)}!`)}]},
@@ -34110,15 +34110,15 @@ I.frmRice='<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.4"
  window.utBury=function(t,a,v,L){
   const m=tmg(t),realDead=(G.sd&&G.sd[t])?G.sd[t].filter(x=>x&&x.dead&&!x.isClone&&!x.isSpyShadow&&!x.spyInf&&!(x.st&&x.st.ghs>0)&&!x._buried):[];
   if(realDead.length){
-   const d=realDead[0];d._buried=1;d._buriedAt=Date.now();
-   m.utLegacy=Math.min(6,(m.utLegacy||0)+1);m.utLegacyAt=Date.now();
+   const d=realDead[0];d._buried=1;fxStamp(d,'_buriedAt');
+   m.utLegacy=Math.min(6,(m.utLegacy||0)+1);fxStamp(m,'utLegacyAt');
    const hl=Math.round(G.s.hp*v('hl')/100);
    aTeamHeal(t,hl);
    L(`⚰️ ${AN(t)} an táng ${d.nm}: cả đội sống hồi ${hl} HP & nhận vĩnh viễn Di Sản (${m.utLegacy}/6)!`);
   }else{
    const sh=Math.round(G.s.hp*v('sh')/100);
    a.ab=(a.ab||0)+sh;if(window.FXS)FXS.set(a,'ab','undertaker');
-   a.tomb=(a.tomb||0)+1;a.tombAt=Date.now();
+   a.tomb=(a.tomb||0)+1;fxStamp(a,'tombAt');
    L(`⚰️ ${AN(t)} dựng Bia Mộ (${a.tomb}): nhận Khiên Mộ Đá ${sh} HP!`);
   }
  };
@@ -34197,11 +34197,11 @@ I.frmRice='<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.4"
 
  window.srTrapAuraHTML=function(tm,mini){
   if(!tm)return '';
-  const hasTrap=!!tm.sirenTrap;
-  const hasWave=!!(tm.sirenWave&&tm.sirenWave.tn>0);
+  const _gh=tm._srGhost>Date.now(),_realT=!!tm.sirenTrap,_realW=!!(tm.sirenWave&&tm.sirenWave.tn>0);const hasTrap=_realT||(_gh&&!!tm._srGT);
+  const hasWave=_realW||(_gh&&!!tm._srGW);
   if(!hasTrap&&!hasWave)return '';
   const uidS=mini?'swM':'swA';
-  let h='<span class="sr-aura'+(mini?' mini':'')+(hasTrap?' has-trap':'')+(hasWave?' has-wave':'')+'" aria-hidden="true">';
+  let h='<span class="sr-aura'+((!_realT&&!_realW)?' sr-gh':'')+(mini?' mini':'')+(hasTrap?' has-trap':'')+(hasWave?' has-wave':'')+'" aria-hidden="true">';
   if(hasTrap){
    h+='<i class="sr-sound"></i><i class="sr-harp"><svg viewBox="0 0 44 48"><path d="M9 41C6 26 9 11 22 6c9-3 17 1 16 11L34 42Zm5-3c-2-11 0-22 9-26 6-2 10 0 9 7l-3 18Z" fill="#22d3ee" stroke="#083344" stroke-width="2" stroke-linejoin="round"/><path d="M16 18h15M15 24h15M15 30h14" stroke="#ecfeff" stroke-width="1.5" opacity=".88"/><circle cx="38" cy="11" r="4.5" fill="#fb7185" stroke="#881337" stroke-width="1.5"/></svg></i><i class="sr-note n1">♪</i><i class="sr-note n2">♫</i>';
   }
@@ -34391,7 +34391,7 @@ I.frmRice='<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.4"
    if(!G._n5PreDone){
     G._n5PreDone=1;
     if(!isSpy&&!isDet&&tx&&tx.sirenTrap){
-     const tr=tx.sirenTrap;delete tx.sirenTrap;
+     const tr=tx.sirenTrap;delete tx.sirenTrap;tx._srGhost=Date.now()+(window.GTX>0?window.GTX:0)+1400;tx._srGT=1;
      if(!ok&&q&&q._srIdx!=null&&pk===q._srIdx){
       G._srHitNow=1;window.srCharmPunish(t,a,tr,'Khúc Ca Dụ Dỗ');
      }else if(ok&&q&&!q._srTruth){
@@ -34425,7 +34425,7 @@ I.frmRice='<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.4"
       a.chaos=Math.max(a.chaos||0,sw.wk);
       G.log.unshift(`🧜‍♀️ ${AN(t)} né được bẫy Sóng Ngầm nhưng vẫn bị ru ngủ (-${sw.wk}% ST đòn này)!`);
      }
-     sw.tn--;if(sw.tn<=0)delete tx.sirenWave;
+     sw.tn--;if(sw.tn<=0){delete tx.sirenWave;tx._srGhost=Date.now()+(window.GTX>0?window.GTX:0)+1400;tx._srGW=1}
     }
     G._srHitNow=0;
     if(a&&a.shkDr>0){if(a.shkDrSkip)a.shkDrSkip=0;else delete a.shkDr}
@@ -34433,8 +34433,8 @@ I.frmRice='<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.4"
    if(G._jsPend){
     const P=G._jsPend,g0=G;G._jsPend=null;G.lock=1;
     try{window.jsBoxShow(P.kind,P.title,P.desc)}catch(e){console.error(e)}
-    gT(()=>{if(G!==g0||G.end)return;try{G.ev={f:[],atk:-1,hit:-1,fx:-1,fxt:t};P.fx();gDraw()}catch(e){console.error(e)}},1250);
-    gT(()=>{if(G!==g0||G.end)return;window.gArenaB(ok)},3100);
+    gT(()=>{if(G!==g0||G.end)return;try{G.ev={f:[],atk:-1,hit:-1,fx:-1,fxt:t};P.fx();gDraw()}catch(e){console.error(e)}},1700);
+    gT(()=>{if(G!==g0||G.end)return;window.gArenaB(ok)},3750);
     return;
    }
    const res=_origGB.apply(this,arguments);
@@ -34442,7 +34442,7 @@ I.frmRice='<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.4"
    G._n5PreDone=0;
    if(a&&a._jsNoCC){delete a.noPsv;delete a._jsNoCC}
    if(G.cls&&G.cls[o]==='prisoner'&&b&&AOBAD.filter(k=>b[k]>0).length>prPre&&(b.shackle||0)<3){
-    b.shackle=Math.min(3,(b.shackle||0)+1);b.shackleAt=Date.now();
+    b.shackle=Math.min(3,(b.shackle||0)+1);fxStamp(b,'shackleAt');
     G.log.unshift(`⛓️ ${AN(o)} nhận hiệu ứng xấu → tự tích +1 Xiềng (${b.shackle}/3)!`);
    }
    if(a&&a._utExec>0){
@@ -35106,6 +35106,43 @@ I.frmRice='<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.4"
    +'@keyframes ptMergeIn{0%,45%{opacity:0;transform:scale(.25)}72%{opacity:1;transform:scale(1.15)}100%{opacity:1;transform:scale(1)}}';
   document.head.appendChild(st);
  })();
+})();
+
+/* ===== ĐỒNG BỘ THỨ TỰ: hiệu ứng kỹ năng chạy xong rồi vật/animation nội tại mới hiện ===== */
+(function(){
+ window.fxStamp=function(o,k){o[k]=Date.now()+(window.GTX>0?window.GTX:850)};
+ const st=document.createElement('style');
+ st.textContent='.fx-pend{display:none!important}.sr-aura.sr-gh{animation:srGhostOut .5s .85s both}@keyframes srGhostOut{to{opacity:0;visibility:hidden}}';
+ document.head.appendChild(st);
+ let tmr=0;
+ function flush(){
+  tmr=0;const now=Date.now();let next=0;
+  document.querySelectorAll('.fx-pend[data-pend]').forEach(el=>{
+   const t=+el.getAttribute('data-pend');
+   if(t<=now+5){el.classList.remove('fx-pend');el.removeAttribute('data-pend')}
+   else next=next?Math.min(next,t):t;
+  });
+  if(next)tmr=setTimeout(flush,Math.max(20,next-now));
+ }
+ function wrap(name,keys){
+  const f=window[name];if(typeof f!=='function')return;
+  window[name]=function(e){
+   let h=f.apply(this,arguments);
+   if(!h||!e)return h;
+   const now=Date.now();let at=0;
+   keys.forEach(k=>{if(e[k]>now)at=Math.max(at,e[k])});
+   if(at){
+    h=h.replace(/class="/,'class="fx-pend ').replace(/^(\s*<[a-z]+)/i,'$1 data-pend="'+at+'"');
+    if(tmr)clearTimeout(tmr);
+    tmr=setTimeout(flush,Math.max(20,at-now));
+   }
+   return h;
+  };
+ }
+ wrap('prShkHTML',['shackleAt']);
+ wrap('utLegHTML',['utLegacyAt']);
+ wrap('utTombHTML',['tombAt']);
+ wrap('utBuriedHTML',['_buriedAt']);
 })();
 </script>
 
