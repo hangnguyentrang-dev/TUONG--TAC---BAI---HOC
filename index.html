@@ -1172,20 +1172,190 @@ body:has(.ult.big) .arv-rs,body.ult-fx .arv-rs{opacity:0;visibility:hidden}
 @media(prefers-reduced-motion:reduce){.aut-sh-fx,.aut-sh-fx *{animation:none!important}}
 </style>
 <style id="ult-clean-arena">
-/* Khi chiêu nộ bật trong trận: ẩn tạm tạo vật, thẻ buff/debuff hai bên và hiệu ứng tốt/xấu dính trên nhân vật để ảnh nền hiển thị trọn vẹn */
-body.ult-fx #gm .arn :is(.prp,.prs,.arch-st,.arch-gr,.arch-amp,.arc-bag,.nm-food,.lich-bx,.qb-pol,.iprism,.bio-dec,.bio-dna-fr,.a7cs,.abf,.arv-ov,.arv-rs,.a7fxB,.a7bf,.det-bg,.sb-aura,.aut-sh-fx,.a7g),
-body:has(.ult.big) #gm .arn :is(.prp,.prs,.arch-st,.arch-gr,.arch-amp,.arc-bag,.nm-food,.lich-bx,.qb-pol,.iprism,.bio-dec,.bio-dna-fr,.a7cs,.abf,.arv-ov,.arv-rs,.a7fxB,.a7bf,.det-bg,.sb-aura,.aut-sh-fx,.a7g),
-#gm .arn:has(.ufx-arn-wrap) :is(.prp,.prs,.arch-st,.arch-gr,.arch-amp,.arc-bag,.nm-food,.lich-bx,.qb-pol,.iprism,.bio-dec,.bio-dna-fr,.a7cs,.abf,.arv-ov,.arv-rs,.a7fxB,.a7bf,.det-bg,.sb-aura,.aut-sh-fx,.a7g){
+/* Khi chiêu nộ bật trong trận: ẩn toàn bộ tạo vật, thẻ buff/debuff hai bên và mọi hiệu ứng/lớp phủ tốt-xấu trên tất cả 140 nhân vật (dùng bộ chọn phủ định :not() để không bỏ sót bất kỳ lớp riêng nào) */
+:is(body.ult-fx,body:has(.ult.big),body:has(#gm .arn .ufx-arn-wrap)) #gm .arn .arv > :not(svg):not(.hp):not(.rgb):not(.cmbb):not(.anm):not(.ahp):not(.acl):not(.adm):not(.afx):not(.bfx),
+:is(body.ult-fx,body:has(.ult.big),body:has(#gm .arn .ufx-arn-wrap)) #gm .arn .a7m > :not(.a7a):not(.a7h):not(.a7nm):not(.adm):not(.afx):not(.bfx),
+:is(body.ult-fx,body:has(.ult.big),body:has(#gm .arn .ufx-arn-wrap)) #gm .arn :is(.a7cs,.a7tl,.det-bg,.bio-dc-arv),
+:is(body.ult-fx,body:has(.ult.big),body:has(#gm .arn .ufx-arn-wrap)) .umb-tether-svg{
  opacity:0!important;
  visibility:hidden!important;
  pointer-events:none!important;
  transition:opacity .15s ease;
 }
-body.ult-fx #gm .arn :is(.ov1::before,.ov2::after),
-body:has(.ult.big) #gm .arn :is(.ov1::before,.ov2::after),
-#gm .arn:has(.ufx-arn-wrap) :is(.ov1::before,.ov2::after){
+:is(body.ult-fx,body:has(.ult.big),body:has(#gm .arn .ufx-arn-wrap)) #gm .arn :is(.arv::before,.arv::after,.a7m::before,.a7m::after,.ov1::before,.ov2::after){
  opacity:0!important;
  visibility:hidden!important;
+}
+</style>
+<style id="arena-sync-24">
+/* ===== ĐỒNG BỘ TỶ LỆ CHUẨN 2.4:1 (1200x500) CHO CẢ TRONG TRẬN (#gm) VÀ XEM HIỆU ỨNG (#ush) ===== */
+#gm:has(.arn){
+  --ah2:clamp(240px,min(calc(100dvh - 390px),calc((100vw - 32px)/2.4)),500px);
+  --aw2:calc(var(--ah2)*2.4);
+  --sw:calc(var(--ah2)*0.34);
+  overflow-x:hidden;
+  overflow-y:auto;
+}
+#gm:has(.arn) .gplay{flex:1 1 auto;min-height:0}
+#gm:has(.arn) .gmain{min-height:0;justify-content:flex-start}
+
+/* Khung sân đấu trong trận: cố định tỷ lệ 2.4:1, không co giãn khi bật nộ */
+#gm .arn{
+  width:var(--aw2);
+  height:var(--ah2);
+  margin:0 auto 4px;
+  flex:none;
+  align-items:end;
+}
+#gm .arn.a7{align-items:stretch}
+#gm .arn > b{
+  align-self:end;
+  padding-bottom:calc(var(--ah2)*0.14);
+  font-size:clamp(20px,calc(var(--ah2)*0.075),38px);
+}
+#gm .arn .ufx-arn-wrap{
+  inset:0;
+  border-radius:18px;
+}
+
+/* Đưa cột thẻ mô tả hiệu ứng hai bên (.a7cs) về sát mép trái/phải màn hình như cũ, không ảnh hưởng khung sân đấu */
+#gm .arn .a7s.s0 .a7ct .a7cs{
+  left:min(0px,calc((var(--aw2) - 100vw)/2 + 16px));
+}
+#gm .arn .a7s.s1 .a7ct .a7cs{
+  right:min(0px,calc((var(--aw2) - 100vw)/2 + 16px));
+}
+
+/* Hàng dự bị ở trên, nhân vật đứng sân ghim đúng vạch sàn */
+#gm .arn .a7s{
+  height:100%;
+  justify-content:space-between;
+  gap:0;
+}
+#gm .arn:not(.a7) .a7s{
+  justify-content:flex-end;
+}
+#gm .arn .a7s .a7bk{
+  min-height:0;
+  padding-top:16px;
+  gap:4px 6px;
+  flex-wrap:nowrap;
+}
+#gm .arn .a7m{
+  width:clamp(44px,calc(var(--ah2)*0.12),62px);
+  gap:2px;
+  --ow:clamp(36px,calc(var(--ah2)*0.10),50px);
+  --oh:clamp(36px,calc(var(--ah2)*0.10),50px);
+}
+#gm .arn .a7a{
+  width:clamp(36px,calc(var(--ah2)*0.10),50px);
+  height:clamp(36px,calc(var(--ah2)*0.10),50px);
+}
+#gm .arn .a7a svg{width:128%}
+#gm .arn .a7h{
+  width:clamp(36px,calc(var(--ah2)*0.10),50px);
+  height:5px;
+}
+#gm .arn .a7nm{
+  max-width:clamp(44px,calc(var(--ah2)*0.12),62px);
+  font-size:clamp(9.5px,calc(var(--ah2)*0.022),11px);
+}
+
+/* Nhân vật đứng sân & toàn bộ tạo vật / lớp phủ tỷ lệ theo --sw */
+#gm .arn .arv{
+  --sw:calc(var(--ah2)*0.34);
+  --aw:var(--sw);
+  --ow:var(--aw);
+  --oh:calc(var(--aw)*1.34);
+  --ot:24px;
+  gap:2px;
+  padding-bottom:calc(var(--ah2)*0.014);
+}
+#gm .arn .arv > svg{
+  width:var(--sw);
+}
+#gm .arn .bio-fpair,
+#gm .arn .arch-pair{
+  --sw:calc(var(--ah2)*0.34);
+  --ot:24px;
+}
+#gm .arn .frmfld{
+  width:calc(var(--ah2)*0.34*1.35);
+}
+#gm .arn .arv .abf{
+  min-height:22px;
+  font-size:clamp(14px,calc(var(--ah2)*0.036),19px);
+}
+#gm .arn .arv .hp{
+  height:clamp(13px,calc(var(--ah2)*0.032),16px);
+  width:min(82%,230px);
+}
+#gm .arn .arv .rgb{
+  height:clamp(12px,calc(var(--ah2)*0.028),14px);
+  width:min(82%,230px);
+  margin-top:1px;
+}
+#gm .arn .arv .anm{
+  padding:1px 14px;
+  font-size:clamp(12px,calc(var(--ah2)*0.033),17px);
+  line-height:1.3;
+}
+#gm .arn .arv .ahp{
+  font-size:clamp(11px,calc(var(--ah2)*0.024),13px);
+  line-height:1.15;
+}
+#gm .arn .arv .acl{
+  font-size:clamp(10.5px,calc(var(--ah2)*0.023),12px);
+  line-height:1.2;
+}
+#gm .arn .arv .cmbb{
+  font-size:clamp(10.5px,calc(var(--ah2)*0.023),12px);
+  margin-top:0;
+}
+
+/* Đồng bộ phần Xem hiệu ứng (#ush) về chung tỷ lệ 2.4:1 với trong trận */
+#ush .ush-stage{padding-top:0}
+#ush .ush-stage .arn{
+  --ah2:clamp(240px,min(calc(100dvh - 235px),calc((100vw - 160px)/2.4)),500px);
+  --aw2:calc(var(--ah2)*2.4);
+  width:var(--aw2);
+  height:var(--ah2);
+  margin:0 auto;
+  align-items:end;
+}
+#ush .ush-stage.fx-on .arn{
+  --ah2:clamp(220px,min(calc(100dvh - 305px),calc((100vw - 160px)/2.4)),440px);
+}
+#ush .ush-stage .arn.a7{align-items:stretch}
+#ush .ush-stage .arn > b{
+  align-self:end;
+  padding-bottom:calc(var(--ah2)*0.14);
+}
+#ush .ufx-arn-wrap{
+  inset:0;
+  border-radius:18px;
+}
+#ush .ush-stage .a7s{
+  height:100%;
+  justify-content:space-between;
+  gap:0;
+}
+#ush .ush-stage .arv{
+  --sw:calc(var(--ah2)*0.34);
+  --aw:var(--sw);
+  --ow:var(--aw);
+  --oh:calc(var(--aw)*1.34);
+  --ot:0px;
+  padding-bottom:calc(var(--ah2)*0.045);
+}
+#ush .ush-stage .arn .arv > svg{width:var(--sw)}
+#ush .ush-stage .arch-pair,
+#ush .ush-stage .bio-fpair{
+  --sw:calc(var(--ah2)*0.34);
+  --ot:0px;
+}
+#ush .ush-stage .frmfld{
+  width:calc(var(--ah2)*0.34*1.35);
 }
 </style>
 </head>
@@ -11169,7 +11339,7 @@ U.env=function(c,bgCss,svgInner,ms,dl){
  const _bg=(art&&art.bg)||bgCss||'background:radial-gradient(circle at 50% 40%,rgba(30,41,59,.7),rgba(2,6,23,.95))';el.style.cssText=rim+(/background/i.test(_bg)?_bg:'background:'+_bg);
  const inner=art?art.svg:(svgInner||'');
  const ff=gid('uff');
- el.innerHTML=`<svg viewBox="0 0 1200 500" preserveAspectRatio="none" width="100%" height="100%" style="display:block;width:100%;height:100%">${inner}<rect x="0" y="390" width="1200" height="110" fill="url(#${ff})" opacity=".45"/><defs><linearGradient id="${ff}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></linearGradient></defs></svg>`;
+ el.innerHTML=`<svg viewBox="0 0 1200 500" preserveAspectRatio="xMidYMax slice" width="100%" height="100%" style="display:block;width:100%;height:100%">${inner}<rect x="0" y="390" width="1200" height="110" fill="url(#${ff})" opacity=".45"/><defs><linearGradient id="${ff}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></linearGradient></defs></svg>`;
  wrap.appendChild(el);
  const host=arn||document.body;
  host.insertBefore(wrap,host.firstChild);
@@ -25915,7 +26085,7 @@ ${door(-1)}${door(1)}
   const{a,b,sd}=c,B=arenaBox(c),Rn=rnd,TOT=5000,ORG='#f97316',AMB='#fde047';
   const gy=a.b-3,dist=Math.max(120,Math.abs(b.x-a.x));
   const soft=(dl,col,amp)=>{const L=window.ULTIMP_L||(window.ULTIMP_L=[]),n=L.length;hitReact(c,dl,col,amp);L.length=n};
-  let k=Math.min(B.h*.98/290,B.w*.42/300,dist*.8/300,(dist*.66-b.w*.5-6)/190);k=Math.max(.3,k);
+  let k=Math.min(Math.max(120,gy-B.t)*.92/290,B.h*.98/290,B.w*.42/300,dist*.8/300,(dist*.66-b.w*.5-6)/190);k=Math.max(.3,k);
   const kk=k/.84,mx=a.x+sd*dist*.4,PX=x=>mx+sd*(x-150)*k,PY=y=>gy-(290-y)*k;
   const HND={x:a.x+sd*a.w*.4,y:a.y-a.h*.1};
   const KF=arr=>{const m=arr.map(r=>{const o=ufK(r[1],r[2],r[3],r[4],r[5],r[0]/TOT);if(r[6])o.easing=r[6];return o});const l=arr[arr.length-1];if(l[0]<TOT)m.push(ufK(l[1],l[2],l[3],l[4],l[5],1));return m};
