@@ -76674,7 +76674,7 @@ U.ARENAS.jester={rim:'rgba(244,63,94,.96)',bg:'background:linear-gradient(180deg
 /* Bỏ vùng tối quanh viền nền chiêu nộ: Hấp Hồn Quỷ, Người Mang Khiên, Người Ghi Chép, Thằng Hề */
 (function(){
 const U=window.ULT_UP;if(!U||!U.env)return;
-const IDS=['leech','shieldbearer','scriptor','jester'],old=U.env;
+const IDS=['leech','shieldbearer','scriptor','jester','alchemist','stonewarden'],old=U.env;
 U.env=function(c){
  const w=old.apply(this,arguments);
  try{if(w&&c&&IDS.includes(c.cid)){const el=w.querySelector('.ufx-arn-bg'),svg=el&&el.querySelector('svg');
@@ -76682,6 +76682,147 @@ U.env=function(c){
    const r=svg.querySelector(':scope>rect[y="390"][height="110"]');if(r)r.remove()}}}catch(e){}
  return w;
 };
+})();
+</script>
+<script id="ult-bg-alchemist-truongsinh">
+/* Nền chiêu nộ Dược Sư: Phòng Luyện Dược Hoàng Kim (tủ thuốc · vạc lửa · vòm cửa nhìn ra núi) */
+(function(){
+const U=window.ULT_UP;if(!U||!U.ARENAS)return;
+let RM=false;try{RM=matchMedia('(prefers-reduced-motion:reduce)').matches}catch(e){}
+const R=n=>{const x=Math.sin(n*91.7+13.1)*43758.5;return x-Math.floor(x)},F=n=>Math.round(n*10)/10;
+const an=(a,v,d,b=0,x='')=>`<animate attributeName="${a}" values="${v}" dur="${d}s" begin="-${F(b)}s" repeatCount="indefinite" ${x}/>`;
+const tr=(t,v,d,b=0,x='')=>`<animateTransform attributeName="transform" type="${t}" values="${v}" dur="${d}s" begin="-${F(b)}s" repeatCount="indefinite" ${x}/>`;
+const mv=(p,d,b,x='')=>`<animateMotion path="${p}" dur="${d}s" begin="-${F(b)}s" repeatCount="indefinite" ${x}/>`;
+const lg=(id,s,x2=0,y2=1)=>`<linearGradient id="dsx_${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${s.map(([o,c,a=1])=>`<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</linearGradient>`;
+const rg=(id,s)=>`<radialGradient id="dsx_${id}">${s.map(([o,c,a=1])=>`<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</radialGradient>`;
+const u=id=>`url(#dsx_${id})`;
+const P=(d,f,s='none',w=0,x='')=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${x}/>`;
+const E=(cx,cy,rx,ry,f,x='',k='')=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${f}" ${x}>${k}</ellipse>`;
+
+
+
+
+
+const ball=(x,y,r,g)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${u(g)}"/><circle cx="${F(x-r*.32)}" cy="${F(y-r*.36)}" r="${F(r*.24)}" fill="#fff" opacity=".9"/>`;
+const bub=(x,y,w,h,n,sd)=>Array.from({length:n},(_,i)=>{const D=1.4+R(sd+i)*1.8,B=R(sd+i+9)*3;return `<circle cx="${F(x+(R(sd+i+4)-.5)*w)}" cy="${y}" r="${F(1.6+R(sd+i+7)*3)}" fill="#fff" fill-opacity=".35" stroke="#fff">${an('cy',`${y};${y-h}`,D,B)}${an('opacity','0;1;0',D,B)}</circle>`}).join('');
+const LQ=['g','p','b','y','r'];
+/* bình dược bóng: 3 kiểu dáng */
+const bottle=(x,y,h,k,t,i)=>{const c=LQ[k],w=h*(t==1?.3:.46),d=t==0?`M-7 ${-h}H7V${-h*.66}C${w+8} ${-h*.55} ${w+6} 0 0 0C${-w-6} 0 ${-w-8} ${-h*.55} -7 ${-h*.66}Z`:t==1?`M-6 ${-h}H6V${-h*.8}L${w} ${-h*.68}V-5Q${w} 0 ${w-5} 0H${5-w}Q${-w} 0 ${-w}-5V${-h*.68}L-6 ${-h*.8}Z`:`M-6 ${-h}H6V${-h*.64}L${w} -8Q${w+3} 0 ${w-7} 0H${7-w}Q${-w-3} 0 ${-w}-8L-6 ${-h*.64}Z`;
+return `<g transform="translate(${x} ${y})"><circle cy="${F(-h*.34)}" r="${F(h*.68)}" fill="${u('gl'+c)}">${an('opacity','.35;1;.35',2+R(i)*2,i*.4)}</circle><clipPath id="dsx_b${i}"><path d="${d}"/></clipPath>${P(d,u('glass'))}<g clip-path="url(#dsx_b${i})"><path fill="${u('l'+c)}">${an('d',`M-40 ${-h*.5}Q-20 ${-h*.6} 0 ${-h*.5}T40 ${-h*.5}V2H-40Z;M-40 ${-h*.5}Q-20 ${-h*.4} 0 ${-h*.5}T40 ${-h*.5}V2H-40Z;M-40 ${-h*.5}Q-20 ${-h*.6} 0 ${-h*.5}T40 ${-h*.5}V2H-40Z`,2+R(i+1),i)}</path>${bub(0,-4,w,h*.4,3,i*7)}</g>${P(d,'none','#f0fdfa',1.8)}${P(`M${-w*.62} ${-h*.5}Q${-w*.8} ${-h*.26} ${-w*.55} ${-h*.1}`,'none','#fff',3.4,'opacity=".9"')}${P(`M${w*.62} ${-h*.3}V${-h*.14}`,'none','#fff',1.8,'opacity=".7"')}${P(`M-9 ${-h-9}H9L7 ${-h+2}H-7Z`,u('gold'),'#fffbe0',1)}</g>`};
+/* tủ thuốc chạm vàng */
+const cab=(x,sh)=>{let o=`${P(`M${x} 368V92Q${x+135} 34 ${x+270} 92V368Z`,u('wood'),'#3b1a06',6)}${P(`M${x+14} 314V100Q${x+135} 52 ${x+256} 100V314Z`,u('inner'),u('gold'),4)}${P(`M${x+8} 90Q${x+135} 38 ${x+262} 90`,'none',u('gold'),7)}${ball(x+135,56,13,'lg')}`;
+[[140,46],[226,58]].forEach(([y,h],r)=>{for(let i=0;i<4;i++)o+=bottle(x+45+i*60,y,h+((i+r)%2)*14,(r*2+i+sh)%5,(i+r)%3,sh*20+r*5+i);o+=`${P(`M${x+10} ${y}H${x+260}V${y+10}H${x+10}Z`,u('wood'),u('gold'),2)}${P(`M${x+16} ${y+2}H${x+254}`,'none','#fff7ed',1.5,'opacity=".8"')}`});
+for(let i=0;i<4;i++)o+=bottle(x+45+i*60,314,54+(i%2)*14,(i+sh+4)%5,(i+1)%3,sh*20+12+i);
+o+=P(`M${x} 314H${x+270}V368H${x}Z`,u('wood'),u('gold'),3);
+[0,1,2].forEach(i=>o+=`${P(`M${x+10+i*86} 322H${x+88+i*86}V360H${x+10+i*86}Z`,u('wood'),'#fde68a',1.5)}${ball(x+49+i*86,341,6,'gold')}`);
+return o+P(`M${x+22} 104V300`,'none','#fff',5,'opacity=".25"')};
+const herbs=[[340,40],[420,62],[496,44],[704,48],[780,66],[860,42]].map(([x,l],i)=>`<g transform="translate(${x} 36)"><g>${tr('rotate','-5;5;-5',3.6+R(i),i)}${P(`M0 0V${l}`,'none','#a16207',2.5)}<g transform="translate(0 ${l})">${[-48,-24,0,24,48].map((a,j)=>`<g transform="rotate(${a})">${P('M0 0Q-11 18 0 42Q11 18 0 0Z',u('leaf'),'#ecfccb',1)}${P('M0 4V34','none','#ecfccb',.8)}</g>`).join('')}${ball(0,2,7,i%2?'lp':'gold')}</g></g></g>`).join('');
+const lantern=(x,l,i)=>`<g transform="translate(${x} 34)"><g>${tr('rotate','-4;4;-4',4,i)}${P(`M0 0V${l}`,'none','#78350f',3)}<g transform="translate(0 ${l})"><circle cy="20" r="52" fill="${u('gly')}">${an('opacity','.6;1;.7;.9;.6',1.4,i)}</circle>${P('M-13 4H13L18 20L11 36H-11L-18 20Z','#fef3c7',u('gold'),3)}${P('M0 4V36M-18 20H18','none','#b45309',1.5)}${P('M-10 4Q0-12 10 4ZM-8 36H8L0 48Z',u('gold'))}</g></g></g>`;
+const flames=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})">${E(0,-8,86,42,u('gly'),'',an('opacity','.6;1;.7;.95;.6',.8))}${[-34,-12,14,36].map((dx,i)=>`<g transform="translate(${dx} 0)">${[[1,'#ea580c'],[.68,'#facc15'],[.36,'#fff7c2']].map(([z,c],j)=>`<g transform="scale(${z})"><g>${tr('scale','1 1;.8 1.3;1.15 .85;1 1',.55+i*.09+j*.07,i*.2)}${P('M-16 0C-22-20-2-24-5-48C10-34 3-26 12-32C14-20 24-12 16 0Z',c)}</g></g>`).join('')}</g>`).join('')}${P('M-52 6L44-8M-44-8L52 6','none','#5b2c0a',10)}${P('M-48 3L40-9','none','#fdba74',2.5)}</g>`;
+const steam=(x,y,c,sd)=>[0,1,2,3].map(i=>`<circle cx="${x}" cy="${y}" fill="${u('gl'+c)}">${an('cy',`${y};${y-150}`,3.6,i*.9+sd)}${an('cx',`${x};${x+(i%2?34:-34)};${x}`,3.6,i*.9+sd)}${an('r','12;54',3.6,i*.9+sd)}${an('opacity','1;0',3.6,i*.9+sd)}</circle>`).join('');
+/* vạc trái: bình chưng trên lửa */
+const FL='M327 232H363V262C402 274 408 348 345 350C282 348 288 274 327 262Z';
+const still=`${flames(348,376,.8)}${P('M296 372L314 326M394 372L376 326','none',u('copper'),7)}<clipPath id="dsx_st"><path d="${FL}"/></clipPath>${P(FL,u('glass'))}<g clip-path="url(#dsx_st)"><path fill="${u('lg')}">${an('d','M280 296Q312 282 345 296T410 296V360H280Z;M280 296Q312 310 345 296T410 296V360H280Z;M280 296Q312 282 345 296T410 296V360H280Z',1.6)}</path>${bub(345,346,70,60,12,50)}</g>${P(FL,'none','#f0fdfa',3)}${P('M308 296Q308 328 326 340','none','#fff',6)}${P('M323 224H367V236H323Z',u('gold'),'#fffbe0',1.5)}${P('M345 224V206Q345 190 366 190H420Q436 190 436 208V288','none',u('copper'),9)}${P('M345 224V206Q345 190 366 190H420Q436 190 436 208V288','none','#6ee7b7',3,'stroke-dasharray="9 9"').replace('/>',`>${an('stroke-dashoffset','0;-36',.9)}</path>`)}<circle cx="436" r="4" fill="#4ade80">${an('cy','290;330',1,0)}</circle>${bottle(436,368,58,0,0,90)}`;
+/* vạc lửa phải */
+const caul=`${steam(850,286,'g',0)}${flames(850,378,1)}${P('M796 362L782 384M904 362L918 384','none',u('iron'),11)}${P('M786 290C756 330 782 366 820 368H880C918 366 944 330 914 290Z',u('iron'),'#94a3b8',2)}${P('M786 322Q850 344 914 322','none',u('gold'),8)}<g transform="translate(850 340)">${ball(0,0,15,'gold')}${P('M-3-8H3V-3H8V3H3V8H-3V3H-8V-3H-3Z','#166534')}</g>${P('M788 304Q778 332 800 352','none','#fff',6,'opacity=".7"')}${E(850,290,72,15,u('iron'),'stroke="#e2e8f0" stroke-width="3"')}${E(850,290,62,10,u('lg'),'',an('ry','8;12;8',1.2))}${[0,1,2,3,4,5].map(i=>`<circle cx="${806+i*18}" cy="289" fill="${u('lg')}" stroke="#ecfccb" stroke-width="1.5">${an('r','1;10;1',1+R(i),i*.3)}${an('cy','292;276;292',1+R(i),i*.3)}</circle>`).join('')}${bub(850,288,100,90,14,70)}<circle cx="768" cy="328" r="11" fill="none" stroke="${u('gold')}" stroke-width="5"/><circle cx="932" cy="328" r="11" fill="none" stroke="${u('gold')}" stroke-width="5"/>`;
+const ARCH='M390 368V210Q390 60 600 44Q810 60 810 210V368Z';
+let tiles='';[368,384,404,430,462,500].forEach((y,r,a)=>{if(r>4)return;const z=a[r+1],s0=1+(y-368)/132*1.3,s1=1+(z-368)/132*1.3;for(let i=0;i<16;i++)if((i+r)%2)tiles+=`<path d="M${F(600+(i-8)*84*s0)} ${y}H${F(600+(i-7)*84*s0)}L${F(600+(i-7)*84*s1)} ${z}H${F(600+(i-8)*84*s1)}Z" fill="#fff" opacity=".16"/>`});
+const svg=`<defs>
+${lg('wall',[[0,'#0f766e'],[.6,'#14957f'],[1,'#0d6b5a']])}${lg('out',[[0,'#1d4ed8'],[.5,'#38bdf8'],[.8,'#a7f3d0'],[1,'#fef9c3']])}
+${lg('wood',[[0,'#f6ad55'],[.25,'#b45309'],[.6,'#78350f'],[1,'#92400e']],1)}${lg('inner',[[0,'#065f46'],[1,'#0f9b77']])}
+${lg('gold',[[0,'#fffbe0'],[.3,'#fbbf24'],[.6,'#a16207'],[.82,'#fde68a'],[1,'#d97706']],1)}${lg('copper',[[0,'#ffedd5'],[.35,'#fb923c'],[.7,'#9a3412'],[1,'#fdba74']],1)}
+${lg('iron',[[0,'#94a3b8'],[.3,'#334155'],[.75,'#0f172a'],[1,'#475569']],1)}${lg('glass',[[0,'#fff',.6],[.45,'#a5f3fc',.2],[1,'#99f6e4',.45]],1)}
+${lg('leaf',[[0,'#d9f99d'],[.45,'#22c55e'],[1,'#166534']],1)}${lg('floor',[[0,'#14b8a6'],[.3,'#0f766e'],[1,'#064e3b']])}
+${[['g','#d9f99d','#22c55e','#047857'],['p','#f5d0fe','#c026d3','#6b21a8'],['b','#cffafe','#0ea5e9','#1d4ed8'],['y','#fef9c3','#f59e0b','#b45309'],['r','#ffe4e6','#f43f5e','#9f1239']].map(([k,a,b,c])=>lg('l'+k,[[0,a],[.35,b],[1,c]])+rg('gl'+k,[[0,a,.9],[.5,b,.35],[1,b,0]])).join('')}</defs>
+<rect width="1200" height="500" fill="${u('wall')}"/>
+${Array.from({length:10},(_,r)=>P(`M0 ${40+r*36}H1200`,'none','#a7f3d0',1,'opacity=".25"')+Array.from({length:13},(_,i)=>P(`M${i*100+(r%2)*50} ${40+r*36}v36`,'none','#a7f3d0',1,'opacity=".25"')).join('')).join('')}
+<clipPath id="dsx_ar"><path d="${ARCH}"/></clipPath><g clip-path="url(#dsx_ar)"><rect x="390" y="40" width="420" height="330" fill="${u('out')}"/>
+${Array.from({length:22},(_,i)=>`<circle cx="${F(400+R(i)*400)}" cy="${F(56+R(i+7)*110)}" r="${F(.8+R(i+3)*1.4)}" fill="#fff">${an('opacity','.2;1;.2',1.5+R(i)*2,i*.3)}</circle>`).join('')}
+<circle cx="600" cy="180" r="170" fill="${u('gly')}" opacity=".8"/>${P('M390 340L470 250L520 300L590 232L660 306L730 244L810 330V368H390Z','#2dd4bf','#ecfeff',2)}${P('M590 232L566 260L584 254L598 266L614 256ZM730 244L710 266L728 262L746 272ZM470 250L450 272L472 268L490 278Z','#fff')}${P('M390 340Q500 300 600 340T810 330V368H390Z',u('leaf'))}</g>
+<g transform="translate(600 190)" fill="none" stroke="#fef9c3"><g>${tr('rotate','0;360',60)}<circle r="138" stroke-width="3"/><circle r="124" stroke-width="7" stroke-dasharray="3 15"/>${Array.from({length:12},(_,i)=>`<g transform="rotate(${i*30}) translate(0 -138)"><circle r="7" fill="${u('lg')}" stroke-width="2"/></g>`).join('')}</g><g stroke-width="2.5">${tr('rotate','360;0',40)}<path d="M0-100L87 50H-87ZM0 100L-87-50H87Z"/><circle r="100"/></g></g>
+<g transform="translate(600 190)"><circle r="56" fill="${u('gly')}">${an('r','46;66;46',2.4)}</circle>${ball(0,0,26,'lg')}${P('M-5-14H5V-5H14V5H5V14H-5V5H-14V-5H-5Z','#fff')}</g>
+${P('M390 368V210Q390 60 600 44Q810 60 810 210V368','none','#78350f',20)}${P('M390 368V210Q390 60 600 44Q810 60 810 210V368','none',u('gold'),12)}${P('M500 62V368M700 62V368M390 270H810','none',u('gold'),4,'opacity=".8"')}${P('M404 210Q406 82 578 60','none','#fff',3)}
+${P('M0 0H1200V38H0Z',u('wood'),u('gold'),3)}${Array.from({length:13},(_,i)=>ball(i*100,20,7,'gold')).join('')}
+${cab(30,0)}${cab(900,2)}${herbs}${lantern(322,82,1)}${lantern(878,82,2)}
+<rect y="368" width="1200" height="132" fill="${u('floor')}"/>${tiles}${P('M0 369H1200','none',u('gold'),5)}
+<g transform="translate(600 440) scale(1 .13)" fill="none" stroke="#fef9c3"><g>${tr('rotate','0;360',40)}<circle r="310" stroke-width="10"/><circle r="278" stroke-width="10" stroke-dasharray="6 22 40 22"/><path d="M0-278L241 139H-241ZM0 278L-241-139H241Z" stroke-width="7"/></g></g>
+${E(600,440,230,34,u('gly'),'',an('opacity','.3;.8;.3',2.4))}
+${still}${caul}
+${[[70,478,62,1],[126,490,48,3],[176,476,40,4],[1026,478,44,2],[1078,492,60,0],[1136,478,50,1]].map(([x,y,h,k],i)=>bottle(x,y,h,k,i%3,100+i)).join('')}
+${Array.from({length:42},(_,i)=>{const D=4+R(i)*5,B=R(i+8)*7,x=F(R(i+12)*1200);return `<g opacity="0">${mv(`M${x} 480q${F((R(i+4)-.5)*90)} -150 ${F((R(i+6)-.5)*60)} -330`,D,B)}${an('opacity','0;1;0',D,B)}${i%3?`<circle r="${F(1.4+R(i+2)*2.4)}" fill="${i%2?'#fef08a':'#ecfccb'}"/>`:'<path d="M-2-7H2V-2H7V2H2V7H-2V2H-7V-2H-2Z" fill="#fff"/>'}</g>`}).join('')}
+${[[84,96],[1116,100],[282,168],[916,170],[520,96],[688,120],[760,318],[292,306]].map(([x,y],i)=>`<g transform="translate(${x} ${y})"><path d="M0-15L2.5-2.5L15 0L2.5 2.5L0 15L-2.5 2.5L-15 0L-2.5-2.5Z" fill="#fff">${tr('scale','0;0;1.2;0',2.2+R(i),i*.5)}</path></g>`).join('')}`;
+let out=svg;if(RM)out=out.replace(/<animate(?:Transform|Motion)?\b[^>]*\/>/g,'').replace(/(<g) opacity="0">/g,'$1>');
+U.ARENAS.alchemist={rim:'rgba(74,222,128,.96)',bg:'background:linear-gradient(180deg,#0f766e,#14957f 55%,#064e3b)',svg:out};
+})();
+</script>
+<script id="ult-bg-stonewarden-coangu">
+/* Nền chiêu nộ Lão Thạch Vệ: Đỉnh Tuyết Cổ Ngữ (cổ thụ rune · hang người đá · gió tuyết · hồ băng) */
+(function(){
+const U=window.ULT_UP;if(!U||!U.ARENAS)return;
+let RM=false;try{RM=matchMedia('(prefers-reduced-motion:reduce)').matches}catch(e){}
+const R=n=>{const x=Math.sin(n*91.7+13.1)*43758.5;return x-Math.floor(x)},F=n=>Math.round(n*10)/10;
+const an=(a,v,d,b=0,x='')=>`<animate attributeName="${a}" values="${v}" dur="${d}s" begin="-${F(b)}s" repeatCount="indefinite" ${x}/>`;
+const tr=(t,v,d,b=0,x='')=>`<animateTransform attributeName="transform" type="${t}" values="${v}" dur="${d}s" begin="-${F(b)}s" repeatCount="indefinite" ${x}/>`;
+const mv=(p,d,b,x='')=>`<animateMotion path="${p}" dur="${d}s" begin="-${F(b)}s" repeatCount="indefinite" ${x}/>`;
+const lg=(id,s,x2=0,y2=1)=>`<linearGradient id="tvx_${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${s.map(([o,c,a=1])=>`<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</linearGradient>`;
+const rg=(id,s)=>`<radialGradient id="tvx_${id}">${s.map(([o,c,a=1])=>`<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</radialGradient>`;
+const u=id=>`url(#tvx_${id})`;
+const P=(d,f,s='none',w=0,x='')=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${x}/>`;
+const E=(cx,cy,rx,ry,f,x='',k='')=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${f}" ${x}>${k}</ellipse>`;
+
+
+
+
+
+
+const RN='ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ';
+const rune=(x,y,sz,i,col='#67e8f9')=>`<text x="${x}" y="${y}" font-size="${sz}" text-anchor="middle" font-weight="700" fill="#ecfeff" stroke="${col}" stroke-width="3" paint-order="stroke">${RN[i%RN.length]}${an('opacity','.35;1;.35',1.8+R(i),i*.37)}</text>`;
+/* núi tuyết sắc cạnh */
+const peak=(x,y,w,h,g)=>`${P(`M${x-w} ${y}L${x-w*.52} ${y-h*.56}L${x-w*.34} ${y-h*.5}L${x} ${y-h}L${x+w*.28} ${y-h*.62}L${x+w*.5} ${y-h*.68}L${x+w} ${y}Z`,u(g),'#e0f2fe',1.2)}${P(`M${x} ${y-h}L${x-w*.26} ${y-h*.64}L${x-w*.1} ${y-h*.7}L${x-w*.02} ${y-h*.52}L${x+w*.1} ${y-h*.7}L${x+w*.18} ${y-h*.6}L${x+w*.28} ${y-h*.62}Z`,u('snow'))}${P(`M${x} ${y-h}L${x+w*.08} ${y-h*.4}L${x-w*.06} ${y}H${x+w}L${x+w*.5} ${y-h*.68}L${x+w*.28} ${y-h*.62}Z`,'#0f2942','none',0,'opacity=".35"')}`;
+/* người đá */
+const golem=(x,y,k,i,m=1)=>`<g transform="translate(${x} ${y}) scale(${k*m} ${k})">${E(0,2,56,9,'#0b2438','opacity=".5"')}<g>${tr('translate','0 0;0 -4;0 0',3+R(i),i)}${P('M-30 0L-34-34L-12-40L-6 0ZM30 0L34-34L12-40L6 0Z',u('rock'),'#1c1917',2)}${P('M-40-36L-50-86L-22-108H24L50-84L38-36L0-28Z',u('rock'),'#1c1917',2.5)}${P('M-48-84L-74-62L-70-18L-50-12L-46-56ZM48-84L74-62L70-18L50-12L46-56Z',u('rock'),'#1c1917',2.5)}${P('M-22-106L-26-136L-6-150L22-142L26-108L0-98Z',u('rock'),'#1c1917',2.5)}${P('M-26-136L-6-150L22-142Q4-132-26-136ZM-50-86L-22-108L-18-92L-40-80ZM50-84L24-108L20-90L40-78Z',u('snow'))}<g fill="#a5f3fc">${an('opacity','1;.4;1',2,i*.6)}<path d="M-17-124L-5-121L-7-115L-17-118ZM17-124L5-121L7-115L17-118Z"/></g><circle cy="-68" r="20" fill="${u('glow')}">${an('r','16;26;16',2,i)}</circle>${rune(0,-60,24,i+3)}${P('M-30-70L-22-58L-28-46M26-92L32-74','none','#67e8f9',2,'opacity=".8"')}${P('M-44-78L-22-100M-68-58L-66-28','none','#fff',3,'opacity=".55"')}</g></g>`;
+/* cửa hang đá */
+const cave=(m)=>`<g transform="translate(600 0) scale(${m} 1) translate(-600 0)">${P('M-20 390V60L60 82L104 46L170 110L232 104L276 178L330 220L352 300L372 390Z',u('rock'),'#e7e5e4',2)}${P('M58 390V250Q70 164 160 158Q252 166 266 254V390Z',u('cave'),'#57534e',8)}${P('M58 250Q70 164 160 158Q252 166 266 254','none',u('rock'),14)}${E(160,340,100,60,u('fire'),'',an('opacity','.5;.95;.6;.85;.5',1.6,m+2))}${[78,104,132,166,198,228].map((x,i)=>{const t=[212,184,170,164,178,204][i];return P(`M${x-7} ${t}L${x} ${t+22+R(i+m+3)*34}L${x+8} ${t}Z`,u('ice'),'#fff',1)}).join('')}${P('M-20 60L60 82L104 46L170 110L232 104L276 178Q236 150 200 140Q150 100 110 80Q60 112-20 92Z',u('snow'))}${P('M232 104L250 170L300 250M60 82L40 170L52 240M330 220L318 300L342 390','none','#292524',3,'opacity=".6"')}${[[298,262],[312,310],[30,190],[34,300]].map(([x,y],i)=>rune(x,y,26,i*5+m+6)).join('')}</g>`;
+/* cổ thụ cổ ngữ */
+const branches=['M596 214C560 160 500 170 452 112','M602 200C590 130 540 110 530 48','M606 200C622 124 676 112 672 46','M608 218C650 160 712 172 752 116','M600 190C604 120 596 80 602 30','M566 176C520 190 488 176 440 180','M638 178C690 190 716 172 766 186'];
+const crown=[[452,104,46],[530,48,54],[672,46,54],[752,108,46],[602,30,58],[446,176,34],[758,184,34],[520,120,42],[682,118,42],[600,100,48]];
+const tree=`${E(600,130,260,170,u('glow'),'',an('opacity','.55;.95;.55',3.4))}
+${crown.map(([x,y,r],i)=>`<g transform="translate(${x} ${y})"><g>${tr('rotate','-3;3;-3',3.4+R(i),i)}${P(`M${-r} 6L${-r*.6} ${-r*.5}L${-r*.2} ${-r*.36}L0 ${-r*.8}L${r*.3} ${-r*.4}L${r*.72} ${-r*.46}L${r} 8L${r*.55} ${r*.5}L${r*.1} ${r*.3}L${-r*.4} ${r*.55}Z`,u('leaf'),'#ecfeff',1.6)}${P(`M${-r*.6} ${-r*.42}L0 ${-r*.66}L${r*.5} ${-r*.34}`,'none','#fff',4,'opacity=".8"')}</g></g>`).join('')}
+${branches.map(d=>P(d,'none','#292524',17)+P(d,'none',u('bark'),12)+P(d,'none','#a5f3fc',2,'stroke-dasharray="6 18"').replace('/>',`>${an('stroke-dashoffset','48;0',1.6)}</path>`)).join('')}
+${P('M520 374Q566 352 566 300Q576 250 560 212Q556 180 584 168L600 196L620 166Q646 182 640 214Q624 254 634 302Q638 350 684 374Q642 366 626 376L600 362L574 378Q560 364 520 374Z',u('bark'),'#1c1917',2.5)}
+${P('M580 360Q594 290 582 220M620 356Q606 280 622 220M600 340V240','none','#1c1917',3,'opacity=".6"')}${P('M572 210Q582 260 574 310','none','#fff',4,'opacity=".45"')}
+${[0,1,2,3,4].map(i=>rune(600+(i%2?7:-7),232+i*31,23,i*3)).join('')}
+${crown.slice(0,8).map(([x,y],i)=>`<g transform="translate(${x} ${y+22})"><g>${tr('rotate','-9;9;-9',2.4+R(i),i)}${P('M0 0V26','none','#fde68a',1.4)}${P('M-10 26H10L13 50L0 58L-13 50Z',u('rock'),'#a5f3fc',1.6)}${rune(0,47,18,i+9)}</g></g>`).join('')}`;
+const stele=(x,y,h,i)=>`<g transform="translate(${x} ${y})">${E(0,0,34,7,'#0b2438','opacity=".5"')}${P(`M-24 0L-20 ${-h+16}L-6 ${-h}L16 ${-h+10}L24 0Z`,u('rock'),'#1c1917',2)}${P(`M-20 ${-h+16}L-6 ${-h}L16 ${-h+10}Q0 ${-h+22}-20 ${-h+16}Z`,u('snow'))}${[0,1,2].map(j=>rune(0,-h+42+j*24,20,i*4+j)).join('')}</g>`;
+const crystal=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})">${E(0,-20,46,40,u('glow'),'',an('opacity','.4;1;.4',2.4,x%3))}${P('M-28 0L-34-30L-22-40L-10 0ZM-12 0L-8-62L4-76L14-56L12 0ZM12 0L26-42L36-34L30 0Z',u('ice'),'#fff',1.6)}${P('M-4-58L-8-8M28-36L20-6','none','#fff',3,'opacity=".8"')}</g>`;
+const flake=(i)=>{const D=4+R(i)*6,B=R(i+7)*D,x=F(R(i+3)*1500-100),r=F(1+R(i+5)*2.8);return `<circle r="${r}" fill="#fff" opacity=".9">${mv(`M${x} -12q-60 160 -130 270t-120 270`,D,B)}</circle>`};
+const svg=`<defs>
+${lg('sky',[[0,'#0c2a5b'],[.35,'#2563a8'],[.62,'#93d5f5'],[.76,'#eafaff']])}${lg('lake',[[0,'#e0f7ff'],[.3,'#6bbfe0'],[1,'#1f5f8b']])}
+${lg('far',[[0,'#8fc3e8'],[1,'#c9ecfb']])}${lg('near',[[0,'#5b86ad'],[1,'#34597d']])}${lg('snow',[[0,'#ffffff'],[1,'#bae6fd']])}
+${lg('rock',[[0,'#d6d3d1'],[.3,'#a8a29e'],[.7,'#6b6460'],[1,'#44403c']],1)}${lg('bark',[[0,'#a8a29e'],[.35,'#78716c'],[1,'#3f3a36']],1,0)}
+${lg('ice',[[0,'#ffffff'],[.4,'#a5f3fc'],[1,'#0ea5e9']],1)}${lg('leaf',[[0,'#ffffff'],[.3,'#a5f3fc'],[.75,'#38bdf8'],[1,'#1d6fb0']],1)}
+${rg('cave',[[0,'#fdba74'],[.35,'#7c2d12'],[1,'#140a08']])}${rg('fire',[[0,'#fde68a',.9],[.5,'#fb923c',.45],[1,'#ea580c',0]])}${rg('glow',[[0,'#ecfeff',.95],[.45,'#67e8f9',.4],[1,'#22d3ee',0]])}</defs>
+<rect width="1200" height="500" fill="${u('sky')}"/>
+${[['#5eead4',40,12],['#a5b4fc',84,16]].map(([c,y,d],i)=>{const a=`M-40 ${y}C220 ${y-60} 400 ${y+60} 640 ${y}S1040 ${y-50} 1240 ${y+20}`,b=`M-40 ${y+24}C220 ${y+60} 400 ${y-50} 640 ${y+24}S1040 ${y+60} 1240 ${y-20}`;return [40,14].map((w,k)=>`<path d="${a}" fill="none" stroke="${c}" stroke-width="${w}" opacity="${k?.3:.15}">${an('d',`${a};${b};${a}`,d,i*4)}</path>`).join('')}).join('')}
+${peak(190,376,190,250,'far')}${peak(1010,376,200,270,'far')}${peak(420,376,160,190,'far')}${peak(790,376,170,205,'far')}
+${peak(330,378,120,110,'near')}${peak(880,378,130,120,'near')}
+${tree}
+<rect y="374" width="1200" height="126" fill="${u('lake')}"/>
+<g opacity=".3" transform="translate(0 748) scale(1 -1)">${P('M520 374Q566 352 566 300Q576 250 560 212L600 196L640 214Q624 254 634 302Q638 350 684 374Z','#334155')}${E(600,250,80,90,u('glow'))}</g>
+${P('M300 420L380 452L352 500M900 416L822 456L852 500M470 500L520 462L600 476L690 458L740 500M380 452L470 444M822 456L736 440','none','#fff',2,'opacity=".75"')}
+${Array.from({length:26},(_,i)=>P(`M${F(R(i+40)*1200)} ${F(382+R(i+5)*112)}h${F(14+R(i)*60)}`,'none','#fff',2).replace('/>',`>${an('opacity','0;1;0',1.8+R(i)*2,R(i+1)*3)}</path>`)).join('')}
+<g transform="translate(600 440) scale(1 .14)" fill="none" stroke="#ecfeff"><g>${tr('rotate','0;360',36)}<circle r="330" stroke-width="12"/><circle r="272" stroke-width="7" stroke-dasharray="40 16 6 16"/>${Array.from({length:12},(_,i)=>`<g transform="rotate(${i*30})"><text y="-286" font-size="44" text-anchor="middle" fill="#fff" stroke="none">${RN[i]}</text></g>`).join('')}</g></g>
+${cave(1)}${cave(-1)}
+${P('M-20 390Q90 366 200 386T390 388Q340 408 200 406T-20 420ZM1220 390Q1110 366 1000 386T810 388Q860 408 1000 406T1220 420ZM500 376Q600 350 700 376Q600 392 500 376Z',u('snow'),'#fff',1.5)}
+${golem(150,396,.95,1)}${golem(1050,396,.95,4,-1)}${golem(300,386,.58,2)}${golem(900,386,.58,5,-1)}
+${stele(426,388,104,1)}${stele(774,388,104,2)}${stele(58,470,120,3)}${stele(1142,470,120,4)}
+${crystal(236,470,1)}${crystal(964,470,1)}${crystal(360,488,.7)}${crystal(840,488,.7)}${crystal(480,386,.6)}${crystal(720,386,.6)}
+${[0,1,2,3,4,5].map(i=>{const p='M330 250C330 330 870 330 870 250C870 170 330 170 330 250';return `<g>${mv(p,18,i*3)}<g>${tr('translate','0 -7;0 7;0 -7',2,i*.4)}${P('M-17-4L-10-20L10-18L18 2L6 18L-13 14Z',u('rock'),'#a5f3fc',2)}${rune(0,7,20,i*3+1)}</g></g>`}).join('')}
+${Array.from({length:9},(_,i)=>{const y=60+R(i+21)*360,D=2.6+R(i)*2.4;return `<path d="M0 0q90-22 180 0t170-8q20-16-4-20" fill="none" stroke="#fff" stroke-width="${F(1.5+R(i+2)*2.5)}" stroke-linecap="round" opacity="0">${tr('translate',`1300 ${F(y)};-420 ${F(y+40)}`,D,i*.7)}${an('opacity','0;.75;0',D,i*.7)}</path>`}).join('')}
+${Array.from({length:90},(_,i)=>flake(i)).join('')}
+${[[452,70],[752,76],[602,6],[120,66],[1080,62],[380,300],[820,296]].map(([x,y],i)=>`<g transform="translate(${x} ${y})"><path d="M0-15L2.5-2.5L15 0L2.5 2.5L0 15L-2.5 2.5L-15 0L-2.5-2.5Z" fill="#fff">${tr('scale','0;0;1.2;0',2.2+R(i),i*.5)}</path></g>`).join('')}`;
+let out=svg;if(RM)out=out.replace(/<animate(?:Transform|Motion)?\b[^>]*\/>/g,'');
+U.ARENAS.stonewarden={rim:'rgba(165,243,252,.96)',bg:'background:linear-gradient(180deg,#0c2a5b,#2563a8 35%,#93d5f5 62%,#1f5f8b)',svg:out};
 })();
 </script>
 </body>
