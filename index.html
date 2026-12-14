@@ -9422,6 +9422,7 @@ function gArenaB(ok){
  if(!ds&&ok&&!G._tacPreDone&&tacPre(ok))return;
  if(!ds&&ok&&!G.ultGo&&ultPre(ok))return;
  if(ds)G.detSteal=null;
+ G.atkN=(G.atkN||0)+1;
  G._pendSpyInf=null;
  if(ok&&G.ph&&G.ph.hide)G.ph.hide=0;
  const pickedIdx=G.lastPick!=null?G.lastPick:-1;G.lastPick=-1;const qFake=G.q&&Array.isArray(G.q.fake)?G.q.fake:null,qTrick=G.q&&G.q.trickMeta;
@@ -76844,8 +76845,8 @@ U.ARENAS.stonewarden={rim:'rgba(165,243,252,.96)',bg:'background:linear-gradient
 (()=>{
 const C='#ea580c';
 CLS.push({id:'chef',n:'Đầu Bếp',e:'Chef',w:'Vá gỗ & Nồi Vạc',pn:'Nhặt Nguyên Liệu',c:C,ic:'🍲',k:'c',cd:'Đúng 1 câu',
- ef:'Nhận 1 nguyên liệu ngẫu nhiên (tối đa 20). Bấm Nồi Vạc để nấu món hồi máu hoặc tăng sát thương cho cả đội. Nộ +1, đầy ở {rn} tầng.',
- p:[['need','Số câu đúng để nhận nguyên liệu',1,1,1],['rn','Số tầng nộ',1,9,4],['pc','% sát thương đòn thường',50,200,100]]});
+ ef:'gây {pc}% ST, nhận {ni} nguyên liệu ({tl}% trúng thứ đang thiếu, kho tối đa 20). Bảng bếp tự mở: tích nhiều món, nấu rồi mới đánh. Món hồi máu cho cả đội; món tăng ST cộng dồn, mỗi người được dùng một lượt, bị Phong Ấn khóa. Nộ +1, đầy ở {rn} tầng.',
+ p:[['need','Số câu đúng cho mỗi lần nhặt nguyên liệu (cố định 1)',1,1,1],['ni','Số nguyên liệu nhận mỗi lần nhặt (nội tại và chiêu nộ)',1,4,2],['tl','Tỉ lệ (%) ra nguyên liệu còn thiếu của món đang chọn / món gần đủ nhất',0,100,70],['rn','Số tầng nộ cần để mở Đại Tiệc Hoàng Gia (mỗi lần dùng nội tại +1)',1,9,4],['pc','Sát thương đòn thường của Đầu Bếp (% so với gốc)',50,200,100]]});
 CTY.chef=['heal','sup'];
 CLS_LC.chef=['Trả lời đúng để gom nguyên liệu, chọn lúc nấu: món nhỏ để cứu nguy sớm, hoặc để dành cho món lớn.','Đủ 4 tầng nộ, câu đúng kế tiếp mở Đại Tiệc: vừa đánh mạnh vừa hồi máu cả đội.'];
 
@@ -76857,16 +76858,17 @@ window.CHEF_ING=ING;
 const HEAL=[['Canh Rau',10,[0,9],'🥣'],['Cháo Trứng',16,[5,1,9],'🍚'],['Súp Nấm',22,[3,7,8,16],'🍲'],['Lẩu Hải Sản',30,[4,6,0,12,18],'🫕'],['Tiệc Hồi Sinh',40,[15,3,7,13,17,5],'🍱']];
 const ATK=[['Xiên Nướng',12,[2,11],'🍢'],['Cơm Chiên Lửa',20,[5,1,11],'🍛'],['Mì Cay',28,[4,11,10,12],'🍜'],['Bò Hầm Tiêu',38,[14,8,7,9,19],'🥘'],['Đại Tiệc Chiến Binh',50,[14,15,16,10,11,17],'🍖']];
 const ALL=[...HEAL,...ATK],missing=(d,ing)=>d[2].filter(x=>!ing.includes(x));
-/* 60% ra nguyên liệu còn thiếu của món đang chọn (hoặc món sắp đủ nhất), còn lại ngẫu nhiên */
-function grab(t,a,L){a.ing=a.ing||[];if(a.ing.length>=20){L(`${I} Kho của ${AN(t)} đã đầy (20/20)`);return}
+/* mặc định 70% ra nguyên liệu còn thiếu của món đang chọn (hoặc món sắp đủ nhất), còn lại ngẫu nhiên */
+function grab(t,a,L){const n=clsVal(G.s,'chef','ni');for(let k=0;k<n;k++)grab1(t,a,L,k)}
+function grab1(t,a,L,k){a.ing=a.ing||[];if(a.ing.length>=20){L(`${I} Kho của ${AN(t)} đã đầy (20/20)`);return}
  const sel=ALL[a.chefT],near=sel&&missing(sel,a.ing).length?sel:ALL.filter(d=>missing(d,a.ing).length).sort((x,y)=>missing(x,a.ing).length-missing(y,a.ing).length)[0];
- const need=near?missing(near,a.ing):[],i=need.length&&Math.random()<.6?need[Math.random()*need.length|0]:Math.random()*ING.length|0;
- a.ing.push(i);window.chefFx&&chefFx.grab(t,i);L(`${ING[i][0]} ${AN(t)} nhận ${ING[i][1]} (${a.ing.length}/20)`)}
-CX.chef=(r,v,a,t,L)=>{r.m=v('pc')/100;grab(t,a,L)};
+ const need=near?missing(near,a.ing):[],i=need.length&&Math.random()*100<clsVal(G.s,'chef','tl')?need[Math.random()*need.length|0]:Math.random()*ING.length|0;
+ a.ing.push(i);window.chefFx&&setTimeout(()=>chefFx.grab(t,i),k*250);L(`${ING[i][0]} ${AN(t)} nhận ${ING[i][1]} (${a.ing.length}/20)`)}
+CX.chef=(r,v,a,t,L)=>{r.m=v('pc')/100;if(!a.chefPre)grab(t,a,L)};
 
 const healFn=t=>()=>{const m=tmg(t),p=m.chefHeal||0;if(!p)return;m.chefHeal=0;aTeamHeal(t,Math.max(1,Math.round(G.s.hp*p/100)));G.log.unshift(`${I} Món ăn hồi ${p}% HP tối đa cho ${tmN(t)}`)};
-ULT.chef=['🍲','ĐẠI TIỆC HOÀNG GIA','Gây 150% sát thương, cả đội hồi 30% HP tối đa và nhận 1 nguyên liệu.',C,(a,b,t)=>{
- a.xm=(a.xm||1)*1.5;grab(t,a,x=>G.log.unshift(x));
+ULT.chef=['🍲','ĐẠI TIỆC HOÀNG GIA','Đủ {rn} tầng nộ thì câu đúng kế tiếp mở Đại Tiệc, thay cho nội tại ở đòn đó: gây 150% sát thương, cả đội hồi 30% HP tối đa và Đầu Bếp nhận {ni} nguyên liệu.',C,(a,b,t)=>{
+ a.xm=(a.xm||1)*1.5;if(!a.chefPre)grab(t,a,x=>G.log.unshift(x));
  (a.upost=a.upost||[]).push(()=>{aTeamHeal(t,Math.max(1,Math.round(G.s.hp*.3)));G.log.unshift(`${I} Đại Tiệc hồi 30% HP tối đa cho ${tmN(t)}`)})}];
 
 window.CIC_ADD&&CIC_ADD({chef:POT});
@@ -76878,8 +76880,24 @@ clsAtk=function(t,a){const r=atk0(t,a);
  if(a.chefB>0){if(a.seal>0)G.log.unshift(`🔒 Phong Ấn khóa buff món ăn`);else{r.m*=1+a.chefB/100;G.log.unshift(`🌶️ Món ăn: ${AN(t)} +${a.chefB}% sát thương`)}}
  if(tmg(t).chefHeal)(r.fn=r.fn||[]).push(healFn(t));return r};
 const arena0=gArenaB;
-gArenaB=function(ok){const t=G.turn,a=G.st&&G.st[t],ev=G.ev,res=arena0.apply(this,arguments);
- if(G.ev!==ev){if(a)delete a.chefB;if(!ok&&tmg(t).chefHeal){healFn(t)();gDraw()}}return res};
+gArenaB=function(ok){const t=G.turn,a=G.st&&G.st[t],n=G.atkN||0,res=arena0.apply(this,arguments);
+ if((G.atkN||0)!==n){if(a){delete a.chefB;delete a.chefPre}if(!ok&&tmg(t).chefHeal){healFn(t)();gDraw()}}return res};
+
+/* trả lời đúng: sau quà thì nhặt nguyên liệu, mở bảng bếp rồi mới đánh */
+let PRE=null;
+const arenaP0=gArenaP;
+gArenaP=function(ok){
+ const t=G.turn,a=G.st&&G.st[t],spy=G.sd&&G.sd[t]&&G.sd[t][G.fi[t]];
+ if(!ok||G.k!=='arena'||G.end||G.detSteal||!a||a.chefPre||G.cls[t]!=='chef'||(spy&&spy.spyInf)||(G.rq&&G.rq.length&&G.sd))return arenaP0(ok);
+ const ult=(G.s.rgn==null||+G.s.rgn>0)&&(RGt()[t]||0)>=rgMax('chef');
+ if(!ult&&(a.seal>0||(typeof psvLocked==='function'&&psvLocked(t,a))))return arenaP0(ok);
+ const g=G,ph=G.ph,me=PRE={g,t,open:false};a.chefPre=1;
+ G.lock=1;G.ev={f:[],atk:-1,hit:-1,fx:-1,fxt:t};
+ G.ph={ic:'🍲',tx:'NHẶT NGUYÊN LIỆU',sub:AN(t)+' đang bỏ nguyên liệu vào nồi',c:C};gDraw();
+ requestAnimationFrame(()=>grab(t,a,x=>G.log.unshift(x)));
+ me.done=()=>{if(PRE!==me)return;PRE=null;clearInterval(me.iv);if(G!==g||g.end)return;g.ph=ph;g.lock=0;arenaP0(ok)};
+ gT(()=>{if(PRE!==me||G!==g||g.end)return;me.open=true;pop(t);
+  let left=20;if(g.tz)me.iv=setInterval(()=>{const el=document.getElementById('chef-pop');if(G!==g||g.end){clearInterval(me.iv);el&&el.remove();return}if(g.tpause)return;left--;const c=el&&el.querySelector('.chef-cd');if(c)c.textContent='⏱ '+left+'s';if(left<=0){el&&el.remove();me.done()}},1000)},2300)};
 
 /* Nồi Vạc + popup bếp */
 document.head.insertAdjacentHTML('beforeend',`<style>
@@ -76901,7 +76919,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #chef-pop .gr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #chef-pop .rc{display:flex;gap:8px;align-items:center;width:100%;margin-bottom:6px;padding:6px 8px;text-align:left;color:#431407;background:#fffbeb;border:2px dashed #d6a35a;border-radius:12px;cursor:pointer;font:700 13px system-ui,sans-serif}
 #chef-pop .rc>span{font-size:28px}#chef-pop .rc em{display:block;font-style:normal;font-size:15px;filter:none}#chef-pop .rc em u{text-decoration:none;opacity:.25;filter:grayscale(1)}
-#chef-pop .rc.ok{border-style:solid;border-color:#16a34a;box-shadow:0 0 8px #4ade80}#chef-pop .rc.sel{background:#fed7aa;border:3px solid #ea580c}
+#chef-pop .rc.ok{border-style:solid;border-color:#16a34a;box-shadow:0 0 8px #4ade80}#chef-pop .rc.off{opacity:.4;filter:grayscale(.8);box-shadow:none}#chef-pop .rc.sel{background:#fed7aa;border:3px solid #ea580c}
 #chef-pop footer{position:sticky;bottom:0;display:flex;gap:10px;align-items:center;padding:10px 12px;background:#1c1917;color:#fef9c3;font:600 13px system-ui,sans-serif}
 #chef-pop footer p{flex:1;margin:0}
 #chef-pop .cook{font:900 18px Georgia,serif;color:#fff;border:0;border-radius:12px;padding:10px 26px;cursor:pointer;background:linear-gradient(#f97316,#c2410c);box-shadow:0 4px 0 #7c2d12}
@@ -76909,22 +76927,32 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #chef-pop .x{border:0;border-radius:50%;width:34px;height:34px;cursor:pointer;background:#fef3c7;color:#7c2d12;font-weight:900}
 @media(max-width:640px){#chef-pop .shelf{grid-template-columns:repeat(5,1fr)}#chef-pop .gr{grid-template-columns:1fr}}</style>`);
 
-function pop(t,dm){document.getElementById('chef-pop')?.remove();
+function pop(t,dm){const pre=!dm&&PRE&&PRE.g===G&&PRE.t===t?PRE:null;if(pre&&!pre.open)return;document.getElementById('chef-pop')?.remove();
  const a=dm?dm.a:G.st[t];if(!a||(!dm&&G.cls[t]!=='chef'))return;a.ing=a.ing||[];
  const el=document.createElement('div');el.id='chef-pop';
- const draw=()=>{const ing=a.ing,d=ALL[a.chefT],mine=!!dm||G.turn===t,ok=d&&!missing(d,ing).length,top=el.querySelector('.bx')?.scrollTop||0;
-  const card=(r,k)=>`<button class="rc${missing(r,ing).length?'':' ok'}${a.chefT===k?' sel':''}" data-r="${k}"><span>${r[3]}</span><div>${r[0]} · ${k<5?'💚 hồi '+r[1]+'% HP':'⚔️ +'+r[1]+'% ST'}<em>${r[2].map(x=>ing.includes(x)?ING[x][0]:`<u>${ING[x][0]}</u>`).join(' ')}</em></div></button>`;
-  el.innerHTML=`<div class="bx"><header><div>${I} Bếp của ${dm?'Đầu Bếp':esc(AN(t))}</div><button class="x" data-x="1" aria-label="Đóng">✕</button></header><div class="cloth"></div><main><h4>🧺 Kho nguyên liệu (${ing.length}/20)</h4><div class="shelf">${ING.map((g,i)=>{const n=ing.filter(v=>v===i).length;return `<div class="it${n?' on':''}${d&&d[2].includes(i)?' use':''}"><span>${g[0]}</span>${g[1]}${n>1?`<i>${n}</i>`:''}</div>`}).join('')}</div>
+ a.chefSel=[];
+ /* nguyên liệu còn lại sau khi trừ các món đã tích */
+ const left=()=>{const l=a.ing.slice();a.chefSel.forEach(k=>ALL[k][2].forEach(x=>l.splice(l.indexOf(x),1)));return l};
+ const draw=()=>{const ing=a.ing,sel=a.chefSel,rest=left(),d=ALL[a.chefT],mine=!!dm||G.turn===t,top=el.querySelector('.bx')?.scrollTop||0;
+  const sum=heal=>sel.filter(k=>(k<5)===heal).reduce((n,k)=>n+ALL[k][1],0);
+  const card=(r,k)=>{const on=sel.includes(k),can=on||!missing(r,rest).length;return `<button class="rc${on?' sel':can?' ok':' off'}" data-r="${k}" aria-pressed="${on}"><span>${r[3]}</span><div>${on?'✅ ':a.chefT===k?'🎯 ':''}${r[0]} · ${k<5?'💚 hồi '+r[1]+'% HP':'⚔️ +'+r[1]+'% ST'}<em>${r[2].map(x=>(on?ing:rest).includes(x)?ING[x][0]:`<u>${ING[x][0]}</u>`).join(' ')}</em></div></button>`};
+  el.innerHTML=`<div class="bx"><header><div>${I} Bếp của ${dm?'Đầu Bếp':esc(AN(t))}</div><button class="x" data-x="1" aria-label="Đóng">✕</button></header><div class="cloth"></div><main><h4>🧺 Kho nguyên liệu (${ing.length}/20)</h4><div class="shelf">${ING.map((g,i)=>{const n=ing.filter(v=>v===i).length;return `<div class="it${n?' on':''}${(d&&d[2].includes(i))||sel.some(k=>ALL[k][2].includes(i))?' use':''}"><span>${g[0]}</span>${g[1]}${n>1?`<i>${n}</i>`:''}</div>`}).join('')}</div>
   <div class="gr"><div><h4>\uE000chef_heal\uE001 Món hồi máu</h4>${HEAL.map((r,i)=>card(r,i)).join('')}</div><div><h4>\uE000chef_atk\uE001 Món tăng tấn công</h4>${ATK.map((r,i)=>card(r,i+5)).join('')}</div></div></main>
-  <footer><p>${!mine?'Chưa đến lượt đội bạn nên chưa nấu được.':!d?'Chọn một công thức rồi bấm Nấu.':ok?`Đủ nguyên liệu cho ${d[0]}!`:`${d[0]} còn thiếu: ${missing(d,ing).map(x=>ING[x][0]+' '+ING[x][1]).join(', ')}`}</p><button class="cook" data-c="1" ${mine&&ok?'':'disabled'}>🔥 NẤU</button></footer></div>`;
+  <footer><p>${!mine?'Chưa đến lượt đội bạn nên chưa nấu được.':sel.length?`Đã tích ${sel.length} món${sum(true)?' · 💚 hồi '+sum(true)+'% HP':''}${sum(false)?' · ⚔️ +'+sum(false)+'% ST':''}`:d&&missing(d,ing).length?`🎯 ${d[0]} còn thiếu: ${missing(d,ing).map(x=>ING[x][0]+' '+ING[x][1]).join(', ')}`:'Tích một hoặc nhiều món rồi bấm Nấu.'}</p>${pre?`<span class="chef-cd"></span><button class="cook" data-s="1" style="background:#57534e">⚔️ Đánh luôn</button>`:''}<button class="cook" data-c="1" ${mine&&sel.length?'':'disabled'}>🔥 NẤU${sel.length?' ('+sel.length+')':''}</button></footer></div>`;
   el.querySelector('.bx').scrollTop=top};
- el.onclick=e=>{const b=e.target.closest('button');if(e.target===el||b?.dataset.x)return el.remove();if(!b||(!dm&&G.cls[t]!=='chef'))return;
-  if(b.dataset.r){a.chefT=+b.dataset.r;return draw()}
-  const k=a.chefT,d=ALL[k];if(!d||(!dm&&G.turn!==t)||missing(d,a.ing).length)return;
-  d[2].forEach(x=>a.ing.splice(a.ing.indexOf(x),1));
-  if(dm){el.remove();return dm.cook(k<5,d[0],d[1])}
-  if(k<5)tmg(t).chefHeal=(tmg(t).chefHeal||0)+d[1];else aSts(t).forEach(s=>s.chefB=Math.max(s.chefB||0,d[1]));
-  G.log.unshift(`${I} ${AN(t)} nấu ${d[0]}`);el.remove();window.chefFx&&chefFx.cook(t,k<5,d[0],null,d[1])};
+ el.onclick=e=>{const b=e.target.closest('button');if((e.target===el&&!pre)||b?.dataset.x||b?.dataset.s){el.remove();return pre&&pre.done()}if(!b||(!dm&&G.cls[t]!=='chef'))return;
+  if(b.dataset.r){const k=+b.dataset.r,n=a.chefSel.indexOf(k);
+   if(n>=0)a.chefSel.splice(n,1);else{a.chefT=k;if(!missing(ALL[k],left()).length)a.chefSel.push(k)}
+   return draw()}
+  if(!a.chefSel.length||(!dm&&G.turn!==t))return;
+  const list=a.chefSel.map(k=>[k<5,ALL[k]]);a.ing=left();a.chefSel=[];el.remove();
+  if(dm)return list.forEach(([h,d])=>dm.cook(h,d[0],d[1]));
+  const groups=[true,false].map(h=>list.filter(x=>x[0]===h).map(x=>x[1])).map((l,i)=>({heal:!i,names:l.map(d=>d[0]),pct:l.reduce((n,d)=>n+d[1],0)})).filter(x=>x.names.length);
+  groups.forEach((x,i)=>{
+   if(x.heal)tmg(t).chefHeal=(tmg(t).chefHeal||0)+x.pct;else aSts(t).forEach(st=>st.chefB=(st.chefB||0)+x.pct);
+   gT(()=>window.chefFx&&chefFx.cook(t,x.heal,x.names.join(' + '),null,x.pct),i*900)});
+  G.log.unshift(`${I} ${AN(t)} nấu ${list.map(x=>x[1][0]).join(', ')}`);
+  if(pre){pre.open=false;gT(pre.done,1900+(groups.length-1)*900)}};
  el.redraw=draw;draw();(dm?dm.box:document.body).appendChild(el);return el}
 window.chefPop=pop;
 
@@ -76966,8 +76994,19 @@ const glow=c=>`<div style="width:100%;height:100%;border-radius:50%;background:r
 const ring=c=>`<div style="width:100%;height:100%;border-radius:50%;border:6px solid ${c};box-shadow:0 0 24px ${c},inset 0 0 24px ${c}"></div>`;
 const label=(t,c)=>`<b style="font:900 15px sans-serif;white-space:nowrap;color:#fff;text-shadow:0 0 6px ${c},0 2px 3px #000">${t}</b>`;
 const burst=(p,c,n,rad,delay,bag,ch)=>{for(let i=0;i<n;i++){const a=i/n*6.283,d=rad*(.6+R(i)*.6);fly(ch||glow(c),ch?24:18,[[p.x,p.y,.3],[p.x+Math.cos(a)*d,p.y+Math.sin(a)*d,1.2,120],[p.x+Math.cos(a)*d*1.2,p.y+Math.sin(a)*d+30,.2,200,0]],850,delay,bag)}};
+/* vòng phép dưới chân Đầu Bếp */
+const MC={};
+function psvCircle(t,bag){const h=host(t);if(!h)return;const r=h.getBoundingClientRect(),x=r.left+r.width/2,y=r.bottom-22,w=Math.max(150,Math.min(260,r.width*1.35));
+ const star=a=>[0,1,2].map(i=>{const q=a+i*2.0944;return `${(100+66*Math.cos(q)).toFixed(1)},${(100+66*Math.sin(q)).toFixed(1)}`}).join(' ');
+ const art=`<svg viewBox="0 0 200 200" width="100%" height="100%" overflow="visible" style="filter:drop-shadow(0 0 6px #f97316) drop-shadow(0 0 14px #fbbf24)">
+  <circle cx="100" cy="100" r="96" fill="#f97316" fill-opacity=".18" stroke="#fde047" stroke-width="3"/>
+  <g>${tr('rotate','0 100 100;360 100 100',5)}<circle cx="100" cy="100" r="83" fill="none" stroke="#fb923c" stroke-width="2" stroke-dasharray="9 6"/>${['🥕','🍄','🌶️','🧄','🍅','🧀','🥚','🐟'].map((c,i)=>`<text x="100" y="17" font-size="15" text-anchor="middle" transform="rotate(${i*45} 100 100)">${c}</text>`).join('')}</g>
+  <g fill="none" stroke="#fef08a" stroke-width="3" stroke-linejoin="round">${tr('rotate','360 100 100;0 100 100',7)}<polygon points="${star(-1.5708)}"/><polygon points="${star(1.5708)}"/><circle cx="100" cy="100" r="66"/></g>
+  <circle cx="100" cy="100" r="30" fill="none" stroke="#fde047" stroke-width="2.5"/></svg>`;
+ fly(`<div style="width:100%;height:100%;transform:scaleY(.36)">${art}</div>`,w,[[x,y,.1,0,0],[x,y,1.12],[x,y,1],[x,y,1],[x,y,1.25,0,0]],2200,0,bag);
+ for(let i=0;i<10;i++){const px=x+Math.cos(i*.628)*w*.42,py=y+Math.sin(i*.628)*w*.15;fly(glow('#fbbf24'),18,[[px,py,.3,0,0],[px,py-45,1],[px,py-105,.2,0,0]],1100,250+i*80,bag)}}
 /* nội tại: nguyên liệu bay vào nồi */
-function grab(t,i,bag,at){const h=host(t);if(!h)return;const b=document.getElementById('chef-pot'+t),p=at||(b&&!document.getElementById('ush')?mid(b):mid(h)),x=p.x,y=p.y;
+function grab(t,i,bag,at){const h=host(t);if(!h)return;if(bag||Date.now()-(MC[t]||0)>1500){MC[t]=Date.now();psvCircle(t,bag)}const b=document.getElementById('chef-pot'+t),p=at||(b&&!document.getElementById('ush')?mid(b):mid(h)),x=p.x,y=p.y;
  fly(glow('#fb923c'),120,[[x,y,.2,0,0],[x,y,1,0,.9],[x,y,1.3,0,0]],900,650,bag);
  fly(ING[i],46,[[x-90,y-70,0,-90,0],[x-55,y-130,1.5,0],[x,y-105,1.2,200],[x,y,.4,420]],850,0,bag);
  burst({x,y},'#fbbf24',9,55,800,bag);fly(label('+1 '+ING[i],'#ea580c'),30,[[x,y-20,.5,0,0],[x,y-60,1.2],[x,y-90,1,0,0]],1100,800,bag)}
@@ -77372,7 +77411,7 @@ if(typeof UFXF!=='undefined')UFXF.chef=c=>{c.cid='chef';U&&U.env&&U.env(c,null,n
 const _pa=window.psvAnim;window.psvAnim=function(cid,t,tk,o){if(cid==='chef'&&o&&o.demo){const h=host(t||0);if(h){const r=h.getBoundingClientRect(),q={x:r.right+40,y:r.bottom-55},i=Math.random()*20|0;fly(pot([0,1,3,i]),130,[[q.x,q.y,.6,0,0],[q.x,q.y],[q.x,q.y],[q.x,q.y],[q.x,q.y,.8,0,0]],2100);grab(t||0,i,null,q)}return 1700}return _pa&&_pa.apply(this,arguments)};
 /* mục xem hiệu ứng */
 if(typeof FXD!=='undefined'&&typeof FXM!=='undefined'){
- const M=[['pop_chef_pot','Nồi Vạc · Nhặt Nguyên Liệu','Nồi vạc bốc lửa cạnh Đầu Bếp; mỗi câu đúng một nguyên liệu bay vào nồi, nước súp dâng dần (tối đa 20).'],['pop_chef_menu','Bảng nấu ăn của Đầu Bếp','Popup khi bấm Nồi Vạc: 20 nguyên liệu (đang có thì sáng), 5 món hồi máu, 5 món tăng tấn công; chọn món rồi bấm NẤU, popup đóng và ra món.'],['pop_chef_heal','Ra món: Hồi máu','Đĩa thức ăn dâng lên từ nồi với hào quang xanh; món hồi máu cho cả đội.','chef_heal'],['pop_chef_atk','Ra món: Tăng lực','Lửa lan từ Đầu Bếp sang cả đội; mỗi người được tăng sát thương trong một lượt của mình.','chef_atk']];
+ const M=[['pop_chef_pot','Nồi Vạc · Nhặt Nguyên Liệu','Vòng phép hiện dưới chân Đầu Bếp, nồi vạc bốc lửa bên cạnh; mỗi câu đúng nguyên liệu bay vào nồi (mặc định 2), nước súp dâng dần (tối đa 20).'],['pop_chef_menu','Bảng nấu ăn của Đầu Bếp','Popup khi bấm Nồi Vạc: 20 nguyên liệu (đang có thì sáng), 5 món hồi máu, 5 món tăng tấn công; tích một hoặc nhiều món rồi bấm NẤU, popup đóng và ra món.'],['pop_chef_heal','Ra món: Hồi máu','Đĩa thức ăn dâng lên từ nồi với hào quang xanh; món hồi máu cho cả đội.','chef_heal'],['pop_chef_atk','Ra món: Tăng lực','Lửa lan từ Đầu Bếp sang cả đội; mỗi người được tăng sát thương trong một lượt của mình.','chef_atk']];
  M.forEach(m=>FXD.push({k:m[0],ic:'\uE000'+(m[3]||'chef')+'\uE001',n:m[1],c:'#ea580c',st:{},d:m[2]}));FXM.chef=M.map(m=>[m[0],/_(heal|atk)$/.test(m[0])?'team':'self','p',m[2]])}
 let tm=[],bag=[];
 const off0=window.popDemoOff,on0=window.popDemoOn;
@@ -77385,7 +77424,7 @@ function menuDemo(root,T){const box=root.querySelector('.ush-stage');if(!box||!w
   const bx=el.querySelector.bind(el),fit=()=>{const e=bx('.bx');if(!e)return;e.style.maxHeight='none';e.style.width='780px';e.style.flex='none';e.style.zoom=1;e.style.zoom=Math.min(1,(box.clientWidth-10)/e.offsetWidth,(box.clientHeight-10)/e.offsetHeight)};
   const redo=()=>{el.redraw();fit()};fit();
   need.forEach((x,j)=>T(()=>{if(!el.isConnected)return;a.ing.push(x);redo()},600+j*450));
-  T(()=>{if(!el.isConnected)return;a.chefT=k;redo()},2600);
+  T(()=>{if(!el.isConnected)return;a.chefT=k;a.chefSel=[k];redo()},2600);
   T(()=>{const b=bx('.cook');if(el.isConnected&&b){b.click()}},3900);
   T(()=>run(n+1),6300)};
  run(0)}
