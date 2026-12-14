@@ -10697,7 +10697,7 @@ CI.song=function(t,a,b,v,L){const g=G.s.rgn;if(!(g==null||+g>0)){L('🎶 Thanh n
 {const RGN={dragoon:'Mỗi lần cộng sát thương từ chuỗi nhận 1 tầng nộ, đủ {rn} tầng thì đầy nộ',berserker:'Mỗi lần cộng sát thương nhận 1 tầng nộ, đủ {rn} tầng thì đầy nộ',reaper:'Đủ {cap} Dấu Hắc Liêm thì đầy nộ',song:'Đủ {rn} tầng nộ thì thành viên đó đầy nộ'};
  CLS.forEach(c=>{const p=c.p.find(x=>x[0]==='need');if(p&&c.id!=='soulswapper')p[4]=2;
   const i=c.p.findIndex(x=>/^u_/.test(x[0])),rn=['rn','⚡ Chiêu nộ: số lần kích hoạt nội tại để đầy nộ',1,10,2];if(i<0)c.p.push(rn);else c.p.splice(i,0,rn);
-  c.ef+=' · '+(RGN[c.id]||'Mỗi lần kích hoạt nhận 1 tầng nộ, đủ {rn} tầng thì đầy nộ')});
+  c.ef=RGN[c.id]?c.ef+' · '+RGN[c.id]:c.ef.replace(/\.\s*$/,'')+'. Nộ +1, đầy ở {rn} tầng.'});
  const sd=(id,k,d)=>{const p=clsDef(id).p.find(x=>x[0]===k);if(p)p[4]=d};
  sd('dragoon','per',5);sd('dragoon','cap',15);sd('dragoon','rn',3);sd('berserker','per',1);sd('berserker','cap',20);sd('berserker','rn',4);sd('arbiter','rn',4);sd('leech','rn',4);
  sd('arbiter','pen',15);sd('reaper','per',5);sd('reaper','rn',1);sd('reaper','u_pc',220);sd('reaper','u_mk',10);
@@ -76848,7 +76848,7 @@ CLS.push({id:'chef',n:'Đầu Bếp',e:'Chef',w:'Vá gỗ & Nồi Vạc',pn:'Nh�
  ef:'gây {pc}% ST, nhận {ni} nguyên liệu ({tl}% trúng thứ đang thiếu, kho tối đa 20). Bảng bếp tự mở: tích nhiều món, nấu rồi mới đánh. Món hồi máu cho cả đội; món tăng ST cộng dồn, mỗi người được dùng một lượt, bị Phong Ấn khóa. Nộ +1, đầy ở {rn} tầng.',
  p:[['need','Số câu đúng cho mỗi lần nhặt nguyên liệu (cố định 1)',1,1,1],['ni','Số nguyên liệu nhận mỗi lần nhặt (nội tại và chiêu nộ)',1,4,2],['tl','Tỉ lệ (%) ra nguyên liệu còn thiếu của món đang chọn / món gần đủ nhất',0,100,70],['rn','Số tầng nộ cần để mở Đại Tiệc Hoàng Gia (mỗi lần dùng nội tại +1)',1,9,4],['pc','Sát thương đòn thường của Đầu Bếp (% so với gốc)',50,200,100]]});
 CTY.chef=['heal','sup'];
-CLS_LC.chef=['Trả lời đúng để gom nguyên liệu, chọn lúc nấu: món nhỏ để cứu nguy sớm, hoặc để dành cho món lớn.','Đủ 4 tầng nộ, câu đúng kế tiếp mở Đại Tiệc: vừa đánh mạnh vừa hồi máu cả đội.'];
+CLS_LC.chef=['Trả lời đúng để gom nguyên liệu, chọn lúc nấu: món nhỏ để cứu nguy sớm, hoặc để dành cho món lớn.','Chiêu nộ mở Đại Tiệc: vừa đánh mạnh vừa hồi máu cả đội, đồng thời nhận thêm nguyên liệu.'];
 
 const POT='<defs><linearGradient id="gCh1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#94a3b8"/><stop offset=".55" stop-color="#475569"/><stop offset="1" stop-color="#1e293b"/></linearGradient><linearGradient id="gCh2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdba74"/><stop offset="1" stop-color="#ea580c"/></linearGradient></defs><path d="M17 63c-7-3-7-10-2-15 0 5 3 6 5 6 0-6 4-9 8-11-2 7 3 8 4 11 2-4 4-5 4-8 5 4 6 8 5 11 3 0 5-3 5-6 5 6 3 10-3 12z" fill="url(#gCh2)"/><path d="M40 33L55 6" stroke="#713f12" stroke-width="7" stroke-linecap="round"/><path d="M40 33L55 6" stroke="#d6a35a" stroke-width="3.5" stroke-linecap="round"/><path d="M7 31h50c0 17-10 27-25 27S7 48 7 31z" fill="url(#gCh1)" stroke="#0f172a" stroke-width="2"/><path d="M12 35c1 11 7 17 13 19" fill="none" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><rect x="3" y="27" width="58" height="8" rx="4" fill="#64748b" stroke="#0f172a" stroke-width="2"/><ellipse cx="32" cy="29" rx="23" ry="3" fill="url(#gCh2)"/><path d="M14 23c-6-1-7-10 0-11 0-8 11-10 14-4 7-3 13 4 9 10l-4 1-1 8H18l-1-4z" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.6" stroke-linejoin="round"/><path d="M18 21h14v5H18z" fill="url(#gCh2)"/><circle cx="45" cy="25" r="4" fill="#ef4444"/><circle cx="51" cy="27" r="3" fill="#22c55e"/><circle cx="32" cy="45" r="4.5" fill="#fde047" stroke="#a16207" stroke-width="1.5"/>';
 const I='\uE000chef\uE001';
@@ -76867,7 +76867,7 @@ function grab1(t,a,L,k){a.ing=a.ing||[];if(a.ing.length>=20){L(`${I} Kho của $
 CX.chef=(r,v,a,t,L)=>{r.m=v('pc')/100;if(!a.chefPre)grab(t,a,L)};
 
 const healFn=t=>()=>{const m=tmg(t),p=m.chefHeal||0;if(!p)return;m.chefHeal=0;aTeamHeal(t,Math.max(1,Math.round(G.s.hp*p/100)));G.log.unshift(`${I} Món ăn hồi ${p}% HP tối đa cho ${tmN(t)}`)};
-ULT.chef=['🍲','ĐẠI TIỆC HOÀNG GIA','Đủ {rn} tầng nộ thì câu đúng kế tiếp mở Đại Tiệc, thay cho nội tại ở đòn đó: gây 150% sát thương, cả đội hồi 30% HP tối đa và Đầu Bếp nhận {ni} nguyên liệu.',C,(a,b,t)=>{
+ULT.chef=['🍲','ĐẠI TIỆC HOÀNG GIA','Gây 150% sát thương, cả đội hồi 30% HP tối đa và Đầu Bếp nhận {ni} nguyên liệu.',C,(a,b,t)=>{
  a.xm=(a.xm||1)*1.5;if(!a.chefPre)grab(t,a,x=>G.log.unshift(x));
  (a.upost=a.upost||[]).push(()=>{aTeamHeal(t,Math.max(1,Math.round(G.s.hp*.3)));G.log.unshift(`${I} Đại Tiệc hồi 30% HP tối đa cho ${tmN(t)}`)})}];
 
