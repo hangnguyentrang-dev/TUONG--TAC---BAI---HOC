@@ -4788,7 +4788,7 @@ CLS.push(
 {id:'herald',n:'Người Truyền Tin',e:'Herald',w:'Tù và đồng & Cuộn mật thư',pn:'Mật Thư Song Bản',c:'#0369a1',ic:'📯',k:'c',cd:'Đúng {need} câu liên tiếp',ef:'gây {pc}% ST và ban Song Tín cho lượt kế của đội mình ({tn} lượt): bấm chọn 2 đáp án (① BẢN CHÍNH → ② BẢN PHỤ). Bản Chính đúng: {main}% ST; Bản Chính sai & Bản Phụ đúng: vẫn tính đúng, gây {sub}% ST; cả 2 sai: tính sai',p:[['need','Số câu đúng liên tiếp',1,10,2],['pc','% sát thương đòn đánh',80,300,120],['tn','Số lượt Song Tín',1,4,1],['main','% ST khi Bản Chính đúng',100,300,145],['sub','% ST khi chỉ Bản Phụ đúng',30,100,75]]},
 {id:'phoenixmancer',n:'Hỏa Điểu Sư',e:'Phoenixmancer',w:'Trượng lông phượng & Trứng Phượng Hoàng',pn:'Nuôi Dưỡng Trứng Phượng Hoàng',c:'#f97316',ic:'🔥',k:'c',cd:'Đúng {need} câu liên tiếp',ef:'gây {pc}% ST và truyền lửa nuôi Trứng Phượng Hoàng: mỗi lần cộng +{hs}% HP gốc & +{ds}% ST vào Trứng (tối đa {hcap}% HP gốc, +{dcap}% ST). Tái Sinh (1 lần/trận): khi bị hạ gục lần đầu (nếu Trứng đã được nuôi), hồi sinh với đúng HP đã tích và nhận vĩnh viễn toàn bộ % ST đã tích',p:[['need','Số câu đúng liên tiếp',1,10,2],['pc','% sát thương đòn đánh',80,300,115],['hs','% HP gốc cộng vào Trứng mỗi lần',1,50,10],['ds','% ST cộng vào Trứng mỗi lần',1,50,10],['hcap','Trần HP tích trong Trứng (% HP gốc)',10,300,100],['dcap','Trần ST tích trong Trứng (%)',10,300,100]]},
 {id:'soulblade',n:'Kiếm Linh',e:'Soulblade',w:'Linh kiếm ánh sáng',pn:'Kiếm Hồn Nhập Thể',c:'#38bdf8',ic:'⚔️',m7:1,k:'c',cd:'Đúng {need} câu liên tiếp',ef:'gây {pc}% ST rồi chọn 1 đồng đội ra sân lượt sau để Nhập Hồn (1v1: tự cường hóa bản thân): lần trả lời 1 đòn đánh +{b1}% ST; đồng đội giành luôn lượt trả lời kế của đối thủ, lần trả lời 2 đúng thì đòn +{b2}% ST rồi giải trừ Nhập Hồn (trả lời sai ở lượt nào cũng giải trừ). Ở lượt thứ 2 nội tại & chiêu nộ của đồng đội không kích hoạt; trong lúc Nhập Hồn Kiếm Linh không tích nội tại và nộ',p:[['need','Số câu đúng liên tiếp',1,10,2],['pc','% sát thương đòn đánh',80,300,115],['b1','+% ST đòn ở lần trả lời 1',10,300,100],['b2','+% ST đòn ở lần trả lời 2',10,300,50]]},
-{id:'dreamweaver',n:'Mộng Yểm Sư',e:'Dreamweaver',w:'Trượng trăng khuyết & Quả cầu mộng',pn:'Màn Sương Mộng Du',c:'#8b5cf6',ic:'🌙',k:'c',cd:'Đúng {need} câu liên tiếp',ef:'gây {pc}% ST và khiến đối thủ dính Mộng Du ({tn} lượt): toàn bộ icon & hiệu ứng hiển thị của mọi trạng thái (tốt lẫn xấu) trên đội Mộng Yểm Sư bị đổi thành một kiểu Mộng Du Ảo Ảnh duy nhất. Chỉ đổi hình ảnh gây nhiễu thông tin, bản chất từng hiệu ứng vẫn hoạt động bình thường',p:[['need','Số câu đúng liên tiếp',1,10,2],['pc','% sát thương đòn đánh',80,300,120],['tn','Số lượt Mộng Du',1,5,2]]},
+{id:'dreamweaver',n:'Mộng Yểm Sư',e:'Dreamweaver',w:'Trượng trăng khuyết & Quả cầu mộng',pn:'Màn Sương Mộng Du',c:'#8b5cf6',ic:'🌙',k:'c',cd:'Đúng {need} câu liên tiếp',ds:'Đúng {need} câu liên tiếp → gây {pc}% ST và khiến đối thủ dính Mộng Du ({tn} lượt): toàn bộ icon & hiệu ứng hiển thị của mọi trạng thái (tốt lẫn xấu) trên đội Mộng Yểm Sư bị đổi thành một kiểu Mộng Du Ảo Ảnh duy nhất. Nộ +1, đầy ở {rn} tầng.',ef:'gây {pc}% ST và khiến đối thủ dính Mộng Du ({tn} lượt): toàn bộ icon & hiệu ứng hiển thị của mọi trạng thái (tốt lẫn xấu) trên đội Mộng Yểm Sư bị đổi thành một kiểu Mộng Du Ảo Ảnh duy nhất. Nộ +1, đầy ở {rn} tầng.',p:[['need','Số câu đúng liên tiếp',1,10,2],['pc','% sát thương đòn đánh',80,300,120],['tn','Số lượt Mộng Du',1,5,2],['rn','Số tầng nộ đầy',1,6,2]]},
 {id:'forestfae',n:'Tinh Linh Rừng',e:'Forest Fae',w:'Cành non nở hoa & Đom đóm mộng',pn:'Tán Lá Che Đề',c:'#22c55e',ic:'🧚',k:'c',cd:'Đúng {need} câu liên tiếp',ef:'gây {pc}% ST và gọi dây leo cùng tán lá che khuất {cv}% số từ trong khung câu hỏi của đối thủ ({tn} lượt; 4 nút đáp án vẫn hiện). Mỗi cụm lá đối thủ gạt ra: giảm {wk}% ST đòn của đối thủ lượt đó (tối đa {wkc}%) và hồi {hl}% HP tối đa cho đồng đội thấp máu nhất',p:[['need','Số câu đúng liên tiếp',1,10,2],['pc','% sát thương đòn đánh',80,300,115],['cv','% số từ trong câu hỏi bị che',10,95,60],['tn','Số lượt che',1,4,2],['wk','% ST giảm mỗi cụm lá bị gạt',5,30,15],['wkc','Trần % ST bị giảm',15,90,60],['hl','% HP tối đa hồi mỗi cụm lá',1,20,5]]}
 );
 Object.assign(AVX,{
@@ -11005,7 +11005,7 @@ miner:['⛏️','SẬP HẦM KHAI QUẬT','Gây {u_pc}% ST, dựng đá che đá
 herald:['📯','HỒI KÈN TRUYỀN LỆNH','Gây {u_pc}% ST và ban Song Tín {u_tn} lượt cho cả đội; Bản Chính đúng cộng thêm +{u_add}% ST xuyên giáp & hồi {u_hl}% Max HP.','#0369a1',(a,b,t,o)=>{a.xm=(a.xm||1)*UL('herald','u_pc')/100;if(window.herUltRun)herUltRun(a,b,t,o)}],
 phoenixmancer:['🔥','MỆNH LỆNH PHƯỢNG HOÀNG','Gây {u_pc}% ST bùng nổ lên mục tiêu đứng sân và áp dấu ấn Mệnh Lệnh Phượng Hoàng lên 1 đồng đội còn sống ngẫu nhiên chưa có (tối đa {u_cnt} đồng đội, không cộng dồn): đồng đội mang dấu ấn bị hạ gục sẽ hồi sinh với {u_rv}% HP gốc (1 lần rồi mất ấn).','#f97316',(a,b,t,o)=>{a.xm=(a.xm||1)*UL('phoenixmancer','u_pc')/100;if(window.phxUltRun)phxUltRun(a,b,t,o)}],
 soulblade:['⚔️','VẠN KIẾM QUY TÔNG','Gây {u_pc}% ST và phóng kiếm khí cường hóa toàn bộ hàng dự bị phe mình: đòn đánh đầu tiên của mỗi đồng đội khi lên sân được cộng thêm +{u_bn}% ST chuẩn.','#38bdf8',(a,b,t,o)=>{a.xm=(a.xm||1)*UL('soulblade','u_pc')/100;if(window.sbUltRun)sbUltRun(a,b,t,o)}],
-dreamweaver:['🌙','ĐẠI MỘNG YỂM','Gây {u_pc}% ST và áp Mộng Du lên đối thủ ({u_tn} lượt), che toàn bộ icon & hiệu ứng buff/debuff phe mình thành một kiểu chung. Trong thời gian này tên các thành viên hàng dự bị phe mình hiển thị thành "Mộng Yểm Sư" kèm khói che avatar (Phân Thân cũng bị đổi; Gián Điệp không hiển thị và hiệu ứng bị vô hiệu hóa).','#8b5cf6',(a,b,t,o)=>{a.xm=(a.xm||1)*UL('dreamweaver','u_pc')/100;if(window.dwUltRun)dwUltRun(a,b,t,o)}],
+dreamweaver:['🌙','ĐẠI MỘNG YỂM','Gây {u_pc}% ST và áp Mộng Du lên đối thủ ({u_tn} lượt), che toàn bộ icon & hiệu ứng tốt xấu phe mình. Trong thời gian này tên các thành viên hàng dự bị phe mình hiển thị thành "Mộng Yểm Sư" kèm khói che avatar. (thay thế nội tại ở đòn đó)','#8b5cf6',(a,b,t,o)=>{a.xm=(a.xm||1)*UL('dreamweaver','u_pc')/100;if(window.dwUltRun)dwUltRun(a,b,t,o)}],
 forestfae:['🧚','KHU RỪNG MÊ LỘ','Gây {u_pc}% ST và phủ tán lá dày che khuất {u_cv}% số từ trong khung câu hỏi của đối thủ ({u_tn} lượt), lẫn {u_th} cụm Lá Gai nhìn giống hệt lá thường. Gạt lá thường: giảm ST lượt đó và hồi {u_hl}% HP tối đa cho đồng đội thấp máu nhất. Gạt trúng Lá Gai: kích nổ gai gây {u_sp}% HP tối đa ST chuẩn lên mục tiêu đứng sân địch.','#22c55e',(a,b,t,o)=>{a.xm=(a.xm||1)*UL('forestfae','u_pc')/100;if(window.ffUltRun)ffUltRun(a,b,t,o)}]
 });
 
@@ -80156,7 +80156,8 @@ function gbArt(k,o){
 const C='#2f9e44',I='\uE000goblin\uE001',ID='goblin';
 const NM=['Imp · Tiểu Yêu','Goblin · Yêu Tinh','Hobgoblin · Đại Yêu Tinh','Bugbear · Hùng Yêu','Orc','High Orc · Orc Thượng Đẳng','Ogre · Quỷ Khổng Lồ','Troll','Cyclops · Người Khổng Lồ Một Mắt','Titan · Cự Nhân Cổ Đại'];
 CLS.push({id:ID,n:'Yêu Tinh',e:'Goblin',w:'Dao Găm Rỉ Sét & Đuốc Ma Thuật',pn:'Tiến Hóa Sinh Tồn',c:C,ic:'👺',k:'c',cd:'Đúng 1 câu',
- ef:'Trả lời đúng: sau khi nhận quà, tiến hóa ngay rồi mới chọn đối thủ và đánh bằng ATK mới. ATK riêng +{up}% (tối thiểu +1) và tiến hóa lên {fu} dạng kế tiếp (tối đa Dạng 9). Trả lời sai: ATK riêng -{dn}% (tối thiểu -1, không thấp hơn 4) và lùi {fd} dạng (thấp nhất Dạng 1). Mỗi đòn đánh gây sát thương đúng bằng ATK, không phụ thuộc điểm câu hỏi (ATK 10 = 10 sát thương, ATK tối đa 60). Mỗi câu đúng nộ +1, đầy ở {rn} tầng.',
+ ds:'Sát thương riêng ({a0}). Mỗi 1 câu trả lời đúng +{up}% sát thương (tối thiểu +1) và tiến hóa lên {fu} dạng kế tiếp (tối đa Dạng 9). Trả lời sai: Sát thương riêng -{dn}% (tối thiểu -1, không thấp hơn 4) và lùi {fd} dạng (thấp nhất Dạng 1). Nộ +1, đầy ở {rn} tầng.',
+ ef:'Sát thương riêng ({a0}). Mỗi 1 câu trả lời đúng +{up}% sát thương (tối thiểu +1) và tiến hóa lên {fu} dạng kế tiếp (tối đa Dạng 9). Trả lời sai: Sát thương riêng -{dn}% (tối thiểu -1, không thấp hơn 4) và lùi {fd} dạng (thấp nhất Dạng 1). Nộ +1, đầy ở {rn} tầng.',
  p:[['need','Số câu đúng để kích hoạt nội tại (cố định 1)',1,1,1],
     ['a0','Chỉ số tấn công cơ bản khởi đầu (ATK = số sát thương mỗi đòn)',4,60,10],
     ['up','Phần trăm tăng ATK mỗi câu đúng',1,100,20],
@@ -80340,7 +80341,7 @@ UFXF.goblin=c=>{
  return D+600};
 
 /* ---- chiêu nộ: Dạng 10 tạm thời, ATK hiện tại x {pc}%, xuyên {ap}% giáp, rồi về lại dạng cũ ---- */
-ULT.goblin=['👺','CUỒNG NỘ BẦY ĐÀN','Phóng đại tạm thời lên Dạng {uf} — Cự Nhân Cổ Đại, gây sát thương bằng {pc}% ATK riêng hiện tại xuyên {ap}% giáp. Đòn này thay nội tại nên không tiến hóa thêm; đánh xong quay về đúng dạng cũ, giữ nguyên ATK.',C,(a,b,t)=>{
+ULT.goblin=['👺','CUỒNG NỘ BẦY ĐÀN','Phóng đại tạm thời lên Dạng {uf} — Cự Nhân Cổ Đại, gây sát thương bằng {pc}% ATK riêng hiện tại xuyên {ap}% giáp. Đòn này thay nội tại nên không tiến hóa thêm; đánh xong quay về đúng dạng cũ, giữ nguyên ATK. (thay thế nội tại ở đòn đó)',C,(a,b,t)=>{
  ini(a);const atk=a.gbA,pc=V('pc');a.xm=(a.xm||1)*pc/100;a.gbUlt=1;sync(t,a);
  G.log.unshift(`${I} ${AN(t)} Cuồng Nộ Bầy Đàn: hóa Dạng ${V('uf')} — Cự Nhân Cổ Đại, ATK ${atk} gây ${Math.round(atk*pc/100)} sát thương xuyên ${V('ap')}% giáp!`);
  setTimeout(()=>{if(a.gbUlt){delete a.gbUlt;swap(t)}},2400)}];
@@ -80918,7 +80919,8 @@ const NEW_HEROES=[
     id:'martyr',n:'Khổ Hành Giả',e:'Martyr Ascetic',w:'Chuông sắt & Hộp tro',
     pn:'Khổ Nhục Tích Lực',c:'#c2410c',ic:'🔔',k:'r',
     cd:'Trả lời sai khi đứng sân',
-    ef:'Cộng +1 tầng nộ (tối đa {cap} tầng), tích +{stk_pct}% ST bản thân mỗi tầng và buff +{ally_pct}% ST cho đồng đội lượt kế rồi lùi dự bị. Trả lời đúng khi chưa đủ nộ gây ST thường, không tích nộ',
+    ds:'Mỗi câu trả lời sai tích +{stk_pct}% ST bản thân và +{ally_pct}% ST cho đồng đội lượt kế. Trả lời sai nộ +1, đầy ở tầng {rn}. Trả lời đúng khi chưa đủ nộ gây ST thường, không tích nộ.',
+    ef:'Mỗi câu trả lời sai tích +{stk_pct}% ST bản thân và +{ally_pct}% ST cho đồng đội lượt kế. Trả lời sai nộ +1, đầy ở tầng {rn}. Trả lời đúng khi chưa đủ nộ gây ST thường, không tích nộ.',
     p:[
       ['cap','Số tầng nộ tối đa',1,6,4],
       ['stk_pct','% ST bản thân tích mỗi tầng sai',1,100,18],
@@ -80930,7 +80932,8 @@ const NEW_HEROES=[
     id:'winter',n:'Chiến Binh Mùa Đông',e:'Winter Warrior',w:'Đại kiếm pha lê băng',
     pn:'Băng Giá Tiên Phong',c:'#38bdf8',ic:'❄️',k:'i',
     cd:'Trả lời đúng {need} câu liên tiếp',
-    ef:'Đứng sân thêm {ftn} lượt, +{fdm}% ST, hồi {fhl}% HP tối đa, lên Khiên Băng chặn {sh1}% ST lượt 1 và {sh2}% ST lượt 2 (sai không lùi dự bị, vẫn bị Bắt Bài nhưng Khiên Băng vẫn chặn ST). Đóng băng toàn bộ dự bị (kể cả phân thân & nhân bản, trừ gián điệp): miễn nhiễm ST & hiệu ứng xấu, tạm dừng DoT. Không tích nội tại/nộ khi bật. Nộ +1 (đầy tầng {rn})',
+    ds:'Đúng {need} câu liên tiếp: Đứng sân thêm {ftn} lượt, +{fdm}% ST, hồi {fhl}% HP tối đa, lên Khiên Băng chặn {sh1}% ST lượt 1 và {sh2}% ST lượt 2. Đóng băng toàn bộ dự bị: miễn nhiễm ST & hiệu ứng xấu và không tích nội tại/nộ khi bật. Nộ +1, đầy ở {rn} tầng.',
+    ef:'Đứng sân thêm {ftn} lượt, +{fdm}% ST, hồi {fhl}% HP tối đa, lên Khiên Băng chặn {sh1}% ST lượt 1 và {sh2}% ST lượt 2. Đóng băng toàn bộ dự bị: miễn nhiễm ST & hiệu ứng xấu và không tích nội tại/nộ khi bật. Nộ +1, đầy ở {rn} tầng.',
     p:[
       ['need','Số câu đúng liên tiếp',1,10,2],
       ['ftn','Số lượt Băng Giá Tiên Phong',1,5,2],
@@ -80948,7 +80951,8 @@ const NEW_HEROES=[
     id:'aegis',n:'Người Bảo Hộ',e:'Aegis',w:'Đại khiên Thánh Quang',
     pn:'Huyết Thệ Bảo Hộ',c:'#0284c7',ic:'🛡️',k:'i',
     cd:'Trả lời đúng {need} câu liên tiếp',
-    ef:'Giải trừ mọi hiệu ứng xấu bản thân và nhận Khiên Bất Tử (chặn mọi đòn & hiệu ứng xấu) trong 1 vòng lượt; hy sinh {sac}% HP hiện có (tối thiểu còn 1 HP) tạo Khiên Huyết Thệ riêng cho từng đồng đội (phân thân dùng chung bản chính, nhân bản chỉ hiện khiên giả, không cấp gián điệp). Hết 1 vòng lượt, thu hồi khiên còn sót trả lại thành HP cho bản thân. Nộ +1 (đầy tầng {rn})',
+    ds:'Đúng {need} câu liên tiếp: Giải trừ mọi hiệu ứng xấu bản thân và nhận Khiên Bất Tử (chặn mọi đòn & hiệu ứng xấu) trong 1 vòng lượt; hy sinh {sac}% HP hiện có (tối thiểu còn 1 HP) tạo Khiên Huyết Thệ riêng cho từng đồng đội. Hết 1 vòng lượt, thu hồi khiên còn sót trả lại thành HP cho bản thân. Nộ +1, đầy ở {rn} tầng',
+    ef:'Giải trừ mọi hiệu ứng xấu bản thân và nhận Khiên Bất Tử (chặn mọi đòn & hiệu ứng xấu) trong 1 vòng lượt; hy sinh {sac}% HP hiện có (tối thiểu còn 1 HP) tạo Khiên Huyết Thệ riêng cho từng đồng đội. Hết 1 vòng lượt, thu hồi khiên còn sót trả lại thành HP cho bản thân. Nộ +1, đầy ở {rn} tầng',
     p:[
       ['need','Số câu đúng liên tiếp',1,10,2],
       ['sac','% HP hiện có hy sinh (Nội tại)',10,90,50],
@@ -80963,7 +80967,8 @@ const NEW_HEROES=[
     id:'mummy',n:'Xác Ướp',e:'Mummy',w:'Băng vải cổ ngữ',
     pn:'Băng Vải Liên Hoàn',c:'#ca8a04',ic:'🪦',k:'c',
     cd:'Trả lời đúng {need} câu liên tiếp',
-    ef:'Quấn băng vải nối liền các đáp án A/B/C/D trong {ftn} lượt của cả đội: bất kỳ đáp án nào được chọn (hoặc hết giờ) đều tính là ĐÚNG, vẫn tích nội tại/nộ bình thường. Nộ +1 (đầy tầng {rn})',
+    ds:'Đúng {need} câu liên tiếp: Quấn băng vải nối liền các đáp án A/B/C/D trong {ftn} lượt của cả đội: bất kỳ đáp án nào được chọn (hoặc hết giờ) đều tính là ĐÚNG. Nộ +1 (đầy tầng {rn})',
+    ef:'Quấn băng vải nối liền các đáp án A/B/C/D trong {ftn} lượt của cả đội: bất kỳ đáp án nào được chọn (hoặc hết giờ) đều tính là ĐÚNG. Nộ +1 (đầy tầng {rn})',
     p:[
       ['need','Số câu đúng liên tiếp',1,10,2],
       ['ftn','Số lượt băng nối A/B/C/D (Nội tại)',1,5,2],
@@ -81131,7 +81136,7 @@ CX.mummy=(r,v,a,t,L)=>{
 
 ULT.martyr=[
   '🔔','TRO TÀN PHẪN NỘ',
-  'Xả toàn bộ % sát thương tích từ các câu trả lời sai (+{stk_pct}% × tầng nộ, tối đa {cap} tầng) rồi đặt lại về 0',
+  'Gây toàn bộ % sát thương tích từ các câu trả lời sai (+{stk_pct}% × tầng nộ, tối đa {cap} tầng) rồi đặt lại về 0 (thay thế nội tại ở đòn đó)',
   '#c2410c',
   (a,b,t,o)=>{
     const cap=clsVal(G.s,'martyr','cap'),stkPct=clsVal(G.s,'martyr','stk_pct');
@@ -81145,7 +81150,7 @@ ULT.martyr=[
 
 ULT.winter=[
   '❄️','ĐỘ KHÔNG TUYỆT ĐỐI',
-  'Gây {udm1}% ST và bật Độ Không Tuyệt Đối 1 lượt kế: x{umult} ST xuyên giáp & bỏ qua né, Khiên Băng 100%, đóng băng miễn nhiễm dự bị; hết lượt hồi {uhl}% HP tối đa cho bản thân & dự bị',
+  'Gây {udm1}% ST và bật Độ Không Tuyệt Đối 1 lượt kế: x{umult} ST xuyên giáp & bỏ qua né, Khiên Băng 100%, đóng băng miễn nhiễm dự bị; hết lượt hồi {uhl}% HP tối đa cho bản thân & dự bị (thay thế nội tại ở đòn đó)',
   '#38bdf8',
   (a,b,t,o)=>{
     const udm1=clsVal(G.s,'winter','udm1');
@@ -81161,7 +81166,7 @@ ULT.winter=[
 
 ULT.aegis=[
   '🛡️','THÁNH VỰC BẤT DIỆT',
-  'Gây {udm}% ST, giải trừ xấu & bật Khiên Bất Tử 1 vòng lượt; hy sinh {usac}% HP hiện có tạo Khiên Huyết Thệ toàn đội và hồi {uhl_team}% HP hiện có toàn đội; hết lượt trả khiên thành máu & hồi thêm {uhl_self}% HP hiện có',
+  'Gây {udm}% ST, giải trừ hiệu ứng xấu & bật Khiên Bất Tử 1 vòng lượt; hy sinh {usac}% HP hiện có tạo Khiên Huyết Thệ toàn đội và hồi {uhl_team}% HP hiện có toàn đội; Hết lượt, thu hồi khiên còn sót trả lại thành HP cho bản thân & hồi thêm {uhl_self}% HP hiện có (thay thế nội tại ở đòn đó)',
   '#0284c7',
   (a,b,t,o)=>{
     const udm=clsVal(G.s,'aegis','udm');
@@ -81172,7 +81177,7 @@ ULT.aegis=[
 
 ULT.mummy=[
   '🪦','PHONG ẤN BĂNG VẢI',
-  'Gây {udm}% ST, quấn băng phe mình {utn} lượt (chọn gì cũng ĐÚNG) và quấn băng bẫy đối thủ {otn} lượt (chọn gì cũng SAI)',
+  'Gây {udm}% ST, quấn băng phe mình {utn} lượt (chọn gì cũng ĐÚNG) và quấn băng bẫy đối thủ {otn} lượt (chọn gì cũng SAI) (thay thế nội tại ở đòn đó)',
   '#ca8a04',
   (a,b,t,o)=>{
     const udm=clsVal(G.s,'mummy','udm'),utn=clsVal(G.s,'mummy','utn'),otn=clsVal(G.s,'mummy','otn');
